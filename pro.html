@@ -5,145 +5,177 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>TherapyLog Pro — Choose Your Plan</title><meta property="og:type" content="website"><meta property="og:site_name" content="TherapyLog"><meta property="og:title" content="TherapyLog Pro — Choose Your Plan"><meta property="og:description" content="Unlock the TherapyLog AI research assistant, lab scanner, and clinical tools. Choose managed AI or bring your own key."><meta property="og:url" content="https://therapylog.app/pro"><meta property="og:image" content="https://therapylog.app/icons/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="TherapyLog — hormone therapy and peptide protocol tracking"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="TherapyLog Pro — Choose Your Plan"><meta name="twitter:description" content="Unlock the TherapyLog AI research assistant, lab scanner, and clinical tools. Choose managed AI or bring your own key."><meta name="twitter:image" content="https://therapylog.app/icons/og-image.png"><link rel="canonical" href="https://therapylog.app/pro"><link rel="icon" href="/icons/icon.svg?v=2026-08-30" type="image/svg+xml"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=2026-08-30"><meta name="theme-color" content="#0a0c0f">
 <meta name="description" content="Unlock the TherapyLog AI research assistant, lab scanner, and clinical tools. Choose managed AI or bring your own key.">
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#0a0c0f;--surface:#111418;--surface2:#181c22;--surface3:#1e242d;
-  --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.12);
-  --accent:#4ade9a;--accent2:#3bc4ff;--accent3:#2dd4bf;
-  --text:#e8edf5;--text2:#8a95a3;--text3:#4a5568;--danger:#f87171;
-  --safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px);
+/* Pro (W5). Tokens, header, footer and type come from /assets/site.css
+   (scripts/build-site-chrome.js); this is the page's own layout. */
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0}
+.pro-page{max-width:1280px;margin:0 auto;padding:56px var(--gutter) 24px}
+.pro-page h1,.pro-page h2,.pro-page h3{color:var(--color-text);font-weight:500}
+.pro-hero h1{font-size:clamp(36px,5.2vw,60px);line-height:1.05;letter-spacing:-0.035em;margin:0 0 16px;max-width:18ch}
+.pro-lede{font-size:clamp(17px,1.6vw,19px);line-height:1.6;color:var(--text2);max-width:36em;margin:0 0 28px}
+.pro-referred{display:none;margin:0 0 16px;font-size:14px;color:var(--color-accent-300)}
+.pro-referred.show{display:block}
+.pro-err{display:none;margin:0 0 16px;padding:12px 14px;border-radius:var(--radius-md);font-size:14px;color:var(--color-danger);background:color-mix(in srgb,var(--color-danger) 12%,transparent)}
+.pro-err.show{display:block}
+.pro-seg{display:inline-flex;gap:4px;padding:4px;border-radius:var(--radius-md);background:var(--color-surface);border:1px solid var(--color-divider);margin-bottom:24px}
+.pro-seg .seg-btn{min-height:44px;padding:0 18px;border-radius:calc(var(--radius-md) - 3px);border:1px solid transparent;background:transparent;color:var(--color-muted);font-size:15px;font-weight:500;cursor:pointer}
+.pro-seg .seg-btn.active{color:var(--color-text);border-color:var(--color-accent);background:color-mix(in srgb,var(--color-accent) 14%,transparent)}
+.pro-seg .save{font-size:12.5px;color:var(--color-accent-300);margin-left:4px}
+.pro-plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.pro-plan{display:flex;flex-direction:column;padding:22px;border-radius:var(--radius-lg);background:var(--color-surface);border:1px solid var(--color-divider)}
+.pro-plan-on{border:1px solid var(--color-accent);box-shadow:0 0 0 1px color-mix(in srgb,var(--color-accent) 40%,transparent)}
+.pro-plan-name{display:flex;align-items:center;gap:10px;font-size:16px!important;letter-spacing:0;margin:0 0 14px!important}
+.pro-tag{font-size:12px;font-weight:500;padding:2px 9px;border-radius:999px;color:var(--color-accent-300);background:color-mix(in srgb,var(--color-accent) 16%,transparent)}
+.pro-price{font-size:40px;font-weight:500;letter-spacing:-0.03em;line-height:1;color:var(--color-text);font-variant-numeric:tabular-nums}
+.pro-price .per{font-size:15px;font-weight:400;letter-spacing:0;color:var(--color-muted)}
+.pro-plan-sub{font-size:13.5px;color:var(--color-accent-300);margin:8px 0 12px}
+.pro-plan-desc{font-size:15px;line-height:1.55;color:var(--text2);margin:0 0 18px}
+.pro-btn{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border-radius:var(--radius-md);
+  border:1px solid var(--color-divider);background:transparent;color:var(--color-text);font-size:15px;font-weight:500;text-decoration:none;cursor:pointer;width:100%}
+.pro-btn:hover{border-color:var(--color-muted);text-decoration:none}
+.pro-btn-p{border-color:var(--color-accent);color:var(--color-accent)}
+.pro-btn-p:hover{border-color:var(--color-accent);background:color-mix(in srgb,var(--color-accent) 12%,transparent)}
+.pro-btn:disabled{opacity:.6;cursor:wait}
+.pro-coupon{font-size:13px;color:var(--color-muted);margin-top:10px;min-height:0}
+.pro-coupon:empty{display:none}
+.pro-compare{margin-top:40px}
+.pro-table-wrap{overflow-x:auto}
+.pro-table{width:100%;border-collapse:collapse;font-size:15px}
+.pro-table th,.pro-table td{padding:12px 8px;border-bottom:1px solid var(--color-divider);text-align:center;font-weight:400}
+.pro-table thead th{font-size:13px;font-weight:500;color:var(--color-muted);text-transform:none;letter-spacing:0}
+.pro-table thead th:first-child,.pro-table tbody th{text-align:left;padding-left:0}
+.pro-table tbody th{color:var(--color-text)}
+.pro-table td{color:var(--color-accent);width:16%}
+.pro-part{font-size:13px;color:var(--text2)}
+.pro-faq{max-width:720px;margin-top:56px}
+.pro-faq h2{font-size:23px;margin:0 0 8px}
+.pro-faq h3{font-size:17px;margin:22px 0 6px;padding-top:18px;border-top:1px solid var(--color-divider)}
+.pro-faq h2+h3{border-top:0;padding-top:0}
+.pro-faq p{font-size:15.5px;line-height:1.65;color:var(--text2);margin:0}
+.pro-fine{margin-top:18px!important;font-size:14px!important;color:var(--color-muted)!important}
+.pro-notify{max-width:720px;margin-top:48px;padding:22px;border-radius:var(--radius-lg);background:var(--color-surface);border:1px solid var(--color-divider)}
+.pro-notify h2{font-size:18px;margin:0 0 6px}
+.pro-notify p{font-size:14.5px;color:var(--text2);margin:0 0 14px}
+.pro-notify-row{display:flex;gap:10px;flex-wrap:wrap}
+.pro-notify-row input{flex:1 1 220px;min-height:48px;padding:0 14px;font-size:16px;border-radius:var(--radius-md);border:1px solid var(--color-divider);background:var(--color-bg);color:var(--color-text)}
+.pro-notify-row input:focus{outline:none;border-color:var(--color-accent)}
+.pro-notify-row .pro-btn{width:auto;margin-top:0}
+.pro-notify-msg{font-size:14px;margin-top:10px;min-height:18px}
+.pro-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:560px){
+  .pro-page{padding-top:36px}
+  .pro-table{font-size:14px}
+  .pro-table td{width:auto}
 }
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{font-family:"DM Sans",sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.6;overflow-x:hidden}
-body::before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse 60% 40% at 80% 0%,rgba(74,222,154,0.06) 0%,transparent 60%),radial-gradient(ellipse 50% 40% at 10% 90%,rgba(59,196,255,0.05) 0%,transparent 60%);pointer-events:none;z-index:0}
-.wrap{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:calc(var(--safe-top) + 40px) 20px calc(var(--safe-bottom) + 60px)}
-.brand{display:flex;align-items:center;justify-content:center;gap:12px;font-size:16px;font-weight:400;margin:0 0 6px}
-.brand img{height:46px}
-.brand .suffix{font-size:28px;font-weight:700;letter-spacing:-0.01em}
-/* The wordmark is drawn by the logo SVG, so the <h1> would otherwise read
-   "Pro" to anything that reads text rather than alt attributes. This puts
-   the name in the heading as text and takes it out of flow, so the flex row
-   is unchanged; the logo link carries an aria-label and an empty alt so a
-   screen reader hears the name once, not twice. */
-.brand .wordmark{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.tagline{text-align:center;color:var(--text2);font-size:14px;margin:0 0 8px}
-.referred{text-align:center;font-size:12px;color:var(--accent);background:rgba(74,222,154,0.08);border:1px solid rgba(74,222,154,0.2);border-radius:30px;padding:6px 16px;display:none;width:fit-content;margin:0 auto 8px}
-.referred.show{display:block}
-
-.toggles{display:flex;flex-direction:column;gap:12px;align-items:center;margin:32px 0 24px}
-.seg{display:inline-flex;background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:4px;gap:3px}
-.seg-btn{border:none;background:none;color:var(--text2);font-family:"DM Sans",sans-serif;font-size:13px;font-weight:600;padding:9px 20px;border-radius:9px;cursor:pointer;transition:all 0.18s;white-space:nowrap}
-.seg-btn.active{background:var(--surface3);color:var(--text)}
-.seg-btn .save{font-size:10px;color:var(--accent);margin-left:5px;font-weight:700}
-
-.plans{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:28px}
-@media(max-width:560px){.plans{grid-template-columns:1fr}}
-.plan{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:24px 22px;position:relative;transition:border-color 0.2s,transform 0.2s}
-.plan.featured{border-color:rgba(74,222,154,0.4)}
-.plan-tag{position:absolute;top:-11px;left:22px;font-size:10px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;padding:4px 11px;border-radius:20px;background:var(--accent);color:#0a0c0f}
-.plan-tag.byok{background:var(--accent3)}
-.plan-name{font-size:13px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;color:var(--text2);margin:0 0 10px}
-.plan-price{font-family:"DM Serif Display",serif;font-size:38px;line-height:1;margin-bottom:2px}
-.plan-price .per{font-family:"DM Sans",sans-serif;font-size:14px;color:var(--text2);font-weight:400}
-.plan-sub{font-size:12px;color:var(--text2);margin-bottom:18px;min-height:18px}
-.plan-feats{list-style:none;margin-bottom:22px}
-.plan-feats li{font-size:13px;color:var(--text);padding:6px 0 6px 24px;position:relative;line-height:1.45}
-.plan-feats li::before{content:"";position:absolute;left:0;top:9px;width:14px;height:14px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234ade9a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");background-size:contain;background-repeat:no-repeat}
-.plan-feats li.muted{color:var(--text2)}
-.plan-feats li.muted::before{filter:grayscale(1) opacity(0.5)}
-.btn{width:100%;padding:14px;border-radius:12px;border:none;font-family:"DM Sans",sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:transform 0.12s,opacity 0.2s}
-.btn:active{transform:scale(0.98)}
-.btn:disabled{opacity:0.6;cursor:wait}
-.btn-p{background:var(--accent);color:#0a0c0f}
-.btn-b{background:var(--accent3);color:#0a0c0f}
-.coupon-note{font-size:11px;color:var(--accent);text-align:center;margin-top:10px;min-height:14px}
-
-.note{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px 18px;font-size:12px;color:var(--text2);line-height:1.6;margin-bottom:14px}
-.note strong{color:var(--text)}
-.platform{display:flex;align-items:flex-start;gap:10px}
-.platform-icon{font-size:18px;flex-shrink:0;margin-top:1px}
-.foot{text-align:center;font-size:11px;color:var(--text3);margin-top:30px;line-height:1.7}
-.foot a{color:var(--text2);text-decoration:none}
-.err{display:none;background:rgba(248,113,113,0.1);border:1px solid rgba(248,113,113,0.25);color:var(--danger);border-radius:12px;padding:12px 16px;font-size:13px;text-align:center;margin-bottom:16px}
-.err.show{display:block}
 </style>
-<script defer src="/_vercel/insights/script.js"></script><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script></head>
+<script defer src="/_vercel/insights/script.js"></script><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<!--tl:site-css-->
+<link rel="preload" href="/vendor/fonts/inter-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=11c9796f8c">
+<!--/tl:site-css-->
+</head>
 <body>
-<div class="wrap">
-  <h1 class="brand"><a href="/" aria-label="TherapyLog home"><img src="/icons/logo-dark.svg" alt=""></a><span class="wordmark">TherapyLog</span> <span class="suffix">Pro</span></h1>
-  <p class="tagline">The AI research assistant, lab scanner, and clinical tools — unlocked.</p>
-  <div class="referred" id="referred"></div>
+<!--tl:site-head-->
+  <header class="site-head"><div class="site-head-in">
+    <a class="site-logo" href="/"><img src="/icons/logo-dark.svg" alt="TherapyLog" width="133" height="26"></a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/compounds/">Compounds</a>
+      <a href="/markers/">Markers</a>
+      <a href="/tools/">Tools</a>
+      <a href="/guide">Guide</a>
+      <a href="/pro" class="on" aria-current="true">Pro</a>
+    </nav>
+    <a class="site-cta" href="/app">Open the app</a>
+  </div></header>
+<!--/tl:site-head-->
+<main class="pro-page">
 
-  <div class="err" id="err"></div>
-
-  <div class="toggles">
-    <div class="seg" id="billing-seg">
-      <button class="seg-btn active" data-billing="monthly" onclick="setBilling('monthly')">Monthly</button>
-      <button class="seg-btn" data-billing="annual" onclick="setBilling('annual')">Annual <span class="save">save 17%</span></button>
+  <section class="pro-hero">
+    <h1>Logging is free. Pro adds the analysis.</h1>
+    <p class="pro-lede">Trends across panels, supply that counts itself, patterns against dose changes, and an assistant that reads your own log.</p>
+    <div class="pro-referred" id="referred"></div>
+    <div class="pro-err" id="err" role="alert"></div>
+    <div class="pro-seg" id="billing-seg" role="group" aria-label="Billing period">
+      <button type="button" class="seg-btn active" data-billing="monthly" onclick="setBilling('monthly')">Monthly</button>
+      <button type="button" class="seg-btn" data-billing="annual" onclick="setBilling('annual')">Yearly <span class="save">save 17%</span></button>
     </div>
-  </div>
+  </section>
 
-  <div class="plans">
-    <div class="plan featured" id="plan-managed">
-      <div class="plan-tag">Most popular</div>
-      <h2 class="plan-name">Pro — Managed AI</h2>
-      <div class="plan-price" id="managed-price">$9.99<span class="per">/mo</span></div>
-      <div class="plan-sub" id="managed-sub">Billed monthly · cancel anytime</div>
-      <ul class="plan-feats">
-        <li>AI research assistant — up to 50 questions/month</li>
-        <li>AI lab scanner — snap a photo, auto-fill bloodwork</li>
-        <li>Bloodwork trends &amp; clinical reports</li>
-        <li>Everything in the app, fully unlocked</li>
-        <li>No API key needed — we handle the AI</li>
-      </ul>
-      <button class="btn btn-p" id="managed-btn" onclick="checkout('managed')">Get Pro</button>
-      <div class="coupon-note" id="managed-coupon"></div>
+  <section class="pro-plans">
+    <div class="pro-plan">
+      <h2 class="pro-plan-name">Free</h2>
+      <div class="pro-price">$0<span class="per"> for good</span></div>
+      <p class="pro-plan-sub">No account, no card.</p>
+      <p class="pro-plan-desc">Dose log, rounds and reminders, bloodwork you enter yourself, body composition, the Library, the calculators and the interaction checker.</p>
+      <a class="pro-btn" href="/app">Start free</a>
     </div>
-
-    <div class="plan" id="plan-byok">
-      <div class="plan-tag byok">Best value</div>
-      <h2 class="plan-name">BYOK — Bring Your Own Key</h2>
-      <div class="plan-price" id="byok-price">$8.99<span class="per">/mo</span></div>
-      <div class="plan-sub" id="byok-sub">Billed monthly · cancel anytime</div>
-      <ul class="plan-feats">
-        <li><strong>Unlimited</strong> AI — no monthly question cap</li>
-        <li>AI lab scanner &amp; full clinical tools</li>
-        <li>Bloodwork trends &amp; clinical reports</li>
-        <li>Everything in the app, fully unlocked</li>
-        <li class="muted">Uses your own Anthropic API key (billed to you)</li>
-      </ul>
-      <button class="btn btn-b" id="byok-btn" onclick="checkout('byok')">Get BYOK</button>
-      <div class="coupon-note" id="byok-coupon"></div>
+    <div class="pro-plan" id="plan-byok">
+      <h2 class="pro-plan-name">Own key</h2>
+      <div class="pro-price" id="byok-price">$8.99<span class="per"> a month</span></div>
+      <p class="pro-plan-sub" id="byok-sub">Billed monthly · cancel anytime</p>
+      <p class="pro-plan-desc">Everything in Pro, with the assistant and lab scanner running on an Anthropic API key you bring, so there is no monthly question cap. Web and Android.</p>
+      <button type="button" class="pro-btn" id="byok-btn" onclick="checkout('byok')">Choose Own key</button>
+      <div class="pro-coupon" id="byok-coupon"></div>
     </div>
-  </div>
-
-  <div class="note platform">
-    <div class="platform-icon">📱</div>
-    <div><strong>TherapyLog runs in your browser, and installs like an app.</strong> Add it to your home screen from Safari on iPhone or Chrome on Android and it behaves like any other app, offline included. There is no App Store or Play Store listing — that's deliberate: staying off the stores is what lets the app carry the full compound and dosing detail without it being cut to satisfy a review policy.</div>
-  </div>
-
-  <div class="note">
-    <strong>What's BYOK?</strong> If you already have an Anthropic API key, you can power the AI with your own key for unlimited use — you pay Anthropic directly for what you use (typically pennies per question). If you'd rather not deal with keys, the managed plan includes everything with no setup.
-  </div>
-
-  <div class="note" id="notify-card">
-    <div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:4px">Want a heads-up on what's new?</div>
-    <div style="font-size:12px;color:var(--text2);margin-bottom:12px">Leave your email and we'll let you know when new compounds and features land. Occasional product updates only — no spam, unsubscribe anytime.</div>
-    <div style="display:flex;gap:8px">
-      <input type="email" id="notify-email" placeholder="you@example.com" style="flex:1;background:var(--surface2);border:1px solid var(--border2);border-radius:10px;color:var(--text);font-size:14px;padding:11px 13px;font-family:'DM Sans',sans-serif" autocomplete="email">
-      <button class="btn btn-p" id="notify-btn" style="width:auto;padding:11px 18px" onclick="notifyMe()">Notify me</button>
+    <div class="pro-plan pro-plan-on" id="plan-managed">
+      <h2 class="pro-plan-name">Pro <span class="pro-tag">Most chosen</span></h2>
+      <div class="pro-price" id="managed-price">$9.99<span class="per"> a month</span></div>
+      <p class="pro-plan-sub" id="managed-sub">Billed monthly · cancel anytime</p>
+      <p class="pro-plan-desc">Everything, with the assistant managed for you: up to 50 questions/month and the lab scanner, no API key needed.</p>
+      <button type="button" class="pro-btn pro-btn-p" id="managed-btn" onclick="checkout('managed')">Get Pro</button>
+      <div class="pro-coupon" id="managed-coupon"></div>
     </div>
-    <div id="notify-msg" style="font-size:12px;margin-top:8px;min-height:16px"></div>
-  </div>
+  </section>
 
-  <div class="foot">
-    <div style="font-size:11.5px;line-height:1.6;margin-bottom:10px">Monthly and annual plans <strong>renew automatically</strong> at the price shown, on the same date each period, until you cancel. Cancel any time from the Stripe billing portal linked in your receipt, or email <a href="mailto:hello@therapylog.app">hello@therapylog.app</a> and we&rsquo;ll do it &mdash; one message is enough. Cancelling stops the next charge; access runs to the end of the period you paid for.</div>
-    Secure checkout powered by Stripe.<br>
-    <a href="/">Home</a> · <a href="/tools/">Tools</a> · <a href="https://therapylog.app/privacy">Privacy</a> · <a href="https://therapylog.app/terms">Terms</a> · <a href="https://therapylog.app/health-data-privacy">Consumer Health Data</a> · <a href="https://therapylog.app/support">Support</a> · <a href="mailto:hello@therapylog.app">hello@therapylog.app</a>
-  </div>
-</div>
+  <section class="pro-compare">
+    <div class="pro-table-wrap">
+      <table class="pro-table">
+        <caption class="pro-sr">What each plan includes</caption>
+        <thead><tr><th scope="col">What you get</th><th scope="col">Free</th><th scope="col">Own key</th><th scope="col">Pro</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Dose log, rounds and reminders</th><td>✓</td><td>✓</td><td>✓</td></tr>
+          <tr><th scope="row">Bloodwork you enter yourself</th><td>✓</td><td>✓</td><td>✓</td></tr>
+          <tr><th scope="row">Body composition</th><td>✓</td><td>✓</td><td>✓</td></tr>
+          <tr><th scope="row">The Library, calculators and interaction checker</th><td>✓</td><td>✓</td><td>✓</td></tr>
+          <tr><th scope="row">Protocol templates</th><td><span class="pro-part">Peptide ones</span></td><td>✓</td><td>✓</td></tr>
+          <tr><th scope="row">Estimated levels from your doses</th><td></td><td>✓</td><td>✓</td></tr>
+          <tr><th scope="row">Bloodwork trends and the physician report</th><td></td><td>✓</td><td>✓</td></tr>
+          <tr><th scope="row">Supply, refill alerts and cost</th><td></td><td>✓</td><td>✓</td></tr>
+          <tr><th scope="row">Blood pressure, symptoms and progress photos</th><td></td><td>✓</td><td>✓</td></tr>
+          <tr><th scope="row">Symptom patterns against dose changes</th><td></td><td>✓</td><td>✓</td></tr>
+          <tr><th scope="row">Steady state, dosing detail and the PCT builder</th><td></td><td>✓</td><td>✓</td></tr>
+          <tr><th scope="row">The assistant and the lab scanner</th><td></td><td><span class="pro-part">On your key, no cap</span></td><td><span class="pro-part">50 questions a month</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
 
+  <section class="pro-faq">
+    <h2>Questions</h2>
+    <h3>Do I need an account?</h3>
+    <p>No. Your log stays on your device, and a license key unlocks the plan you buy.</p>
+    <h3>What does Own key mean?</h3>
+    <p>If you already have an Anthropic API key, the assistant and lab scanner run on it, with no monthly cap: you pay Anthropic directly for what you use, typically pennies per question. If you'd rather not deal with keys, Pro includes everything with no setup. Own key is for the web and Android.</p>
+    <h3>Is there an iPhone app?</h3>
+    <p>TherapyLog runs in your browser, and installs like an app. Add it to your home screen from Safari on iPhone or Chrome on Android and it behaves like any other app, offline included. There is no App Store or Play Store listing. That's deliberate: staying off the stores is what lets the app carry the full compound and dosing detail without it being cut to satisfy a review policy.</p>
+    <h3>Can I cancel?</h3>
+    <p>Yes. Monthly and yearly plans <strong>renew automatically</strong> at the price shown, on the same date each period, until you cancel. Cancel any time from the Stripe billing portal linked in your receipt, or email <a href="mailto:hello@therapylog.app">hello@therapylog.app</a> and we&rsquo;ll do it &mdash; one message is enough. Cancelling stops the next charge; access runs to the end of the period you paid for, and logging stays free afterwards.</p>
+    <p class="pro-fine">Secure checkout powered by Stripe.</p>
+  </section>
+
+  <section class="pro-notify" id="notify-card">
+    <h2>Want a heads-up on what's new?</h2>
+    <p>Leave your email and we'll let you know when new compounds and features land. Occasional product updates only, no spam, unsubscribe anytime.</p>
+    <div class="pro-notify-row">
+      <label class="pro-sr" for="notify-email">Email address</label>
+      <input type="email" id="notify-email" placeholder="you@example.com" autocomplete="email">
+      <button type="button" class="pro-btn" id="notify-btn" onclick="notifyMe()">Notify me</button>
+    </div>
+    <div id="notify-msg" class="pro-notify-msg" role="status"></div>
+  </section>
+
+</main>
 <script>
 // ── Config ──
 var CHECKOUT_ENDPOINT = "https://api.therapylog.app/api/create-pro-subscription";
@@ -217,21 +249,21 @@ function render() {
      affiliates.json, and this page has no way to know that, so promising the
      free month here would have been a claim checkout might not keep. Stripe
      shows the coupon on the payment page when it does apply. */
-  var annualLabel = 'Annual <span class="save">save 17%</span>';
+  var annualLabel = 'Yearly <span class="save">save 17%</span>';
   var annualBtn = document.querySelector('#billing-seg [data-billing="annual"]');
   if (annualBtn) annualBtn.innerHTML = annualLabel;
   if (billing === "monthly") {
-    document.getElementById("managed-price").innerHTML = m.monthly + '<span class="per">/mo</span>';
+    document.getElementById("managed-price").innerHTML = m.monthly + '<span class="per"> a month</span>';
     document.getElementById("managed-sub").textContent = "Billed monthly · cancel anytime";
-    document.getElementById("byok-price").innerHTML = k.monthly + '<span class="per">/mo</span>';
+    document.getElementById("byok-price").innerHTML = k.monthly + '<span class="per"> a month</span>';
     document.getElementById("byok-sub").textContent = "Billed monthly · cancel anytime";
     document.getElementById("managed-coupon").textContent = "";
     document.getElementById("byok-coupon").textContent = "";
   } else {
-    document.getElementById("managed-price").innerHTML = m.annual + '<span class="per">/yr</span>';
-    document.getElementById("managed-sub").textContent = "Just " + m.annualPerMo + "/mo, billed yearly";
-    document.getElementById("byok-price").innerHTML = k.annual + '<span class="per">/yr</span>';
-    document.getElementById("byok-sub").textContent = "Just " + k.annualPerMo + "/mo, billed yearly";
+    document.getElementById("managed-price").innerHTML = m.annual + '<span class="per"> a year</span>';
+    document.getElementById("managed-sub").textContent = "Works out to " + m.annualPerMo + " a month, billed yearly";
+    document.getElementById("byok-price").innerHTML = k.annual + '<span class="per"> a year</span>';
+    document.getElementById("byok-sub").textContent = "Works out to " + k.annualPerMo + " a month, billed yearly";
     var couponMsg = REF
       ? "Referral applied \u2014 any discount is shown at checkout before you pay"
       : "Have an affiliate code? Enter it at checkout";
@@ -321,5 +353,21 @@ function notifyMe() {
   .finally(function(){ btn.disabled = false; btn.textContent = original; });
 }
 </script>
+<!--tl:site-foot-->
+  <footer class="site-foot"><div class="site-foot-in">
+    <div class="site-foot-brand"><img src="/icons/logo-dark.svg" alt="TherapyLog" width="133" height="26">
+      <p>Records and presents. Not a medical device, and nothing here is medical advice. Your physician decides.</p></div>
+    <div><h2>Reference</h2><ul>
+      <li><a href="/compounds/">Compounds</a></li><li><a href="/markers/">Lab markers</a></li>
+      <li><a href="/tools/">Tools</a></li><li><a href="/sources/">Sources</a></li></ul></div>
+    <div><h2>Product</h2><ul>
+      <li><a href="/app">Open the app</a></li><li><a href="/pro">Pro</a></li><li><a href="/guide">Guide</a></li>
+      <li><a href="/download">Download</a></li><li><a href="/support">Support</a></li><li><a href="/about/">About</a></li></ul></div>
+    <div><h2>Legal</h2><ul>
+      <li><a href="/privacy">Privacy Policy</a></li><li><a href="/health-data-privacy">Consumer Health Data</a></li>
+      <li><a href="/terms">Terms of Use</a></li></ul></div>
+    <p class="site-foot-legal">&copy; 2026 TherapyLog LLC &middot; Floresville, Texas &middot; <a href="mailto:hello@therapylog.app">hello@therapylog.app</a></p>
+  </div></footer>
+<!--/tl:site-foot-->
 </body>
 </html>

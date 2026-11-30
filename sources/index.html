@@ -9,7 +9,6 @@
 <link rel="canonical" href="https://therapylog.app/sources/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="TherapyLog"><meta property="og:title" content="Sources | TherapyLog"><meta property="og:description" content="Every source behind TherapyLog’s compound, lab-marker and protocol content, in one place."><meta property="og:url" content="https://therapylog.app/sources/"><meta property="og:image" content="https://therapylog.app/icons/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0a0c0f;--surface:#111418;--surface2:#181c22;--border:rgba(255,255,255,0.06);--border2:rgba(255,255,255,0.10);--accent:#4ade9a;--accent2:#3bc4ff;--accent3:#f59e0b;--text:#e8edf5;--text2:#8a95a3;--text3:#78859b;--r:16px;color-scheme:dark}
 *{box-sizing:border-box}
@@ -32,11 +31,24 @@ ol.sources li:target{background:rgba(74,222,154,0.07);outline:1px solid rgba(74,
 .tier-off-label{color:var(--accent2);border-color:rgba(59,196,255,.35)}
 .tier-community{color:var(--accent3);border-color:rgba(245,158,11,.35)}
 .tier-preclinical{color:var(--text3)}
-footer{margin-top:50px;padding-top:22px;border-top:1px solid var(--border);color:var(--text3);font-size:13px}
+.src-end{margin-top:50px;padding-top:22px;border-top:1px solid var(--border);color:var(--text3);font-size:13px}
 </style>
+<link rel="preload" href="/vendor/fonts/inter-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=11c9796f8c">
 </head>
 <body>
-<div class="wrap">
+  <header class="site-head"><div class="site-head-in">
+    <a class="site-logo" href="/"><img src="/icons/logo-dark.svg" alt="TherapyLog" width="133" height="26"></a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/compounds/">Compounds</a>
+      <a href="/markers/">Markers</a>
+      <a href="/tools/">Tools</a>
+      <a href="/guide">Guide</a>
+      <a href="/pro">Pro</a>
+    </nav>
+    <a class="site-cta" href="/app">Open the app</a>
+  </div></header>
+<main class="wrap">
 <h1>Sources</h1>
 <p class="lede">Every source behind TherapyLog’s compound, lab-marker and protocol content, in one place. 621 works, linked to the original.</p>
 <p class="note">Where a claim in the app or on this site rests on something other than a
@@ -3849,11 +3861,22 @@ controlled human trial behind it, and this page says so rather than implying oth
         <span class="cited">Cited on <a href="/markers/lipoprotein-a/">/markers/lipoprotein-a/</a></span>
       </li>
     </ol>
-<footer>
-<p><a href="/">TherapyLog</a> &middot; <a href="/markers/">Lab markers</a> &middot; <a href="/compounds/">Compounds</a></p>
-<p>Reference material for adults managing their own protocols. Not medical advice, and not a
+<p class="src-end">Reference material for adults managing their own protocols. Not medical advice, and not a
 substitute for a clinician who can examine you and order tests.</p>
-</footer>
-</div>
+</main>
+  <footer class="site-foot"><div class="site-foot-in">
+    <div class="site-foot-brand"><img src="/icons/logo-dark.svg" alt="TherapyLog" width="133" height="26">
+      <p>Records and presents. Not a medical device, and nothing here is medical advice. Your physician decides.</p></div>
+    <div><h2>Reference</h2><ul>
+      <li><a href="/compounds/">Compounds</a></li><li><a href="/markers/">Lab markers</a></li>
+      <li><a href="/tools/">Tools</a></li><li><a href="/sources/">Sources</a></li></ul></div>
+    <div><h2>Product</h2><ul>
+      <li><a href="/app">Open the app</a></li><li><a href="/pro">Pro</a></li><li><a href="/guide">Guide</a></li>
+      <li><a href="/download">Download</a></li><li><a href="/support">Support</a></li><li><a href="/about/">About</a></li></ul></div>
+    <div><h2>Legal</h2><ul>
+      <li><a href="/privacy">Privacy Policy</a></li><li><a href="/health-data-privacy">Consumer Health Data</a></li>
+      <li><a href="/terms">Terms of Use</a></li></ul></div>
+    <p class="site-foot-legal">&copy; 2026 TherapyLog LLC &middot; Floresville, Texas &middot; <a href="mailto:hello@therapylog.app">hello@therapylog.app</a></p>
+  </div></footer>
 </body>
 </html>

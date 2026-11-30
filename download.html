@@ -5,412 +5,121 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Get TherapyLog — Plans & Pricing</title><meta property="og:type" content="website"><meta property="og:site_name" content="TherapyLog"><meta property="og:title" content="Get TherapyLog — Plans & Pricing"><meta property="og:description" content="Choose how you use TherapyLog. Free forever, Pro with managed AI, or BYOK for unlimited AI with your own key. No account required to get started."><meta property="og:url" content="https://therapylog.app/download"><meta property="og:image" content="https://therapylog.app/icons/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="TherapyLog — hormone therapy and peptide protocol tracking"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Get TherapyLog — Plans & Pricing"><meta name="twitter:description" content="Choose how you use TherapyLog. Free forever, Pro with managed AI, or BYOK for unlimited AI with your own key. No account required to get started."><meta name="twitter:image" content="https://therapylog.app/icons/og-image.png"><link rel="canonical" href="https://therapylog.app/download"><link rel="icon" href="/icons/icon.svg?v=2026-08-30" type="image/svg+xml"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=2026-08-30"><meta name="theme-color" content="#0a0c0f">
 <meta name="description" content="Choose how you use TherapyLog. Free forever, Pro with managed AI, or BYOK for unlimited AI with your own key. No account required to get started.">
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root {
-  --bg: #0a0c0f;
-  --s1: #111418;
-  --s2: #181c22;
-  --s3: #1e242d;
-  --border: rgba(255,255,255,0.07);
-  --border2: rgba(255,255,255,0.13);
-  --accent: #4ade9a;
-  --accent2: #3bc4ff;
-  --accent3: #2dd4bf;
-  --warn: #fb923c;
-  --text: #e8edf5;
-  --text2: #8a95a3;
-  --text3: #4a5568;
-  --danger: #f87171;
-  --st: env(safe-area-inset-top,0px);
-  --sb: env(safe-area-inset-bottom,0px);
-}
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-
-body {
-  font-family: "DM Sans", sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  min-height: 100vh;
-  line-height: 1.6;
-  overflow-x: hidden;
-}
-
-/* Ambient background glow */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  background:
-    radial-gradient(ellipse 70% 50% at 15% 10%, rgba(74,222,154,0.07) 0%, transparent 55%),
-    radial-gradient(ellipse 50% 40% at 85% 80%, rgba(59,196,255,0.06) 0%, transparent 55%),
-    radial-gradient(ellipse 40% 30% at 50% 50%, rgba(45,212,191,0.03) 0%, transparent 60%);
-  pointer-events: none;
-  z-index: 0;
-}
-
-.wrap {
-  position: relative;
-  z-index: 1;
-  max-width: 1000px;
-  margin: 0 auto;
-  padding: calc(var(--st) + 48px) 20px calc(var(--sb) + 64px);
-}
-
-/* ── Header ── */
-.brand {
-  text-align: center;
-  margin-bottom: 6px;
-}
-.brand img { height: 44px; }
-h1 {
-  font-family: "DM Serif Display", serif;
-  font-size: clamp(28px, 5vw, 42px);
-  letter-spacing: -0.02em;
-  text-align: center;
-  margin: 8px 0 10px;
-  line-height: 1.1;
-}
-.sub {
-  text-align: center;
-  color: var(--text2);
-  font-size: 15px;
-  max-width: 480px;
-  margin: 0 auto 48px;
-  line-height: 1.6;
-}
-
-/* ── Grid ── */
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 16px;
-  margin-bottom: 36px;
-}
-@media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
-
-/* ── Cards ── */
-.card {
-  background: var(--s1);
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  padding: 26px 22px 22px;
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  transition: border-color 0.2s, transform 0.18s;
-}
-.card:hover { transform: translateY(-2px); }
-.card.featured { border-color: rgba(74,222,154,0.35); }
-.card.byok-card { border-color: rgba(45,212,191,0.25); }
-
-/* badge */
-.badge {
-  position: absolute;
-  top: -12px;
-  left: 22px;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  padding: 4px 12px;
-  border-radius: 20px;
-}
-.badge-green  { background: var(--accent);  color: #0a0c0f; }
-.badge-teal   { background: var(--accent3); color: #0a0c0f; }
-.badge-orange { background: var(--warn);    color: #0a0c0f; }
-
-/* tier name */
-.tier-icon { font-size: 26px; margin-bottom: 10px; display: block; }
-.tier-name {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text2);
-  margin-bottom: 10px;
-}
-
-/* price */
-.price {
-  font-family: "DM Serif Display", serif;
-  font-size: 40px;
-  line-height: 1;
-  margin-bottom: 2px;
-  letter-spacing: -0.02em;
-}
-.price .per {
-  font-family: "DM Sans", sans-serif;
-  font-size: 14px;
-  font-weight: 400;
-  color: var(--text2);
-  letter-spacing: 0;
-}
-.price-note {
-  font-size: 12px;
-  color: var(--accent);
-  margin-bottom: 4px;
-  min-height: 16px;
-}
-.price-sub {
-  font-size: 12px;
-  color: var(--text2);
-  margin-bottom: 20px;
-  min-height: 16px;
-}
-
-/* features */
-.feats {
-  list-style: none;
-  flex: 1;
-  margin-bottom: 22px;
-}
-.feats li {
-  font-size: 12.5px;
-  color: var(--text);
-  padding: 5px 0 5px 22px;
-  position: relative;
-  line-height: 1.45;
-  border-bottom: 1px solid rgba(255,255,255,0.04);
-}
-.feats li:last-child { border-bottom: none; }
-.feats li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 8px;
-  width: 13px;
-  height: 13px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234ade9a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");
-  background-size: contain;
-  background-repeat: no-repeat;
-}
-.feats li.no {
-  color: var(--text3);
-}
-.feats li.no::before {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234a5568' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='18' y1='6' x2='6' y2='18'/%3E%3Cline x1='6' y1='6' x2='18' y2='18'/%3E%3C/svg%3E");
-}
-.feats li strong { color: var(--text); font-weight: 600; }
-
-/* buttons */
-.btn {
-  width: 100%;
-  padding: 13px 16px;
-  border-radius: 12px;
-  border: none;
-  font-family: "DM Sans", sans-serif;
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-  text-align: center;
-  text-decoration: none;
-  display: block;
-  transition: opacity 0.15s, transform 0.12s;
-  letter-spacing: 0.01em;
-}
-.btn:active { transform: scale(0.98); }
-.btn-green  { background: var(--accent);  color: #0a0c0f; }
-.btn-teal   { background: var(--accent3); color: #0a0c0f; }
-.btn-ghost  { background: var(--s3); color: var(--text); }
-.btn-outline {
-  background: transparent;
-  color: var(--text2);
-  border: 1px solid var(--border2);
-}
-.btn-disabled {
-  background: var(--s2);
-  color: var(--text3);
-  cursor: default;
-  border: 1px solid var(--border);
-}
-.btn + .btn { margin-top: 8px; }
-
-/* coming soon badge on button */
-.btn-soon {
-  background: var(--s2);
-  border: 1px solid var(--border2);
-  color: var(--text3);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-  cursor: default;
-}
-
-/* notify inline */
-.notify-inline {
-  margin-top: 8px;
-  display: flex;
-  gap: 6px;
-}
-.notify-inline input {
-  flex: 1;
-  background: var(--s2);
-  border: 1px solid var(--border2);
-  border-radius: 9px;
-  color: var(--text);
-  font-size: 13px;
-  font-family: "DM Sans", sans-serif;
-  padding: 10px 12px;
-  min-width: 0;
-}
-.notify-inline input::placeholder { color: var(--text3); }
-.notify-inline input:focus { outline: none; border-color: rgba(74,222,154,0.4); }
-.notify-inline button {
-  background: var(--s3);
-  border: 1px solid var(--border2);
-  border-radius: 9px;
-  color: var(--text);
-  font-size: 12px;
-  font-family: "DM Sans", sans-serif;
-  font-weight: 600;
-  padding: 10px 14px;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: background 0.15s;
-}
-.notify-inline button:hover { background: rgba(74,222,154,0.12); }
-.notify-msg { font-size: 11px; color: var(--accent); margin-top: 6px; min-height: 14px; }
-
-/* ── Comparison note ── */
-.compare-note {
-  background: var(--s1);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 16px 20px;
-  font-size: 13px;
-  color: var(--text2);
-  margin-bottom: 16px;
-  line-height: 1.6;
-}
-.compare-note strong { color: var(--text); font-weight: 600; }
-
-/* ── Footer ── */
-.foot {
-  text-align: center;
-  font-size: 12px;
-  color: var(--text3);
-  margin-top: 36px;
-  line-height: 1.9;
-}
-.foot a { color: var(--text2); text-decoration: none; }
-.foot a:hover { color: var(--text); }
+/* Get TherapyLog (W1 family). Tokens, header, footer and type come from
+   /assets/site.css (scripts/build-site-chrome.js); this is the page's own layout. */
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0}
+.dl{max-width:1280px;margin:0 auto;padding:56px var(--gutter) 24px}
+.dl h1,.dl h2{color:var(--color-text);font-weight:500}
+.dl p{color:var(--text2)}
+.dl-hero h1{font-size:clamp(36px,5.2vw,60px);line-height:1.05;letter-spacing:-0.035em;margin:0 0 16px}
+.dl-lede{font-size:clamp(17px,1.6vw,19px);line-height:1.6;max-width:36em;margin:0 0 28px}
+.dl-actions{display:flex;flex-wrap:wrap;gap:12px}
+.dl-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:var(--radius-md);
+  border:1px solid var(--color-divider);background:transparent;color:var(--color-text);font-size:15px;font-weight:500;text-decoration:none;cursor:pointer;white-space:nowrap}
+.dl-btn:hover{border-color:var(--color-muted);text-decoration:none}
+.dl-btn-p{border-color:var(--color-accent);color:var(--color-accent)}
+.dl-btn-p:hover{border-color:var(--color-accent);background:color-mix(in srgb,var(--color-accent) 12%,transparent)}
+.dl-btn:disabled{opacity:.6}
+.dl-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:48px}
+.dl-step{padding:22px;border-radius:var(--radius-lg);background:var(--color-surface);border:1px solid var(--color-divider)}
+.dl-num{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;font-size:14px;font-weight:500;
+  color:var(--color-accent-300);border:1px solid color-mix(in srgb,var(--color-accent) 50%,transparent);margin-bottom:12px}
+.dl-step h2{font-size:18px;margin:0 0 8px}
+.dl-step p{font-size:15px;line-height:1.6;margin:0 0 8px}
+.dl-step p:last-child{margin-bottom:0}
+.dl-plans,.dl-store{max-width:720px;margin-top:56px}
+.dl-plans h2,.dl-store h2{font-size:23px;margin:0 0 14px}
+.dl-plan-list{display:flex;flex-direction:column;border-top:1px solid var(--color-divider)}
+.dl-plan{display:grid;grid-template-columns:110px 1fr;gap:4px 16px;padding:14px 0;border-bottom:1px solid var(--color-divider);text-decoration:none;color:var(--color-text)}
+.dl-plan:hover{text-decoration:none}
+.dl-plan:hover .dl-plan-name{color:var(--color-accent)}
+.dl-plan-name{font-weight:500;grid-row:span 2}
+.dl-plan-price{font-size:15px;color:var(--color-text);font-variant-numeric:tabular-nums}
+.dl-plan-what{font-size:14.5px;color:var(--text2);line-height:1.5}
+.dl-fine{font-size:13.5px!important;line-height:1.6;color:var(--color-muted)!important;margin:16px 0 0}
+.dl-store p{font-size:15.5px;line-height:1.65;margin:0 0 14px}
+.dl-notify-row{display:flex;gap:10px;flex-wrap:wrap}
+.dl-notify-row input{flex:1 1 220px;min-height:48px;padding:0 14px;font-size:16px;border-radius:var(--radius-md);border:1px solid var(--color-divider);background:var(--color-surface);color:var(--color-text)}
+.dl-notify-row input:focus{outline:none;border-color:var(--color-accent)}
+.dl-notify-msg{font-size:14px;margin-top:10px;min-height:18px}
+.dl-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:560px){.dl{padding-top:36px}.dl-plan{grid-template-columns:1fr}.dl-plan-name{grid-row:auto}}
 </style>
-<script defer src="/_vercel/insights/script.js"></script><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script></head>
+<script defer src="/_vercel/insights/script.js"></script><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<!--tl:site-css-->
+<link rel="preload" href="/vendor/fonts/inter-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=11c9796f8c">
+<!--/tl:site-css-->
+</head>
 <body>
-<div class="wrap">
+<!--tl:site-head-->
+  <header class="site-head"><div class="site-head-in">
+    <a class="site-logo" href="/"><img src="/icons/logo-dark.svg" alt="TherapyLog" width="133" height="26"></a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/compounds/">Compounds</a>
+      <a href="/markers/">Markers</a>
+      <a href="/tools/">Tools</a>
+      <a href="/guide">Guide</a>
+      <a href="/pro">Pro</a>
+    </nav>
+    <a class="site-cta" href="/app">Open the app</a>
+  </div></header>
+<!--/tl:site-head-->
+<main class="dl">
 
-  <div class="brand"><img src="/icons/logo-dark.svg" alt="TherapyLog"></div>
-  <h1>Choose your plan</h1>
-  <p class="sub">Start free in any browser — no download, no account. Upgrade whenever you're ready.</p>
-
-  <div class="grid">
-
-    <!-- FREE -->
-    <div class="card">
-      <span class="tier-icon">🌐</span>
-      <div class="tier-name">Free Forever</div>
-      <div class="price">$0<span class="per"></span></div>
-      <div class="price-note"></div>
-      <div class="price-sub">No account required</div>
-      <ul class="feats">
-        <li>Works in any browser — no download</li>
-        <li>Protocol &amp; injection logging</li>
-        <li>Body and weight tracking</li>
-        <li>Dose calculator + syringe diagram</li>
-        <li>131-compound encyclopedia</li>
-        <li class="no">No bloodwork tracking</li>
-        <li class="no">No AI research assistant</li>
-        <li class="no">No clinical reports</li>
-      </ul>
-      <a href="https://therapylog.app/app" class="btn btn-ghost">Launch the free app →</a>
+  <section class="dl-hero">
+    <h1>Get TherapyLog</h1>
+    <p class="dl-lede">Start free in any browser: no download, no account. Install it to your home screen and it works like any other app. Upgrade whenever you're ready.</p>
+    <div class="dl-actions">
+      <a class="dl-btn dl-btn-p" href="https://therapylog.app/app">Open the web app <span aria-hidden="true">→</span></a>
+      <a class="dl-btn" href="https://therapylog.app/pro">Compare plans</a>
     </div>
+  </section>
 
-    <!-- PRO MANAGED -->
-    <div class="card featured">
-      <span class="badge badge-green">Most popular</span>
-      <span class="tier-icon">🤖</span>
-      <div class="tier-name">Pro — Managed AI</div>
-      <div class="price">$9.99<span class="per">/mo</span></div>
-      <div class="price-note">or $99.99/yr — save 17%</div>
-      <div class="price-sub">Web subscription · Stripe · cancel anytime</div>
-      <ul class="feats">
-        <li><strong>AI research assistant</strong> — 50 questions/month</li>
-        <li>AI lab scanner — photo to auto-fill bloodwork</li>
-        <li>Full bloodwork tracking (100+ markers)</li>
-        <li>Blood pressure and cycle tracking</li>
-        <li>Clinical reports and clinic mode</li>
-        <li>Symptom and side-effect logging</li>
-        <li>Automatic updates included</li>
-        <li>No API key needed</li>
-      </ul>
-      <a href="https://therapylog.app/pro" class="btn btn-green">Get Pro — subscribe now</a>
+  <section class="dl-steps" aria-label="Getting started">
+    <div class="dl-step">
+      <span class="dl-num">1</span>
+      <h2>Open it</h2>
+      <p>Go to <a href="https://therapylog.app/app">therapylog.app/app</a>. Everything you log stays on the device you log it on, so there is nothing to sign up for.</p>
     </div>
-
-    <!-- BYOK -->
-    <div class="card byok-card">
-      <span class="badge badge-teal">Best value</span>
-      <span class="tier-icon">🔑</span>
-      <div class="tier-name">BYOK — Unlimited AI</div>
-      <div class="price">$8.99<span class="per">/mo</span></div>
-      <div class="price-note">or $89.99/yr — save 17%</div>
-      <div class="price-sub">Web &amp; Android only · cancel anytime</div>
-      <ul class="feats">
-        <li><strong>Unlimited AI</strong> — no monthly question cap</li>
-        <li>AI lab scanner &amp; full clinical tools</li>
-        <li>Full bloodwork tracking (100+ markers)</li>
-        <li>Blood pressure and cycle tracking</li>
-        <li>Clinical reports and clinic mode</li>
-        <li>Symptom and side-effect logging</li>
-        <li>Uses your own Anthropic API key</li>
-        <li class="no">Web &amp; Android only — not for iOS</li>
-      </ul>
-      <a href="https://therapylog.app/pro" class="btn btn-teal">Get BYOK — subscribe now</a>
+    <div class="dl-step">
+      <span class="dl-num">2</span>
+      <h2>Put it on your home screen</h2>
+      <p><strong>iPhone or iPad:</strong> open it <strong>in Safari</strong> (Safari only), tap <strong>Share</strong>, then <strong>Add to Home Screen</strong>.</p>
+      <p><strong>Android:</strong> open it in Chrome and tap <strong>Install app</strong>, or menu, then <strong>Add to Home screen</strong>.</p>
+      <p>There's no APK to sideload and nothing to re-download later: the app updates itself, so you're always on the current version.</p>
     </div>
+    <div class="dl-step">
+      <span class="dl-num">3</span>
+      <h2>If you buy a plan</h2>
+      <p>A web purchase usually activates itself when you land back in the app. Your license key also arrives by email: to enter it, tap your initial at the top right of Today, then <strong>Restore purchases</strong>. New here? The <a href="https://therapylog.app/guide">user guide</a> walks through the whole app.</p>
+    </div>
+  </section>
 
-    <!-- Lifetime tier retired 24 Aug 2026. If it returns it needs its own
-         license path: the subscription token does not cover a one-time buy,
-         and the Stripe price sits on an archived product. -->
+  <section class="dl-plans">
+    <h2>Plans</h2>
+    <div class="dl-plan-list">
+      <a class="dl-plan" href="https://therapylog.app/app"><span class="dl-plan-name">Free</span><span class="dl-plan-price">$0</span><span class="dl-plan-what">The log, reminders, bloodwork you enter yourself, body composition, the Library and the calculators.</span></a>
+      <a class="dl-plan" href="https://therapylog.app/pro"><span class="dl-plan-name">Own key</span><span class="dl-plan-price">$8.99 a month or $89.99 a year</span><span class="dl-plan-what">Everything in Pro, with the assistant on your own Anthropic API key. Web and Android.</span></a>
+      <a class="dl-plan" href="https://therapylog.app/pro"><span class="dl-plan-name">Pro</span><span class="dl-plan-price">$9.99 a month or $99.99 a year</span><span class="dl-plan-what">Trends, supply, reports, levels, and the assistant managed for you.</span></a>
+    </div>
+    <p class="dl-fine">Monthly and annual plans <strong>renew automatically</strong> at the price shown, on the same date each period, until you cancel. Cancel any time from the Stripe billing portal linked in your receipt, or email <a href="mailto:hello@therapylog.app">hello@therapylog.app</a> and we&rsquo;ll do it &mdash; one message is enough. Cancelling stops the next charge; access runs to the end of the period you paid for. Web subscriptions are processed securely by Stripe.</p>
+  </section>
 
-  </div>
-
-  <!-- HOW TO INSTALL -->
-  <div class="compare-note" style="text-align:left">
-    <strong>How to install it on your phone</strong><br>
-    <span style="opacity:0.85">
-      <b>iPhone / iPad:</b> open therapylog.app/app <b>in Safari</b> (Safari only), tap <b>Share</b> → <b>Add to Home Screen</b>.<br>
-      <b>Android:</b> open it in Chrome and tap <b>Install app</b>, or menu → <b>Add to Home screen</b>.<br>
-      There's no APK to sideload and nothing to re-download later — the app updates itself, so you're always on the current version.
-      Your license key arrives by email; enter it once under <b>AI → Settings → Activate a license</b> (a web purchase usually activates itself when you land back in the app). New here? The <a href="https://therapylog.app/guide" style="color:#4ade9a">user guide</a> walks through the whole app.
-    </span>
-  </div>
-
-  <!-- Why there is no store listing -->
-  <div class="compare-note">
-    <strong>Install it from your browser — there's no store listing.</strong>
-    Add TherapyLog to your home screen from Safari on iPhone or Chrome on Android and it works like any other app, offline included. Staying off the App Store and Play Store is deliberate: it's what lets the app keep the full compound and dosing detail instead of cutting it to pass a review policy. Leave your email below for new compounds and features.
-    <div class="notify-inline" style="margin-top:12px">
+  <section class="dl-store">
+    <h2>Why there's no store listing</h2>
+    <p>Add TherapyLog to your home screen from Safari on iPhone or Chrome on Android and it works like any other app, offline included. Staying off the App Store and Play Store is deliberate: it's what lets the app keep the full compound and dosing detail instead of cutting it to pass a review policy. Leave your email for new compounds and features.</p>
+    <div class="dl-notify-row">
+      <label class="dl-sr" for="notify-email">Email address</label>
       <input type="email" id="notify-email" placeholder="your@email.com" autocomplete="email">
-      <button id="notify-btn" onclick="notifyMe()">Notify me</button>
+      <button type="button" class="dl-btn" id="notify-btn" onclick="notifyMe()">Notify me</button>
     </div>
-    <div class="notify-msg" id="notify-msg"></div>
-  </div>
+    <div class="dl-notify-msg" id="notify-msg" role="status"></div>
+  </section>
 
-  <div class="foot">
-    <div style="font-size:11.5px;line-height:1.6;margin-bottom:10px">Monthly and annual plans <strong>renew automatically</strong> at the price shown, on the same date each period, until you cancel. Cancel any time from the Stripe billing portal linked in your receipt, or email <a href="mailto:hello@therapylog.app">hello@therapylog.app</a> and we&rsquo;ll do it &mdash; one message is enough. Cancelling stops the next charge; access runs to the end of the period you paid for.</div>
-    Web subscriptions are processed securely by Stripe.<br>
-    <a href="https://therapylog.app">Home</a> ·
-    <a href="https://therapylog.app/guide">User guide</a> ·
-    <a href="/tools/">Tools</a> ·
-    <a href="https://therapylog.app/pro">Subscription page</a> ·
-    <a href="https://therapylog.app/privacy">Privacy</a> ·
-    <a href="https://therapylog.app/terms">Terms</a> ·
-    <a href="https://therapylog.app/health-data-privacy">Consumer Health Data</a> ·
-    <a href="https://therapylog.app/support">Support</a> ·
-    <a href="mailto:hello@therapylog.app">hello@therapylog.app</a>
-  </div>
-</div>
+</main>
 
 <script>
 var NOTIFY_ENDPOINT = "https://api.therapylog.app/api/launch-notify";
@@ -446,7 +155,7 @@ function notifyMe() {
   var msg   = document.getElementById("notify-msg");
   var email = (input.value || "").trim();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    msg.style.color = "#f87171";
+    msg.style.color = "var(--color-danger)";
     msg.textContent = "Please enter a valid email address.";
     return;
   }
@@ -461,22 +170,38 @@ function notifyMe() {
   .then(function(r){ return r.json().then(function(d){ return { ok: r.ok, d: d }; }); })
   .then(function(r){
     if (r.ok && r.d && r.d.ok) {
-      msg.style.color = "#4ade9a";
+      msg.style.color = "var(--color-accent-300)";
       msg.textContent = r.d.already
         ? "You're already on the list — we'll be in touch."
         : "You're on the list. We'll email you when new compounds and features land.";
       input.value = "";
     } else {
-      msg.style.color = "#f87171";
+      msg.style.color = "var(--color-danger)";
       msg.textContent = (r.d && r.d.error) ? r.d.error : "Something went wrong. Please try again.";
     }
   })
   .catch(function(){
-    msg.style.color = "#f87171";
+    msg.style.color = "var(--color-danger)";
     msg.textContent = "Connection error. Please try again.";
   })
   .finally(function(){ btn.disabled = false; btn.textContent = orig; });
 }
 </script>
+<!--tl:site-foot-->
+  <footer class="site-foot"><div class="site-foot-in">
+    <div class="site-foot-brand"><img src="/icons/logo-dark.svg" alt="TherapyLog" width="133" height="26">
+      <p>Records and presents. Not a medical device, and nothing here is medical advice. Your physician decides.</p></div>
+    <div><h2>Reference</h2><ul>
+      <li><a href="/compounds/">Compounds</a></li><li><a href="/markers/">Lab markers</a></li>
+      <li><a href="/tools/">Tools</a></li><li><a href="/sources/">Sources</a></li></ul></div>
+    <div><h2>Product</h2><ul>
+      <li><a href="/app">Open the app</a></li><li><a href="/pro">Pro</a></li><li><a href="/guide">Guide</a></li>
+      <li><a href="/download">Download</a></li><li><a href="/support">Support</a></li><li><a href="/about/">About</a></li></ul></div>
+    <div><h2>Legal</h2><ul>
+      <li><a href="/privacy">Privacy Policy</a></li><li><a href="/health-data-privacy">Consumer Health Data</a></li>
+      <li><a href="/terms">Terms of Use</a></li></ul></div>
+    <p class="site-foot-legal">&copy; 2026 TherapyLog LLC &middot; Floresville, Texas &middot; <a href="mailto:hello@therapylog.app">hello@therapylog.app</a></p>
+  </div></footer>
+<!--/tl:site-foot-->
 </body>
 </html>
