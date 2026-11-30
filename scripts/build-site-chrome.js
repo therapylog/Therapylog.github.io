@@ -34,7 +34,8 @@ const CHECK = process.argv.includes('--check');
    is added here; CI runs this script with --check. */
 const PAGES = [
   'index.html', 'pro.html', 'download.html', 'privacy.html', 'health-data-privacy.html', 'terms.html', 'support.html',
-  'partnership.html', '404.html', 'about/index.html', 'guide.html'
+  'partnership.html', '404.html', 'about/index.html', 'guide.html',
+  'directory/index.html', 'providers/index.html', 'providers/apply.html'
 ];
 
 const read = (rel) => fs.readFileSync(path.join(root, rel), 'utf8');

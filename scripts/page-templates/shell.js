@@ -192,7 +192,12 @@ const SECTIONS = [
 ];
 function siteHeader(canonical) {
   const path = String(canonical || '').replace(SITE, '');
-  const links = SECTIONS.map((x) => `<a href="${x.href}"${path.indexOf(x.href) === 0 ? ' class="on" aria-current="true"' : ''}>${x.label}</a>`);
+  /* A section is lit on its own pages only: /pro, not /providers. */
+  const inSection = (href) => {
+    const base = href.replace(/\/$/, '');
+    return path === base || path === base + '/' || path.indexOf(base + '/') === 0 || path === base + '.html';
+  };
+  const links = SECTIONS.map((x) => `<a href="${x.href}"${inSection(x.href) ? ' class="on" aria-current="true"' : ''}>${x.label}</a>`);
   return `  <header class="site-head"><div class="site-head-in">
     <a class="site-logo" href="/"><img src="/icons/logo-dark.svg" alt="TherapyLog" width="133" height="26"></a>
     <nav class="site-nav" aria-label="Site">

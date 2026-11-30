@@ -289,3 +289,9 @@ figure img{border-color:var(--color-divider)!important}
 /* A long app path in bold ("Health → Protocol → …") breaks rather than
    pushing the page sideways on a phone. */
 .wrap,.container,.page-wrap{overflow-wrap:break-word}
+.hero h1 span,.value-col h1 span{font-style:normal}
+/* The directory and provider pages wrote their greys as literals; they read
+   at the site's text colours now. */
+.step p,.step-body,.value-card p,.tier-desc,.section-sub,.hero p,.card-desc,.trust-stat-label,.who-body,.form-card>p,.value-col>p{color:var(--text2)!important}
+.section-label,.trust-stat-label,.app-stat-label,.form-section-title,.badge,.verified-badge{letter-spacing:0!important;text-transform:none!important;font-weight:500!important}
+.step,.value-card,.tier,.form-card,.app-preview,.pricing-summary,.apply-box,.card{background:var(--color-surface)!important;border-color:var(--color-divider)!important}
