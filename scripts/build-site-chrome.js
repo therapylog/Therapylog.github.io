@@ -78,6 +78,9 @@ function render(rel) {
   return html;
 }
 
+module.exports = { HEAD, css, version };
+if (require.main !== module) return;
+
 const out = [['assets/site.css', css]].concat(PAGES.map((rel) => [rel, render(rel)]));
 const stale = out.filter(([rel, s]) => {
   const abs = path.join(root, rel);

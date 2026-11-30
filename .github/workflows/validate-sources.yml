@@ -8,6 +8,8 @@ on:
       - 'markers/**'
       - 'compounds/**'
       - 'sources/**'
+      - 'src/site/**'
+      - 'src/ui/tokens.css'
       - '.github/workflows/validate-sources.yml'
   pull_request:
 jobs:
