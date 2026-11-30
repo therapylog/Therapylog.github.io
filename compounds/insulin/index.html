@@ -425,6 +425,30 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
 /* The share card (?og=1) in the one face. */
 .og h2{font-family:var(--font-ui);font-weight:500;font-size:58px;letter-spacing:-0.03em;line-height:1.08}
 .og-kicker{font-weight:500;letter-spacing:0.08em}
+
+/* W3: an article page's column and its sidebar. Below 960 the sidebar goes:
+   the page's own call to open the app stays in the article. */
+main.wrap>.ref-grid{max-width:none;display:grid;grid-template-columns:minmax(0,720px) minmax(260px,300px);gap:56px;align-items:start}
+.ref-main{min-width:0}
+.ref-main>*{max-width:720px}
+.ref-side{position:sticky;top:24px;display:flex;flex-direction:column;gap:14px;font-size:14.5px;line-height:1.5}
+.ref-side .shared{display:flex;flex-direction:column;gap:14px}
+.ref-box{padding:16px 18px;border-radius:var(--radius-lg);background:var(--color-surface);border:1px solid var(--color-divider)}
+.ref-label{font-size:13px;font-weight:500;color:var(--color-accent-300);margin:0 0 8px}
+.ref-toc ul,.ref-related ul{list-style:none;margin:0;padding:0}
+.ref-toc li{margin:0}
+.ref-toc a{display:block;padding:6px 0;color:var(--color-text);text-decoration:none;font-size:14px;line-height:1.4}
+.ref-toc a:hover{color:var(--color-accent)}
+.ref-track{border-color:color-mix(in srgb,var(--color-accent) 40%,transparent)}
+.ref-track-h{font-size:17px;font-weight:500;color:var(--color-text);margin:0 0 6px}
+.ref-track p{font-size:14px;color:var(--text2);margin:0 0 14px}
+.ref-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-accent);color:var(--color-accent);font-weight:500;text-decoration:none}
+.ref-btn:hover{background:color-mix(in srgb,var(--color-accent) 12%,transparent);text-decoration:none}
+.ref-related{padding:2px 4px}
+.ref-related a{display:block;padding:5px 0;color:var(--color-text);text-decoration:none}
+.ref-related a:hover{color:var(--color-accent)}
+h2[data-toc]{scroll-margin-top:16px}
+@media (max-width:960px){main.wrap>.ref-grid{display:block}.ref-side{display:none}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script></head>
 <body>
@@ -441,6 +465,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
   </div></header>
   <main class="wrap">
     <div class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/compounds/">Compounds</a> &rsaquo; Insulin</div>
+<div class="ref-grid"><div class="ref-main">
 <!--tl:c-->    <h1>Insulin: the one compound here where a mistake can kill you the same afternoon</h1>
 
     <p class="lede">This page exists because people use insulin for physique goals and because the information they find is usually written either by someone selling a protocol or by someone who will not discuss it at all. Neither helps. What follows is what the hormone does, what the evidence for the non-medical use actually is, and what the failure mode looks like &mdash; in enough detail to make a decision with.</p>
@@ -459,31 +484,31 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </dl>
     </div>
 
-    <h2>What insulin does</h2>
+    <h2 id="what-insulin-does" data-toc>What insulin does</h2>
     <p><span class="ev ev-est">Established clinical use</span> Insulin is a 51-amino-acid peptide hormone made by the beta cells of the pancreas. Its central job is to move things out of the bloodstream and into cells: glucose, amino acids and potassium. It switches the body from breaking fuel down to storing it &mdash; glycogen synthesis up, gluconeogenesis down, lipolysis suppressed, protein synthesis supported. It has been in clinical use since 1922 and there is no hormone in medicine that is better characterised.</p>
     <p>Injected insulin replaces or supplements that signal. In type 1 diabetes it is not a treatment but a requirement, and in type 2 it is added when other agents stop holding the line. Products differ mainly in timing: rapid-acting analogues (lispro, aspart) begin working within about fifteen minutes and are finished in a few hours; regular human insulin is slower on both ends; long-acting analogues (glargine, degludec) are designed to sit flat across a day or more. That difference in timing is the whole safety picture, which is why this page carries no single half-life figure &mdash; the number depends entirely on which product is in the vial.</p>
     <p>Everything else in this site&rsquo;s metabolic section is, in one way or another, about this hormone. <a href="/compounds/metformin/">Metformin</a> reduces hepatic glucose output and improves sensitivity to it. The <a href="/compounds/semaglutide/">GLP-1 agonists</a> amplify the body&rsquo;s own glucose-dependent insulin release. <a href="/compounds/berberine/">Berberine</a> and <a href="/compounds/acarbose/">acarbose</a> blunt the glucose load that provokes it. Insulin is the only one that bypasses the regulation entirely, and that is exactly what makes it different.</p>
 
-    <h2>Why it appears in bodybuilding, and what the evidence is</h2>
+    <h2 id="why-it-appears-in-bodybuilding-and-what-the-evidence-is" data-toc>Why it appears in bodybuilding, and what the evidence is</h2>
     <p><span class="ev ev-theo">Animal-only or theoretical</span> The physique rationale is nutrient partitioning: insulin drives glucose and amino acids into muscle, so administering it around training or around a large carbohydrate feed is supposed to fill glycogen faster and improve the anabolic response. It is usually described alongside growth hormone, on the reasoning that growth hormone raises glucose and insulin lowers it. At the top of the sport this is an open practice rather than a rumour.</p>
     <p>The evidence for benefit in a healthy, well-fed, resistance-trained person is not weak &mdash; it is absent. There are no controlled trials of insulin for muscle gain or body composition in non-diabetic athletes, and there is no realistic prospect of one, because no ethics committee will approve deliberately inducing hypoglycaemia in healthy volunteers for a physique endpoint. What exists is mechanism, case series and the testimony of people with a reason to be believed and a reason not to be.</p>
     <p>There is a specific reason to be sceptical of the mechanism as applied. In a person who is eating enough, training hard and already on supraphysiologic androgens, muscle protein synthesis is not obviously insulin-limited &mdash; the studies that separate insulin&rsquo;s effect from amino acid availability generally find that insulin permits protein synthesis rather than driving it, and that ordinary post-meal levels are enough to saturate that permission. Much of the visible change people attribute to it is glycogen and the water that comes with glycogen, which is real, and is not the same thing as tissue.</p>
     <p><span class="ev ev-est">Established clinical use</span> What is not in doubt is that insulin promotes fat storage with the same enthusiasm it promotes glycogen storage. It does not select for the outcome anyone wants.</p>
 
-    <h2>The failure mode</h2>
+    <h2 id="the-failure-mode" data-toc>The failure mode</h2>
     <p><span class="ev ev-est">Established clinical use</span> Hypoglycaemia is not a side effect of insulin in the way that nausea is a side effect of a GLP-1. It is the same action, taken further than intended. Every other compound on this site has a risk profile you would notice over weeks or months and could act on. This one has a risk that can begin within twenty minutes and be irreversible within an hour.</p>
     <p>The sequence is consistent. Early: sweating, tremor, a racing heart, hunger, anxiety &mdash; the adrenaline response to a falling glucose. Then the brain runs short: confusion, slurred speech, poor judgement, an inability to recognise what is happening or to do the simple thing that would fix it. Then seizure, then coma. The critical feature is that the stage where a person could still save themselves ends before the danger does. Once someone is unconscious, they cannot eat, and there is nothing about insulin that wears off fast enough to matter.</p>
     <p>That is why sleep is the recurring circumstance in the case reports. So is being alone. Hypoglycaemic deaths and permanent hypoglycaemic brain injury in bodybuilders are documented in the medical literature, and the accounts share a pattern: a dose taken, a meal that did not follow, and no one present. Prolonged neuroglycopenia does not always kill &mdash; sometimes it leaves someone alive with a brain that no longer works properly, which is the outcome that rarely gets discussed.</p>
     <p><span class="ev ev-est">Established clinical use</span> There is a second, quieter failure mode. Insulin drives potassium into cells along with glucose, and a large dose can drop serum potassium enough to cause arrhythmia. It is the reason hospitals give insulin deliberately to treat hyperkalaemia. It is invisible without a blood test, and it does not announce itself the way a hypo does.</p>
     <p>The margin also moves, which is the part that catches experienced users rather than new ones. Alcohol suppresses the liver&rsquo;s ability to release stored glucose, so the same dose goes further after drinking. Unplanned cardio, a hot shower, a sauna, heat, a missed or delayed meal, a smaller meal than expected, an injection into a site about to be exercised &mdash; each of these deepens the same drop. A dose that was fine ten times is not thereby a safe dose.</p>
 
-    <h2>Why there is no dose on this page, and what to know if it is in your protocol anyway</h2>
+    <h2 id="why-there-is-no-dose-on-this-page-and-what-to-know-if-it-is-" data-toc>Why there is no dose on this page, and what to know if it is in your protocol anyway</h2>
     <p>Every compound page on this site strips performance dosing, and this is the one where that policy needs no defending. Prescribed insulin is titrated by a clinician against measured glucose: an estimate from body weight and current control, then weeks of adjustment against readings. The dose is an output of measurement. There is no table it can be read off, and a number published here would be a number applied by someone whose circumstances it was never derived from.</p>
     <p>If insulin is in your protocol for any reason, medical or not, the boring part is the entire safety system. Glucose measured before and after each dose and again before sleep; a continuous glucose monitor if you can get one, because it is the only monitoring that works while you are asleep and it alarms before you would notice. Fast-acting carbohydrate within arm&rsquo;s reach every single time &mdash; glucose tablets, juice, regular soda, not something that needs cooking. Someone nearby who knows what you have taken and what a hypo looks like, because the person having one is the person least able to describe it. Glucagon, as a nasal powder or an auto-injector, is what that person uses when you can no longer swallow, and it is available on prescription. If someone is confused or unresponsive: emergency services first, glucagon if it is there, nothing by mouth into an unconscious person.</p>
     <p><span class="ev ev-est">Established clinical use</span> Two more things worth knowing plainly. Insulin syringes are marked in units rather than millilitres, and pens deliver in units too &mdash; unit-versus-millilitre confusion and pen-versus-syringe confusion are documented sources of tenfold overdose in hospitals, where people do this professionally. And in the United States, regular human insulin is sold without a prescription in most states, which makes the most dangerous compound in this reference also one of the easiest to obtain. Cheap and available are facts about supply chains, not about safety.</p>
     <p>The honest summary is that insulin has an unmatched record as replacement therapy for people who cannot make their own, and no controlled evidence at all as a physique drug, set against a failure mode that is fast, common in the case reports, and unforgiving of an ordinary bad day. That is a real trade-off and it belongs to the person making it, but it should be made with a doctor who knows what else you are taking rather than from a forum thread.</p>
 
-    <h2>The dosing rows the app records</h2>
+    <h2 id="the-dosing-rows-the-app-records" data-toc>The dosing rows the app records</h2>
 
     <p><span class="ev ev-est">Established clinical use</span> Reproduced from the app&rsquo;s reference so you can
       see what it holds, not as a recommendation. Which row applies to a particular person, if
@@ -501,7 +526,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </table>
     </div>
 
-    <h2>What the app monitors alongside it</h2>
+    <h2 id="what-the-app-monitors-alongside-it" data-toc>What the app monitors alongside it</h2>
 
     <p>The panel below is the app&rsquo;s own monitoring note for Insulin,
       verbatim. The analytes in it that have a page here are linked; those pages cover what each one measures, which assay produced it and how to read a trend.</p>
@@ -517,7 +542,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <li><a href="/markers/hba1c-and-fasting-glucose/">HbA1c and fasting glucose</a></li>
     </ul>
 
-    <h2>Drawbacks and risks the app records</h2>
+    <h2 id="drawbacks-and-risks-the-app-records" data-toc>Drawbacks and risks the app records</h2>
 
     <p>From the app&rsquo;s own entry. The first two items are the page: everything else is a consequence of them.</p>
 
@@ -539,7 +564,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       weigh it against your history, your other medications and your bloodwork.</p>
     </div>
 
-    <h2>Interaction rules that name Insulin</h2>
+    <h2 id="interaction-rules-that-name-insulin" data-toc>Interaction rules that name Insulin</h2>
 
     <p>From the app&rsquo;s interaction data, filtered so no rule naming a compound this
       site does not publish appears. Not exhaustive, and not a safety clearance: a combination
@@ -567,7 +592,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </div>
     </div>
 
-    <h2>Questions people actually ask</h2>
+    <h2 id="questions-people-actually-ask" data-toc>Questions people actually ask</h2>
 
     <h3>Is insulin legal to buy?</h3>
     <p>In the United States, regular human insulin &mdash; Humulin R and Novolin R &mdash; is sold
@@ -596,7 +621,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
          glucose and suppress appetite, so the same insulin dose goes further. Guidelines call for the insulin
          to be reduced when a GLP-1 is started or increased, under medical supervision.</p>
 
-    <h2>Where the load-bearing numbers come from</h2>
+    <h2 id="where-the-load-bearing-numbers-come-from" data-toc>Where the load-bearing numbers come from</h2>
 
     <p>Named rather than linked. Publisher URLs move, and a citation that resolves to a
       404 two years from now is worse than one you can search for by name &mdash; every entry
@@ -623,6 +648,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <a href="/app?utm_source=tools&amp;utm_medium=web&amp;utm_campaign=compound-insulin"
          id="tl-cta" data-campaign="compound-insulin">Save this dose to your log</a>
     </div><!--/tl:c-->
+</div><aside class="ref-side" aria-label="On this page and related"><div class="shared"><nav class="ref-box ref-toc" aria-label="On this page"><p class="ref-label">On this page</p><ul><li><a href="#what-insulin-does">What insulin does</a></li><li><a href="#why-it-appears-in-bodybuilding-and-what-the-evidence-is">Why it appears in bodybuilding, and what the evidence is</a></li><li><a href="#the-failure-mode">The failure mode</a></li><li><a href="#why-there-is-no-dose-on-this-page-and-what-to-know-if-it-is-">Why there is no dose on this page, and what to know if it is in your protocol anyway</a></li><li><a href="#the-dosing-rows-the-app-records">The dosing rows the app records</a></li><li><a href="#what-the-app-monitors-alongside-it">What the app monitors alongside it</a></li><li><a href="#drawbacks-and-risks-the-app-records">Drawbacks and risks the app records</a></li><li><a href="#interaction-rules-that-name-insulin">Interaction rules that name Insulin</a></li><li><a href="#questions-people-actually-ask">Questions people actually ask</a></li><li><a href="#where-the-load-bearing-numbers-come-from">Where the load-bearing numbers come from</a></li></ul></nav><div class="ref-box ref-track"><p class="ref-track-h">Track it in TherapyLog</p><p>Log doses and sites, see the estimated level, and check it against your stack.</p><a class="ref-btn" href="/app">Open the app</a></div><div class="ref-related"><p class="ref-label">Related tools</p><ul><li><a href="/tools/stack-checker/">Combination checker</a></li></ul></div></div></aside></div>
     <div class="byline">
       <p><strong>Built by Joel Gonzales, founder of TherapyLog.</strong> Not a clinician.
       Last reviewed 8 September 2026. The calculator on this page runs the same code as the app;

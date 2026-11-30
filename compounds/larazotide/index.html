@@ -425,6 +425,30 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
 /* The share card (?og=1) in the one face. */
 .og h2{font-family:var(--font-ui);font-weight:500;font-size:58px;letter-spacing:-0.03em;line-height:1.08}
 .og-kicker{font-weight:500;letter-spacing:0.08em}
+
+/* W3: an article page's column and its sidebar. Below 960 the sidebar goes:
+   the page's own call to open the app stays in the article. */
+main.wrap>.ref-grid{max-width:none;display:grid;grid-template-columns:minmax(0,720px) minmax(260px,300px);gap:56px;align-items:start}
+.ref-main{min-width:0}
+.ref-main>*{max-width:720px}
+.ref-side{position:sticky;top:24px;display:flex;flex-direction:column;gap:14px;font-size:14.5px;line-height:1.5}
+.ref-side .shared{display:flex;flex-direction:column;gap:14px}
+.ref-box{padding:16px 18px;border-radius:var(--radius-lg);background:var(--color-surface);border:1px solid var(--color-divider)}
+.ref-label{font-size:13px;font-weight:500;color:var(--color-accent-300);margin:0 0 8px}
+.ref-toc ul,.ref-related ul{list-style:none;margin:0;padding:0}
+.ref-toc li{margin:0}
+.ref-toc a{display:block;padding:6px 0;color:var(--color-text);text-decoration:none;font-size:14px;line-height:1.4}
+.ref-toc a:hover{color:var(--color-accent)}
+.ref-track{border-color:color-mix(in srgb,var(--color-accent) 40%,transparent)}
+.ref-track-h{font-size:17px;font-weight:500;color:var(--color-text);margin:0 0 6px}
+.ref-track p{font-size:14px;color:var(--text2);margin:0 0 14px}
+.ref-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-accent);color:var(--color-accent);font-weight:500;text-decoration:none}
+.ref-btn:hover{background:color-mix(in srgb,var(--color-accent) 12%,transparent);text-decoration:none}
+.ref-related{padding:2px 4px}
+.ref-related a{display:block;padding:5px 0;color:var(--color-text);text-decoration:none}
+.ref-related a:hover{color:var(--color-accent)}
+h2[data-toc]{scroll-margin-top:16px}
+@media (max-width:960px){main.wrap>.ref-grid{display:block}.ref-side{display:none}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script></head>
 <body>
@@ -441,6 +465,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
   </div></header>
   <main class="wrap">
     <div class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/compounds/">Compounds</a> &rsaquo; Larazotide</div>
+<div class="ref-grid"><div class="ref-main">
 <!--tl:c-->    <h1>Larazotide: a zonulin antagonist that reached phase IIb and stopped there</h1>
 
     <p class="lede">Most peptides discussed for gut health have never been in a controlled human trial. Larazotide has been in several, in a real patient population, with a real endpoint &mdash; and it still is not approved. The gap between those two facts is the useful part of this page.</p>
@@ -473,22 +498,22 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </dl>
     </div>
 
-    <h2>Zonulin, tight junctions and a specific mechanism</h2>
+    <h2 id="zonulin-tight-junctions-and-a-specific-mechanism" data-toc>Zonulin, tight junctions and a specific mechanism</h2>
     <p><span class="ev ev-est">Established clinical use</span> The cells lining the small intestine are sealed to one another by tight junctions, protein complexes that decide what crosses between cells rather than through them. Zonulin is a signalling protein that loosens those junctions. In celiac disease, gluten fragments trigger zonulin release, permeability rises, and immunogenic peptides reach the tissue underneath. Larazotide is an eight-amino-acid peptide that antagonises that pathway, and it is designed to act in the gut lumen rather than systemically.</p>
     <p>That is a narrower and better-specified mechanism than most of this category offers. It is worth contrasting with <a href="/compounds/bpc-157/">BPC-157</a>, which is discussed for gut repair on the basis of animal healing models and has no human trial data at all. Larazotide targets one protein interaction and was tested against a clinical endpoint; BPC-157 is a broader claim with a thinner base. The app&rsquo;s own notes put them together as complementary, and the honest version of that is that one of them has been measured in patients.</p>
     <p>Because the peptide is meant to work at the epithelial surface, systemic absorption is low by design. That is a deliberate feature, not a limitation, and it explains why the route is oral rather than injected.</p>
 
-    <h2>What the trials actually found</h2>
+    <h2 id="what-the-trials-actually-found" data-toc>What the trials actually found</h2>
     <p><span class="ev ev-off">Off-label or community practice</span> Larazotide has been through phase II trials in celiac disease in patients already following a gluten-free diet but still symptomatic. A phase IIb study reported a reduction in symptom scores at the lowest of the doses tested, with the higher doses performing no better &mdash; an inverted dose response that the investigators discussed openly and that is unusual enough to be worth stating plainly.</p>
     <p>A phase III trial was subsequently begun and was discontinued after an interim analysis indicated it was unlikely to meet its primary endpoint. That is the most important sentence on this page, and it is the one that marketing copy for the peptide tends to omit. Phase IIb data is a reason to keep studying a compound; it is not evidence of benefit, and here the larger, better-powered study did not confirm it.</p>
     <p><span class="ev ev-theo">Animal-only or theoretical</span> Uses outside celiac disease &mdash; irritable bowel syndrome, non-alcoholic steatohepatitis, the broad idea of &ldquo;leaky gut&rdquo; as a driver of systemic disease &mdash; rest on the mechanism rather than on outcome data. Intestinal permeability is measurable and is genuinely abnormal in several conditions. Whether reducing it changes how a person feels is a separate question, and outside celiac disease it has not been answered.</p>
 
-    <h2>What to watch, and what there is to watch with</h2>
+    <h2 id="what-to-watch-and-what-there-is-to-watch-with" data-toc>What to watch, and what there is to watch with</h2>
     <p>The app records symptom tracking, inflammatory markers and zonulin levels through specialty laboratories. Serum zonulin assays are worth a caution: the commercial tests have been criticised for measuring proteins other than the intended target, so a number from one is weaker evidence than it appears. Symptom scores kept consistently over weeks are the more defensible measurement here.</p>
     <p>Tolerability across the trials was broadly comparable to placebo, with gastrointestinal complaints the most commonly reported events on both arms. That is a reassuring profile within a trial population and a defined duration, and it says nothing about use for longer than the twelve weeks studied. Anyone with celiac disease considering this should be discussing it with the gastroenterologist already managing the diagnosis, not substituting it for the gluten-free diet the trials required participants to stay on.</p>
     <p><span class="ev ev-est">Established clinical use</span> Sourcing is a real constraint. The compound is an investigational drug under an IND, not a supplement, so material sold outside that framework is not the trial product and no one has verified that it is the same molecule at the same purity. This site names no vendor and this page does not tell you where to get it.</p>
 
-    <h2>The dosing rows the app records</h2>
+    <h2 id="the-dosing-rows-the-app-records" data-toc>The dosing rows the app records</h2>
 
     <p><span class="ev ev-off">Off-label or community practice</span> Reproduced from the app&rsquo;s reference so you can
       see what it holds, not as a recommendation. Which row applies to a particular person, if
@@ -505,7 +530,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </table>
     </div>
 
-    <h2>What the app monitors alongside it</h2>
+    <h2 id="what-the-app-monitors-alongside-it" data-toc>What the app monitors alongside it</h2>
 
     <p>The panel below is the app&rsquo;s own monitoring note for Larazotide,
       verbatim. None of the analytes it names has a page here yet.</p>
@@ -516,7 +541,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </dl>
     </div>
 
-    <h2>Drawbacks and risks the app records</h2>
+    <h2 id="drawbacks-and-risks-the-app-records" data-toc>Drawbacks and risks the app records</h2>
 
     <p>From the app&rsquo;s own entry. The first line understates the position &mdash; the phase III programme was stopped early, which is more than an absence of approval.</p>
 
@@ -536,7 +561,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       weigh it against your history, your other medications and your bloodwork.</p>
     </div>
 
-    <h2>Questions people actually ask</h2>
+    <h2 id="questions-people-actually-ask" data-toc>Questions people actually ask</h2>
 
     <h3>Is larazotide approved anywhere?</h3>
     <p>No. It has been through phase II trials in celiac disease and a phase III trial that was
@@ -554,7 +579,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
          other proteins. Treat a result as suggestive at best, and take a consistent symptom record more
          seriously than a single number.</p>
 
-    <h2>Where the load-bearing numbers come from</h2>
+    <h2 id="where-the-load-bearing-numbers-come-from" data-toc>Where the load-bearing numbers come from</h2>
 
     <p>Named rather than linked. Publisher URLs move, and a citation that resolves to a
       404 two years from now is worse than one you can search for by name &mdash; every entry
@@ -576,6 +601,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <a href="/app?utm_source=tools&amp;utm_medium=web&amp;utm_campaign=compound-larazotide"
          id="tl-cta" data-campaign="compound-larazotide">Save this dose to your log</a>
     </div><!--/tl:c-->
+</div><aside class="ref-side" aria-label="On this page and related"><div class="shared"><nav class="ref-box ref-toc" aria-label="On this page"><p class="ref-label">On this page</p><ul><li><a href="#zonulin-tight-junctions-and-a-specific-mechanism">Zonulin, tight junctions and a specific mechanism</a></li><li><a href="#what-the-trials-actually-found">What the trials actually found</a></li><li><a href="#what-to-watch-and-what-there-is-to-watch-with">What to watch, and what there is to watch with</a></li><li><a href="#the-dosing-rows-the-app-records">The dosing rows the app records</a></li><li><a href="#what-the-app-monitors-alongside-it">What the app monitors alongside it</a></li><li><a href="#drawbacks-and-risks-the-app-records">Drawbacks and risks the app records</a></li><li><a href="#questions-people-actually-ask">Questions people actually ask</a></li><li><a href="#where-the-load-bearing-numbers-come-from">Where the load-bearing numbers come from</a></li></ul></nav><div class="ref-box ref-track"><p class="ref-track-h">Track it in TherapyLog</p><p>Log doses and sites, see the estimated level, and check it against your stack.</p><a class="ref-btn" href="/app">Open the app</a></div></div></aside></div>
     <div class="byline">
       <p><strong>Built by Joel Gonzales, founder of TherapyLog.</strong> Not a clinician.
       Last reviewed 8 September 2026. The calculator on this page runs the same code as the app;

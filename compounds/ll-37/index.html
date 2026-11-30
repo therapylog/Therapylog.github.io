@@ -425,6 +425,30 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
 /* The share card (?og=1) in the one face. */
 .og h2{font-family:var(--font-ui);font-weight:500;font-size:58px;letter-spacing:-0.03em;line-height:1.08}
 .og-kicker{font-weight:500;letter-spacing:0.08em}
+
+/* W3: an article page's column and its sidebar. Below 960 the sidebar goes:
+   the page's own call to open the app stays in the article. */
+main.wrap>.ref-grid{max-width:none;display:grid;grid-template-columns:minmax(0,720px) minmax(260px,300px);gap:56px;align-items:start}
+.ref-main{min-width:0}
+.ref-main>*{max-width:720px}
+.ref-side{position:sticky;top:24px;display:flex;flex-direction:column;gap:14px;font-size:14.5px;line-height:1.5}
+.ref-side .shared{display:flex;flex-direction:column;gap:14px}
+.ref-box{padding:16px 18px;border-radius:var(--radius-lg);background:var(--color-surface);border:1px solid var(--color-divider)}
+.ref-label{font-size:13px;font-weight:500;color:var(--color-accent-300);margin:0 0 8px}
+.ref-toc ul,.ref-related ul{list-style:none;margin:0;padding:0}
+.ref-toc li{margin:0}
+.ref-toc a{display:block;padding:6px 0;color:var(--color-text);text-decoration:none;font-size:14px;line-height:1.4}
+.ref-toc a:hover{color:var(--color-accent)}
+.ref-track{border-color:color-mix(in srgb,var(--color-accent) 40%,transparent)}
+.ref-track-h{font-size:17px;font-weight:500;color:var(--color-text);margin:0 0 6px}
+.ref-track p{font-size:14px;color:var(--text2);margin:0 0 14px}
+.ref-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-accent);color:var(--color-accent);font-weight:500;text-decoration:none}
+.ref-btn:hover{background:color-mix(in srgb,var(--color-accent) 12%,transparent);text-decoration:none}
+.ref-related{padding:2px 4px}
+.ref-related a{display:block;padding:5px 0;color:var(--color-text);text-decoration:none}
+.ref-related a:hover{color:var(--color-accent)}
+h2[data-toc]{scroll-margin-top:16px}
+@media (max-width:960px){main.wrap>.ref-grid{display:block}.ref-side{display:none}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script></head>
 <body>
@@ -441,6 +465,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
   </div></header>
   <main class="wrap">
     <div class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/compounds/">Compounds</a> &rsaquo; LL-37</div>
+<div class="ref-grid"><div class="ref-main">
 <!--tl:c-->    <h1>LL-37: the body’s own antimicrobial peptide, and why injecting it is not obviously a good idea</h1>
 
     <p class="lede">Genuine innate immunity, well characterised, made by your own cells and dependent on vitamin D. It also has a documented role in driving autoimmune inflammation, which is the part that rarely accompanies the enthusiasm.</p>
@@ -473,21 +498,21 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </dl>
     </div>
 
-    <h2>What it is and what it does</h2>
+    <h2 id="what-it-is-and-what-it-does" data-toc>What it is and what it does</h2>
     <p><span class="ev ev-est">Established clinical use</span> LL-37 is the active fragment of hCAP18, the only cathelicidin humans make. It is produced by neutrophils, macrophages and epithelial surfaces, and it disrupts bacterial membranes directly, neutralises endotoxin, and acts as a signalling molecule &mdash; recruiting immune cells, promoting wound repair, and interfering with biofilms. That is textbook innate immunity rather than a claim.</p>
     <p><span class="ev ev-est">Established clinical use</span> Its production is directly vitamin D dependent: the gene carries a vitamin D response element, and cathelicidin expression falls when vitamin D is low. That is a real and well-established link, and it is the single most actionable thing on this page &mdash; a person with low vitamin D and an interest in LL-37 has a cheaper, safer and better-evidenced route to raising it. The <a href="/markers/vitamin-d/">vitamin D page</a> covers how the number is read and why the optimal band is contested.</p>
 
-    <h2>The double edge</h2>
+    <h2 id="the-double-edge" data-toc>The double edge</h2>
     <p><span class="ev ev-est">Established clinical use</span> LL-37 is not simply protective. In psoriasis it complexes with self-DNA and self-RNA and drives plasmacytoid dendritic cells to produce interferon, which is a core mechanism of the disease; it is a recognised autoantigen in psoriasis and has been implicated in lupus, rheumatoid arthritis and atherosclerosis. Elevated cathelicidin is a feature of several inflammatory conditions rather than a marker of good defence.</p>
     <p>That is why the app&rsquo;s drawbacks list says it may exacerbate autoimmune conditions, and it is a stronger caution than that phrasing suggests. Administering more of a peptide that is part of the pathogenic mechanism in psoriasis, to someone with psoriasis, is not a neutral act. Anyone with an autoimmune or autoinflammatory diagnosis should treat this as a conversation with the clinician managing it rather than a supplement decision.</p>
     <p><span class="ev ev-theo">Animal-only or theoretical</span> Local injection-site inflammation is the common practical effect and follows from the same biology &mdash; it is an inflammatory mediator, so injecting it inflames things.</p>
 
-    <h2>Evidence and sourcing</h2>
+    <h2 id="evidence-and-sourcing" data-toc>Evidence and sourcing</h2>
     <p><span class="ev ev-theo">Animal-only or theoretical</span> There is no published randomised trial of systemic LL-37 for any indication. Topical work in wound healing exists and is more advanced; the systemic use is extrapolation. The app records no half-life, because none has been published, which is why the fact box carries no pharmacokinetic rows.</p>
     <p>There is also a delivery problem intrinsic to the molecule: peptides of this kind are degraded quickly and bind serum proteins, so how much of an injected dose reaches anywhere useful in an active form is unknown.</p>
     <p>No approved product, so identity and purity rest with whoever made the vial. The app&rsquo;s panel &mdash; complete blood count, vitamin D, CRP &mdash; is sensible, and vitamin D is on it for the reason above rather than as a formality. This site names no vendor.</p>
 
-    <h2>The dosing rows the app records</h2>
+    <h2 id="the-dosing-rows-the-app-records" data-toc>The dosing rows the app records</h2>
 
     <p><span class="ev ev-off">Off-label or community practice</span> Reproduced from the app&rsquo;s reference so you can
       see what it holds, not as a recommendation. Which row applies to a particular person, if
@@ -505,7 +530,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </table>
     </div>
 
-    <h2>What the app monitors alongside it</h2>
+    <h2 id="what-the-app-monitors-alongside-it" data-toc>What the app monitors alongside it</h2>
 
     <p>The panel below is the app&rsquo;s own monitoring note for LL-37,
       verbatim. The analytes in it that have a page here are linked; those pages cover what each one measures, which assay produced it and how to read a trend.</p>
@@ -520,7 +545,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <li><a href="/markers/vitamin-d/">Vitamin D (25-OH-D)</a></li>
     </ul>
 
-    <h2>Drawbacks and risks the app records</h2>
+    <h2 id="drawbacks-and-risks-the-app-records" data-toc>Drawbacks and risks the app records</h2>
 
     <p>From the app&rsquo;s own entry, and the autoimmune item deserves more weight than its position gives it — this peptide is part of the disease mechanism in psoriasis.</p>
 
@@ -540,7 +565,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       weigh it against your history, your other medications and your bloodwork.</p>
     </div>
 
-    <h2>Questions people actually ask</h2>
+    <h2 id="questions-people-actually-ask" data-toc>Questions people actually ask</h2>
 
     <h3>Is vitamin D a better route to raising it?</h3>
     <p>For most people, yes. Cathelicidin expression is directly vitamin D dependent, and correcting a
@@ -556,7 +581,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
     <p>Because it is an inflammatory signalling molecule as well as an antimicrobial one. Local
          inflammation is the mechanism working, not an impurity.</p>
 
-    <h2>Where the load-bearing numbers come from</h2>
+    <h2 id="where-the-load-bearing-numbers-come-from" data-toc>Where the load-bearing numbers come from</h2>
 
     <p>Named rather than linked. Publisher URLs move, and a citation that resolves to a
       404 two years from now is worse than one you can search for by name &mdash; every entry
@@ -577,6 +602,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <a href="/app?utm_source=tools&amp;utm_medium=web&amp;utm_campaign=compound-ll-37"
          id="tl-cta" data-campaign="compound-ll-37">Save this dose to your log</a>
     </div><!--/tl:c-->
+</div><aside class="ref-side" aria-label="On this page and related"><div class="shared"><nav class="ref-box ref-toc" aria-label="On this page"><p class="ref-label">On this page</p><ul><li><a href="#what-it-is-and-what-it-does">What it is and what it does</a></li><li><a href="#the-double-edge">The double edge</a></li><li><a href="#evidence-and-sourcing">Evidence and sourcing</a></li><li><a href="#the-dosing-rows-the-app-records">The dosing rows the app records</a></li><li><a href="#what-the-app-monitors-alongside-it">What the app monitors alongside it</a></li><li><a href="#drawbacks-and-risks-the-app-records">Drawbacks and risks the app records</a></li><li><a href="#questions-people-actually-ask">Questions people actually ask</a></li><li><a href="#where-the-load-bearing-numbers-come-from">Where the load-bearing numbers come from</a></li></ul></nav><div class="ref-box ref-track"><p class="ref-track-h">Track it in TherapyLog</p><p>Log doses and sites, see the estimated level, and check it against your stack.</p><a class="ref-btn" href="/app">Open the app</a></div></div></aside></div>
     <div class="byline">
       <p><strong>Built by Joel Gonzales, founder of TherapyLog.</strong> Not a clinician.
       Last reviewed 8 September 2026. The calculator on this page runs the same code as the app;

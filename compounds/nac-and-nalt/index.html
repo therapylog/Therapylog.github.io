@@ -425,6 +425,30 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
 /* The share card (?og=1) in the one face. */
 .og h2{font-family:var(--font-ui);font-weight:500;font-size:58px;letter-spacing:-0.03em;line-height:1.08}
 .og-kicker{font-weight:500;letter-spacing:0.08em}
+
+/* W3: an article page's column and its sidebar. Below 960 the sidebar goes:
+   the page's own call to open the app stays in the article. */
+main.wrap>.ref-grid{max-width:none;display:grid;grid-template-columns:minmax(0,720px) minmax(260px,300px);gap:56px;align-items:start}
+.ref-main{min-width:0}
+.ref-main>*{max-width:720px}
+.ref-side{position:sticky;top:24px;display:flex;flex-direction:column;gap:14px;font-size:14.5px;line-height:1.5}
+.ref-side .shared{display:flex;flex-direction:column;gap:14px}
+.ref-box{padding:16px 18px;border-radius:var(--radius-lg);background:var(--color-surface);border:1px solid var(--color-divider)}
+.ref-label{font-size:13px;font-weight:500;color:var(--color-accent-300);margin:0 0 8px}
+.ref-toc ul,.ref-related ul{list-style:none;margin:0;padding:0}
+.ref-toc li{margin:0}
+.ref-toc a{display:block;padding:6px 0;color:var(--color-text);text-decoration:none;font-size:14px;line-height:1.4}
+.ref-toc a:hover{color:var(--color-accent)}
+.ref-track{border-color:color-mix(in srgb,var(--color-accent) 40%,transparent)}
+.ref-track-h{font-size:17px;font-weight:500;color:var(--color-text);margin:0 0 6px}
+.ref-track p{font-size:14px;color:var(--text2);margin:0 0 14px}
+.ref-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-accent);color:var(--color-accent);font-weight:500;text-decoration:none}
+.ref-btn:hover{background:color-mix(in srgb,var(--color-accent) 12%,transparent);text-decoration:none}
+.ref-related{padding:2px 4px}
+.ref-related a{display:block;padding:5px 0;color:var(--color-text);text-decoration:none}
+.ref-related a:hover{color:var(--color-accent)}
+h2[data-toc]{scroll-margin-top:16px}
+@media (max-width:960px){main.wrap>.ref-grid{display:block}.ref-side{display:none}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script></head>
 <body>
@@ -441,6 +465,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
   </div></header>
   <main class="wrap">
     <div class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/compounds/">Compounds</a> &rsaquo; NAC / NALT</div>
+<div class="ref-grid"><div class="ref-main">
 <!--tl:c-->    <h1>NAC and NALT: two different amino acid derivatives sold as one entry</h1>
 
     <p class="lede">The app holds these as one entry and they are not one compound. One is a glutathione precursor with a genuine approved use; the other is a catecholamine precursor with a much weaker case. Separating them is most of what this page is for.</p>
@@ -459,22 +484,22 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </dl>
     </div>
 
-    <h2>NAC: the one with an approval behind it</h2>
+    <h2 id="nac-the-one-with-an-approval-behind-it" data-toc>NAC: the one with an approval behind it</h2>
     <p><span class="ev ev-est">Established clinical use</span> N-acetylcysteine is a cysteine donor, and cysteine is the rate-limiting amino acid for glutathione synthesis &mdash; the cell&rsquo;s principal antioxidant. That is not a supplement claim: intravenous NAC is the standard antidote for paracetamol overdose, where it works by restoring hepatic glutathione, and it is on the WHO essential medicines list for that reason. It is also used as a mucolytic.</p>
     <p><span class="ev ev-off">Off-label or community practice</span> The uses people take it for &mdash; psychiatric conditions, compulsive behaviours, respiratory health, liver support &mdash; rest on a mixed body of trials. There is reasonable randomised evidence in trichotillomania and some in obsessive-compulsive and substance-use disorders; results elsewhere are inconsistent. It is one of the better-evidenced supplements in this reference and that is a low bar being cleared rather than a strong claim.</p>
     <p>Its regulatory position in the United States has been contested, because it was approved as a drug before being marketed as a supplement &mdash; which is what the app&rsquo;s own string means by "in flux". It remains widely available.</p>
 
-    <h2>NALT: a different molecule with a narrower case</h2>
+    <h2 id="nalt-a-different-molecule-with-a-narrower-case" data-toc>NALT: a different molecule with a narrower case</h2>
     <p><span class="ev ev-est">Established clinical use</span> N-acetyl L-tyrosine is a more soluble form of tyrosine, the precursor to dopamine, noradrenaline and adrenaline, and also to thyroid hormone. The case for supplementing it is specific: tyrosine appears to help cognitive performance under conditions that deplete catecholamines &mdash; cold, sleep deprivation, sustained stress &mdash; and much less under ordinary conditions.</p>
     <p><span class="ev ev-theo">Animal-only or theoretical</span> Whether the acetylated form is actually better is questionable. It is more water-soluble, and there is evidence that a substantial fraction is excreted unchanged rather than deacetylated to free tyrosine, which would make it a worse delivery vehicle rather than a better one. Plain L-tyrosine is cheaper and is what most of the trials used.</p>
     <p>It also competes with other large neutral amino acids for transport across the blood-brain barrier, which is why it is taken away from protein-containing meals. That detail is in the app&rsquo;s own drawbacks list and it is the one that most often explains a disappointing result.</p>
 
-    <h2>What each is worth watching</h2>
+    <h2 id="what-each-is-worth-watching" data-toc>What each is worth watching</h2>
     <p>NAC&rsquo;s common effect is gastrointestinal at higher amounts. The interaction worth knowing is that it may reduce the efficacy of some chemotherapy, which is the app&rsquo;s own note and is a conversation for anyone in oncology care rather than a footnote. It also has mild antiplatelet activity.</p>
     <p>NALT&rsquo;s constraint is that it feeds a pathway shared with thyroid hormone synthesis and with catecholamines, so anyone on thyroid medication, on a monoamine oxidase inhibitor, or with hyperthyroidism should be raising it with a clinician rather than treating it as inert.</p>
     <p>The app records liver enzymes on the panel, noting NAC is hepatoprotective. That is reasonable and it is also worth saying plainly that "hepatoprotective" does not make an oral androgen safe &mdash; taking NAC alongside something that stresses the liver is not a licence, and the compounds where that argument gets made are ones this site does not publish.</p>
 
-    <h2>The dosing rows the app records</h2>
+    <h2 id="the-dosing-rows-the-app-records" data-toc>The dosing rows the app records</h2>
 
     <p><span class="ev ev-off">Off-label or community practice</span> Reproduced from the app&rsquo;s reference so you can
       see what it holds, not as a recommendation. Which row applies to a particular person, if
@@ -492,7 +517,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </table>
     </div>
 
-    <h2>What the app monitors alongside it</h2>
+    <h2 id="what-the-app-monitors-alongside-it" data-toc>What the app monitors alongside it</h2>
 
     <p>The panel below is the app&rsquo;s own monitoring note for NAC / NALT,
       verbatim. None of the analytes it names has a page here yet.</p>
@@ -503,7 +528,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </dl>
     </div>
 
-    <h2>Drawbacks and risks the app records</h2>
+    <h2 id="drawbacks-and-risks-the-app-records" data-toc>Drawbacks and risks the app records</h2>
 
     <p>From the app&rsquo;s own entry, and it covers both compounds at once — which is exactly the conflation this page is trying to undo.</p>
 
@@ -523,7 +548,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       weigh it against your history, your other medications and your bloodwork.</p>
     </div>
 
-    <h2>Questions people actually ask</h2>
+    <h2 id="questions-people-actually-ask" data-toc>Questions people actually ask</h2>
 
     <h3>Is NAC actually a medicine?</h3>
     <p>Intravenously, yes — it is the standard antidote for paracetamol overdose and is on the WHO
@@ -540,7 +565,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
     <p>Because it competes with other large neutral amino acids for transport into the brain. Taken with
          a protein meal, most of it loses that competition.</p>
 
-    <h2>Where the load-bearing numbers come from</h2>
+    <h2 id="where-the-load-bearing-numbers-come-from" data-toc>Where the load-bearing numbers come from</h2>
 
     <p>Named rather than linked. Publisher URLs move, and a citation that resolves to a
       404 two years from now is worse than one you can search for by name &mdash; every entry
@@ -561,6 +586,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <a href="/app?utm_source=tools&amp;utm_medium=web&amp;utm_campaign=compound-nac-and-nalt"
          id="tl-cta" data-campaign="compound-nac-and-nalt">Save this dose to your log</a>
     </div><!--/tl:c-->
+</div><aside class="ref-side" aria-label="On this page and related"><div class="shared"><nav class="ref-box ref-toc" aria-label="On this page"><p class="ref-label">On this page</p><ul><li><a href="#nac-the-one-with-an-approval-behind-it">NAC: the one with an approval behind it</a></li><li><a href="#nalt-a-different-molecule-with-a-narrower-case">NALT: a different molecule with a narrower case</a></li><li><a href="#what-each-is-worth-watching">What each is worth watching</a></li><li><a href="#the-dosing-rows-the-app-records">The dosing rows the app records</a></li><li><a href="#what-the-app-monitors-alongside-it">What the app monitors alongside it</a></li><li><a href="#drawbacks-and-risks-the-app-records">Drawbacks and risks the app records</a></li><li><a href="#questions-people-actually-ask">Questions people actually ask</a></li><li><a href="#where-the-load-bearing-numbers-come-from">Where the load-bearing numbers come from</a></li></ul></nav><div class="ref-box ref-track"><p class="ref-track-h">Track it in TherapyLog</p><p>Log doses and sites, see the estimated level, and check it against your stack.</p><a class="ref-btn" href="/app">Open the app</a></div></div></aside></div>
     <div class="byline">
       <p><strong>Built by Joel Gonzales, founder of TherapyLog.</strong> Not a clinician.
       Last reviewed 8 September 2026. The calculator on this page runs the same code as the app;

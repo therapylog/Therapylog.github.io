@@ -425,6 +425,30 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
 /* The share card (?og=1) in the one face. */
 .og h2{font-family:var(--font-ui);font-weight:500;font-size:58px;letter-spacing:-0.03em;line-height:1.08}
 .og-kicker{font-weight:500;letter-spacing:0.08em}
+
+/* W3: an article page's column and its sidebar. Below 960 the sidebar goes:
+   the page's own call to open the app stays in the article. */
+main.wrap>.ref-grid{max-width:none;display:grid;grid-template-columns:minmax(0,720px) minmax(260px,300px);gap:56px;align-items:start}
+.ref-main{min-width:0}
+.ref-main>*{max-width:720px}
+.ref-side{position:sticky;top:24px;display:flex;flex-direction:column;gap:14px;font-size:14.5px;line-height:1.5}
+.ref-side .shared{display:flex;flex-direction:column;gap:14px}
+.ref-box{padding:16px 18px;border-radius:var(--radius-lg);background:var(--color-surface);border:1px solid var(--color-divider)}
+.ref-label{font-size:13px;font-weight:500;color:var(--color-accent-300);margin:0 0 8px}
+.ref-toc ul,.ref-related ul{list-style:none;margin:0;padding:0}
+.ref-toc li{margin:0}
+.ref-toc a{display:block;padding:6px 0;color:var(--color-text);text-decoration:none;font-size:14px;line-height:1.4}
+.ref-toc a:hover{color:var(--color-accent)}
+.ref-track{border-color:color-mix(in srgb,var(--color-accent) 40%,transparent)}
+.ref-track-h{font-size:17px;font-weight:500;color:var(--color-text);margin:0 0 6px}
+.ref-track p{font-size:14px;color:var(--text2);margin:0 0 14px}
+.ref-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-accent);color:var(--color-accent);font-weight:500;text-decoration:none}
+.ref-btn:hover{background:color-mix(in srgb,var(--color-accent) 12%,transparent);text-decoration:none}
+.ref-related{padding:2px 4px}
+.ref-related a{display:block;padding:5px 0;color:var(--color-text);text-decoration:none}
+.ref-related a:hover{color:var(--color-accent)}
+h2[data-toc]{scroll-margin-top:16px}
+@media (max-width:960px){main.wrap>.ref-grid{display:block}.ref-side{display:none}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script></head>
 <body>
@@ -441,6 +465,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
   </div></header>
   <main class="wrap">
     <div class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/tools/">Tools</a> &rsaquo; Training load management</div>
+<div class="ref-grid"><div class="ref-main">
 <!--tl:c-->
     <h1>Training load management</h1>
     <p class="lede">Two numbers dominate load management: a pain threshold and a workload ratio. Both are quoted far more confidently than their evidence supports.</p>
@@ -449,7 +474,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <strong>The short version.</strong> The only experimental test of acute:chronic-workload-ratio-based load management found no benefit, and a systematic review co-authored by the metric’s own originator concludes the methodology is too heterogeneous to support strong recommendations.
     </div>
 
-    <h2>What the evidence shows</h2>
+    <h2 id="what-the-evidence-shows" data-toc>What the evidence shows</h2>
     <p>Findings are grouped by what kind of evidence each one is. That ordering is the point: a sentence from an FDA label and a sentence from a forum are not the same claim, and this page will not present them as though they were.</p>
 
     <h3>Clinical trial evidence</h3>
@@ -482,7 +507,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <li><p>How weak is the evidence overall? A systematic review of the entire androgen-tendon literature found only 18 studies, mostly in small animals, frequently contradicting each other — and concluded it does not provide strong evidence either for or against a harmful effect. This is the honest headline: the deleterious effect of androgens on tendon is a plausible, popular, and unproven claim. <a href="#src-16" class="ref">[16]</a></p><p class="pop"><strong>Studied in:</strong> 18 heterogeneous studies of AAS effects on tendon; the vast majority were small-animal (rat/rabbit) studies rather than human.</p></li>
     </ul>
 
-    <h2>What the regulator approved</h2>
+    <h2 id="what-the-regulator-approved" data-toc>What the regulator approved</h2>
     <p>Where a drug on this page has a US label, this is what it was approved for and at what dose. Anything else is off-label — which is not the same as unsafe, but does mean no regulator has reviewed it for that use.</p>
         <div class="tbl">
       <table>
@@ -493,7 +518,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </table>
     </div>
 
-    <h2>What nobody knows</h2>
+    <h2 id="what-nobody-knows" data-toc>What nobody knows</h2>
     <p>These are the questions the literature does not answer. They are listed because on this subject the gaps are load-bearing: most of what circulates as settled practice sits in one of them.</p>
     <ul class="gaps">
       <li>The pain threshold in the pain-monitoring model is not standardised and has never been tested head-to-head. Retrieved trials operationalise the same named model at 5/10 (Habets 2021), 4/10 (Moreno 2026, Griffin 2021 for progression), and &lt;2/10 as the gate to start running (Griffin 2021). No study has compared 3 vs 5 vs 7 to find an optimal cut-point. Presenting '5/10' as THE number is a false precision.</li>
@@ -515,7 +540,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <li>Nobody has studied whether a symptom-based return-to-training rule performs differently in people whose pain perception is modified by NSAIDs, opioids, exogenous hormones, or by the mood/drive changes that accompany androgen use — which is precisely the population this app serves.</li>
     </ul>
 
-    <h2>Sources</h2>
+    <h2 id="sources" data-toc>Sources</h2>
     <p>Every identifier below was checked to resolve to a real record before publication. Citations retrieved from PubMed and DailyMed.</p>
     <ol class="sources">
       <li id="src-1">
@@ -611,6 +636,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
     }
   } catch (e) {}
 })();</p><!--/tl:c-->
+</div><aside class="ref-side" aria-label="On this page and related"><div class="shared"><nav class="ref-box ref-toc" aria-label="On this page"><p class="ref-label">On this page</p><ul><li><a href="#what-the-evidence-shows">What the evidence shows</a></li><li><a href="#what-the-regulator-approved">What the regulator approved</a></li><li><a href="#what-nobody-knows">What nobody knows</a></li><li><a href="#sources">Sources</a></li></ul></nav><div class="ref-box ref-track"><p class="ref-track-h">Track it in TherapyLog</p><p>The same maths sits in the app, next to your log and your protocol.</p><a class="ref-btn" href="/app">Open the app</a></div></div></aside></div>
     <div class="byline">
       <p><strong>Built by Joel Gonzales, founder of TherapyLog.</strong> Not a clinician.
       Last reviewed 8 September 2026. The calculator on this page runs the same code as the app;

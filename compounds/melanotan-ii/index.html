@@ -425,6 +425,30 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
 /* The share card (?og=1) in the one face. */
 .og h2{font-family:var(--font-ui);font-weight:500;font-size:58px;letter-spacing:-0.03em;line-height:1.08}
 .og-kicker{font-weight:500;letter-spacing:0.08em}
+
+/* W3: an article page's column and its sidebar. Below 960 the sidebar goes:
+   the page's own call to open the app stays in the article. */
+main.wrap>.ref-grid{max-width:none;display:grid;grid-template-columns:minmax(0,720px) minmax(260px,300px);gap:56px;align-items:start}
+.ref-main{min-width:0}
+.ref-main>*{max-width:720px}
+.ref-side{position:sticky;top:24px;display:flex;flex-direction:column;gap:14px;font-size:14.5px;line-height:1.5}
+.ref-side .shared{display:flex;flex-direction:column;gap:14px}
+.ref-box{padding:16px 18px;border-radius:var(--radius-lg);background:var(--color-surface);border:1px solid var(--color-divider)}
+.ref-label{font-size:13px;font-weight:500;color:var(--color-accent-300);margin:0 0 8px}
+.ref-toc ul,.ref-related ul{list-style:none;margin:0;padding:0}
+.ref-toc li{margin:0}
+.ref-toc a{display:block;padding:6px 0;color:var(--color-text);text-decoration:none;font-size:14px;line-height:1.4}
+.ref-toc a:hover{color:var(--color-accent)}
+.ref-track{border-color:color-mix(in srgb,var(--color-accent) 40%,transparent)}
+.ref-track-h{font-size:17px;font-weight:500;color:var(--color-text);margin:0 0 6px}
+.ref-track p{font-size:14px;color:var(--text2);margin:0 0 14px}
+.ref-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-accent);color:var(--color-accent);font-weight:500;text-decoration:none}
+.ref-btn:hover{background:color-mix(in srgb,var(--color-accent) 12%,transparent);text-decoration:none}
+.ref-related{padding:2px 4px}
+.ref-related a{display:block;padding:5px 0;color:var(--color-text);text-decoration:none}
+.ref-related a:hover{color:var(--color-accent)}
+h2[data-toc]{scroll-margin-top:16px}
+@media (max-width:960px){main.wrap>.ref-grid{display:block}.ref-side{display:none}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script></head>
 <body>
@@ -441,6 +465,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
   </div></header>
   <main class="wrap">
     <div class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/compounds/">Compounds</a> &rsaquo; Melanotan II</div>
+<div class="ref-grid"><div class="ref-main">
 <!--tl:c-->    <h1>Melanotan II: a non-selective melanocortin agonist, and the skin question it raises</h1>
 
     <p class="lede">PT-141 was derived from this molecule by narrowing it down. Melanotan II is the version that was not narrowed: it hits the whole melanocortin family, which is why it produces tanning, appetite suppression and sexual effects from one injection &mdash; and why the skin question is not optional.</p>
@@ -476,22 +501,22 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </dl>
     </div>
 
-    <h2>One peptide, four receptors</h2>
+    <h2 id="one-peptide-four-receptors" data-toc>One peptide, four receptors</h2>
     <p><span class="ev ev-est">Established clinical use</span> Alpha-melanocyte stimulating hormone acts across a family of receptors with quite different jobs. MC1R on melanocytes controls melanin production. MC3R and MC4R in the hypothalamus are involved in energy balance, appetite and sexual arousal. MC5R sits in exocrine tissue including sebaceous glands. Melanotan II is a cyclic analogue that activates all of them without much selectivity.</p>
     <p>That explains the whole effect profile in one sentence. Tanning without ultraviolet exposure is MC1R. Reduced appetite is MC3R and MC4R. Spontaneous erections and increased desire are MC4R &mdash; the same mechanism PT-141 uses, which is unsurprising since bremelanotide is a metabolite of this molecule. Flushing, yawning and nausea come along with the rest.</p>
     <p>The app models its half-life at about an hour and flags it as an estimate, meaning published human pharmacokinetic data is limited or absent. That figure is the basis for the as-needed rather than daily framing in the app&rsquo;s own dosing rows, and like every estimated figure on this site, anything calculated from it inherits the uncertainty.</p>
 
-    <h2>The skin problem is the real one</h2>
+    <h2 id="the-skin-problem-is-the-real-one" data-toc>The skin problem is the real one</h2>
     <p><span class="ev ev-off">Off-label or community practice</span> Stimulating MC1R does not only produce a tan. Existing naevi darken, new pigmented lesions can appear, and the ones that were already there change appearance. Case reports of melanoma diagnosed in users exist, and what they cannot establish is causation &mdash; a compound that makes every mole on the body darker and larger is also a compound that makes an existing melanoma easier to notice, and the population using it overlaps with the population that tans deliberately.</p>
     <p>What follows from that is practical rather than alarming. Darkening moles are the specific reason the app puts baseline photography and periodic dermatological review on the monitoring list for this compound, and it is one of the few entries in this reference where the monitoring is a skin examination rather than a blood test. Someone using this without a baseline has removed their own ability to tell a benign change from a significant one, because everything changed at once.</p>
     <p>Anyone with a personal or family history of melanoma, a large number of atypical naevi, or previous significant sun damage is in the group where this conversation belongs with a dermatologist before rather than after.</p>
 
-    <h2>Sourcing, and the honest comparison with the approved version</h2>
+    <h2 id="sourcing-and-the-honest-comparison-with-the-approved-version" data-toc>Sourcing, and the honest comparison with the approved version</h2>
     <p><span class="ev ev-theo">Animal-only or theoretical</span> There is no approved product and there never has been; development was not completed. Identity, purity and concentration rest entirely with whoever made the vial, and the app&rsquo;s own regulatory string says so. This site names no vendor and no testing service.</p>
     <p>The comparison worth drawing is with <a href="/compounds/pt-141/">PT-141</a>, which is the MC4R-selective fragment and which does have an approval, for one indication in one population. If the reason for interest is sexual function, the approved molecule targets that receptor specifically and leaves MC1R largely alone &mdash; which removes the skin question rather than managing it. If the reason for interest is tanning, there is no approved option, and the honest framing is that the trade is a cosmetic effect against an unquantified dermatological risk.</p>
     <p>Nausea and transient blood pressure changes are the common effects, and dose titration from very low is what the app&rsquo;s rows describe for that reason. Anything here belongs with a clinician who knows your history &mdash; dermatological history included &mdash; rather than being worked out from a page.</p>
 
-    <h2>How long one dose lasts</h2>
+    <h2 id="how-long-one-dose-lasts" data-toc>How long one dose lasts</h2>
 
     <figure class="curve">
 <svg viewBox="0 0 720 300" role="img" aria-label="Modelled serum level after a single dose of Melanotan II: rising to a peak at 30 min and falling to half the peak roughly one half-life (1 h) after that, shown as a percentage of the peak." xmlns="http://www.w3.org/2000/svg">
@@ -514,7 +539,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       steady-state calculator</a>, which runs the same function against whatever cadence you
       type.</p>
 
-    <h2>The dosing rows the app records</h2>
+    <h2 id="the-dosing-rows-the-app-records" data-toc>The dosing rows the app records</h2>
 
     <p><span class="ev ev-theo">Animal-only or theoretical</span> Reproduced from the app&rsquo;s reference so you can
       see what it holds, not as a recommendation. Which row applies to a particular person, if
@@ -533,7 +558,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </table>
     </div>
 
-    <h2>What the app monitors alongside it</h2>
+    <h2 id="what-the-app-monitors-alongside-it" data-toc>What the app monitors alongside it</h2>
 
     <p>The panel below is the app&rsquo;s own monitoring note for Melanotan II,
       verbatim. None of the analytes it names has a page here yet.</p>
@@ -544,7 +569,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </dl>
     </div>
 
-    <h2>Drawbacks and risks the app records</h2>
+    <h2 id="drawbacks-and-risks-the-app-records" data-toc>Drawbacks and risks the app records</h2>
 
     <p>From the app&rsquo;s own entry. The mole item is not a cosmetic footnote; it is the one that changes what monitoring this compound needs.</p>
 
@@ -564,7 +589,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       weigh it against your history, your other medications and your bloodwork.</p>
     </div>
 
-    <h2>Interaction rules that name Melanotan II</h2>
+    <h2 id="interaction-rules-that-name-melanotan-ii" data-toc>Interaction rules that name Melanotan II</h2>
 
     <p>From the app&rsquo;s interaction data, filtered so no rule naming a compound this
       site does not publish appears. Not exhaustive, and not a safety clearance: a combination
@@ -586,7 +611,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </div>
     </div>
 
-    <h2>Questions people actually ask</h2>
+    <h2 id="questions-people-actually-ask" data-toc>Questions people actually ask</h2>
 
     <h3>How is it different from PT-141?</h3>
     <p>PT-141 is bremelanotide, a metabolite of this molecule, and it is far more selective for MC4R.
@@ -606,7 +631,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
          taking it, and the app’s drawbacks list flags it as a practical problem rather than a
          benefit.</p>
 
-    <h2>Where the load-bearing numbers come from</h2>
+    <h2 id="where-the-load-bearing-numbers-come-from" data-toc>Where the load-bearing numbers come from</h2>
 
     <p>Named rather than linked. Publisher URLs move, and a citation that resolves to a
       404 two years from now is worse than one you can search for by name &mdash; every entry
@@ -627,6 +652,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <a href="/app?utm_source=tools&amp;utm_medium=web&amp;utm_campaign=compound-melanotan-ii"
          id="tl-cta" data-campaign="compound-melanotan-ii">Save this dose to your log</a>
     </div><!--/tl:c-->
+</div><aside class="ref-side" aria-label="On this page and related"><div class="shared"><nav class="ref-box ref-toc" aria-label="On this page"><p class="ref-label">On this page</p><ul><li><a href="#one-peptide-four-receptors">One peptide, four receptors</a></li><li><a href="#the-skin-problem-is-the-real-one">The skin problem is the real one</a></li><li><a href="#sourcing-and-the-honest-comparison-with-the-approved-version">Sourcing, and the honest comparison with the approved version</a></li><li><a href="#how-long-one-dose-lasts">How long one dose lasts</a></li><li><a href="#the-dosing-rows-the-app-records">The dosing rows the app records</a></li><li><a href="#what-the-app-monitors-alongside-it">What the app monitors alongside it</a></li><li><a href="#drawbacks-and-risks-the-app-records">Drawbacks and risks the app records</a></li><li><a href="#interaction-rules-that-name-melanotan-ii">Interaction rules that name Melanotan II</a></li><li><a href="#questions-people-actually-ask">Questions people actually ask</a></li><li><a href="#where-the-load-bearing-numbers-come-from">Where the load-bearing numbers come from</a></li></ul></nav><div class="ref-box ref-track"><p class="ref-track-h">Track it in TherapyLog</p><p>Log doses and sites, see the estimated level, and check it against your stack.</p><a class="ref-btn" href="/app">Open the app</a></div><div class="ref-related"><p class="ref-label">Related tools</p><ul><li><a href="/tools/half-life-calculator/">Half-life and steady-state calculator</a></li><li><a href="/tools/stack-checker/">Combination checker</a></li></ul></div></div></aside></div>
     <div class="byline">
       <p><strong>Built by Joel Gonzales, founder of TherapyLog.</strong> Not a clinician.
       Last reviewed 8 September 2026. The calculator on this page runs the same code as the app;

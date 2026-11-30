@@ -425,6 +425,30 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
 /* The share card (?og=1) in the one face. */
 .og h2{font-family:var(--font-ui);font-weight:500;font-size:58px;letter-spacing:-0.03em;line-height:1.08}
 .og-kicker{font-weight:500;letter-spacing:0.08em}
+
+/* W3: an article page's column and its sidebar. Below 960 the sidebar goes:
+   the page's own call to open the app stays in the article. */
+main.wrap>.ref-grid{max-width:none;display:grid;grid-template-columns:minmax(0,720px) minmax(260px,300px);gap:56px;align-items:start}
+.ref-main{min-width:0}
+.ref-main>*{max-width:720px}
+.ref-side{position:sticky;top:24px;display:flex;flex-direction:column;gap:14px;font-size:14.5px;line-height:1.5}
+.ref-side .shared{display:flex;flex-direction:column;gap:14px}
+.ref-box{padding:16px 18px;border-radius:var(--radius-lg);background:var(--color-surface);border:1px solid var(--color-divider)}
+.ref-label{font-size:13px;font-weight:500;color:var(--color-accent-300);margin:0 0 8px}
+.ref-toc ul,.ref-related ul{list-style:none;margin:0;padding:0}
+.ref-toc li{margin:0}
+.ref-toc a{display:block;padding:6px 0;color:var(--color-text);text-decoration:none;font-size:14px;line-height:1.4}
+.ref-toc a:hover{color:var(--color-accent)}
+.ref-track{border-color:color-mix(in srgb,var(--color-accent) 40%,transparent)}
+.ref-track-h{font-size:17px;font-weight:500;color:var(--color-text);margin:0 0 6px}
+.ref-track p{font-size:14px;color:var(--text2);margin:0 0 14px}
+.ref-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-accent);color:var(--color-accent);font-weight:500;text-decoration:none}
+.ref-btn:hover{background:color-mix(in srgb,var(--color-accent) 12%,transparent);text-decoration:none}
+.ref-related{padding:2px 4px}
+.ref-related a{display:block;padding:5px 0;color:var(--color-text);text-decoration:none}
+.ref-related a:hover{color:var(--color-accent)}
+h2[data-toc]{scroll-margin-top:16px}
+@media (max-width:960px){main.wrap>.ref-grid{display:block}.ref-side{display:none}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script></head>
 <body>
@@ -441,6 +465,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
   </div></header>
   <main class="wrap">
     <div class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/compounds/">Compounds</a> &rsaquo; Taurine</div>
+<div class="ref-grid"><div class="ref-main">
 <!--tl:c-->    <h1>Taurine: a 2023 paper made it famous, and the paper was about mice</h1>
 
     <p class="lede">An amino acid found in most diets, cheap, well tolerated, and the subject of one of the most widely reported longevity papers of recent years. What that paper showed and what it is usually said to have shown are not the same.</p>
@@ -459,22 +484,22 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </dl>
     </div>
 
-    <h2>What it does in the body</h2>
+    <h2 id="what-it-does-in-the-body" data-toc>What it does in the body</h2>
     <p><span class="ev ev-est">Established clinical use</span> Taurine is a sulfonic acid rather than a protein-building amino acid &mdash; it is never incorporated into protein. It is abundant in heart, skeletal muscle, retina and brain, where it regulates calcium handling, contributes to osmotic balance, conjugates bile acids, and acts on GABA-A and glycine receptors, which is the basis for its calming reputation.</p>
     <p>Most people get it from diet, principally shellfish and meat, and the body also synthesises some from cysteine. Vegetarians and vegans have measurably lower intake and lower circulating levels, which is the group where supplementation is most likely to do something.</p>
     <p><span class="ev ev-off">Off-label or community practice</span> The best-supported human effects are cardiovascular: modest blood pressure reduction in meta-analysed trials, and improvement in exercise measures in some studies. Those are small effects and are more solid than the longevity claim.</p>
 
-    <h2>The 2023 paper, described precisely</h2>
+    <h2 id="the-2023-paper-described-precisely" data-toc>The 2023 paper, described precisely</h2>
     <p><span class="ev ev-theo">Animal-only or theoretical</span> The paper reported that circulating taurine declines with age across species, that supplementing it extended median lifespan in mice by roughly ten per cent and improved multiple healthspan measures, and that in humans lower taurine correlated with worse markers of metabolic and inflammatory health. It also reported that exercise raises taurine.</p>
     <p>Two of those three are mouse results and the third is a correlation. No human intervention trial has tested whether supplementing taurine changes any outcome that matters. The correlation is the part most easily misread: if taurine falls with age and with ill health, a low level may be a consequence rather than a cause, and topping it up would then achieve nothing. Distinguishing those is exactly what an intervention trial is for, and one has been proposed rather than reported.</p>
     <p>That is not a criticism of the paper, which was careful about this. It is a criticism of how it was reported.</p>
 
-    <h2>Practical points</h2>
+    <h2 id="practical-points" data-toc>Practical points</h2>
     <p>The amounts used for the longevity framing &mdash; three to six grams a day &mdash; are well above dietary intake and are extrapolated from the animal work rather than established in people. Tolerability at that level is good; gastrointestinal upset is the usual limit.</p>
     <p><span class="ev ev-est">Established clinical use</span> Two interactions are worth naming. Taurine lowers blood pressure modestly, which matters for anyone already on antihypertensives, and the app puts blood pressure on the monitoring list for that reason. And it interacts with lithium, which is in the app&rsquo;s own drawbacks list &mdash; anyone taking lithium should be raising it with the clinician managing that rather than spacing doses on their own judgement.</p>
     <p>Content varies between supplement products as it does with anything unregulated, and this site names no brand. The honest position is a cheap, well-tolerated compound with modest proven cardiovascular effects and a longevity case built entirely on mice and correlation.</p>
 
-    <h2>The dosing rows the app records</h2>
+    <h2 id="the-dosing-rows-the-app-records" data-toc>The dosing rows the app records</h2>
 
     <p><span class="ev ev-off">Off-label or community practice</span> Reproduced from the app&rsquo;s reference so you can
       see what it holds, not as a recommendation. Which row applies to a particular person, if
@@ -491,7 +516,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </table>
     </div>
 
-    <h2>What the app monitors alongside it</h2>
+    <h2 id="what-the-app-monitors-alongside-it" data-toc>What the app monitors alongside it</h2>
 
     <p>The panel below is the app&rsquo;s own monitoring note for Taurine,
       verbatim. The analytes in it that have a page here are linked; those pages cover what each one measures, which assay produced it and how to read a trend.</p>
@@ -506,7 +531,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <li><a href="/markers/hba1c-and-fasting-glucose/">HbA1c and fasting glucose</a></li>
     </ul>
 
-    <h2>Drawbacks and risks the app records</h2>
+    <h2 id="drawbacks-and-risks-the-app-records" data-toc>Drawbacks and risks the app records</h2>
 
     <p>From the app&rsquo;s own entry, and the second item is the one that matters most: the longevity claims are animal-based, and the app says so.</p>
 
@@ -526,7 +551,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       weigh it against your history, your other medications and your bloodwork.</p>
     </div>
 
-    <h2>Questions people actually ask</h2>
+    <h2 id="questions-people-actually-ask" data-toc>Questions people actually ask</h2>
 
     <h3>Did the 2023 study show taurine extends human lifespan?</h3>
     <p>No. It showed lifespan extension in mice and a correlation between taurine levels and health
@@ -541,7 +566,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
     <p>It lowers blood pressure modestly, which matters alongside antihypertensives, and it interacts
          with lithium. Both are worth raising with a prescriber rather than managing alone.</p>
 
-    <h2>Where the load-bearing numbers come from</h2>
+    <h2 id="where-the-load-bearing-numbers-come-from" data-toc>Where the load-bearing numbers come from</h2>
 
     <p>Named rather than linked. Publisher URLs move, and a citation that resolves to a
       404 two years from now is worse than one you can search for by name &mdash; every entry
@@ -562,6 +587,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <a href="/app?utm_source=tools&amp;utm_medium=web&amp;utm_campaign=compound-taurine"
          id="tl-cta" data-campaign="compound-taurine">Save this dose to your log</a>
     </div><!--/tl:c-->
+</div><aside class="ref-side" aria-label="On this page and related"><div class="shared"><nav class="ref-box ref-toc" aria-label="On this page"><p class="ref-label">On this page</p><ul><li><a href="#what-it-does-in-the-body">What it does in the body</a></li><li><a href="#the-2023-paper-described-precisely">The 2023 paper, described precisely</a></li><li><a href="#practical-points">Practical points</a></li><li><a href="#the-dosing-rows-the-app-records">The dosing rows the app records</a></li><li><a href="#what-the-app-monitors-alongside-it">What the app monitors alongside it</a></li><li><a href="#drawbacks-and-risks-the-app-records">Drawbacks and risks the app records</a></li><li><a href="#questions-people-actually-ask">Questions people actually ask</a></li><li><a href="#where-the-load-bearing-numbers-come-from">Where the load-bearing numbers come from</a></li></ul></nav><div class="ref-box ref-track"><p class="ref-track-h">Track it in TherapyLog</p><p>Log doses and sites, see the estimated level, and check it against your stack.</p><a class="ref-btn" href="/app">Open the app</a></div></div></aside></div>
     <div class="byline">
       <p><strong>Built by Joel Gonzales, founder of TherapyLog.</strong> Not a clinician.
       Last reviewed 8 September 2026. The calculator on this page runs the same code as the app;

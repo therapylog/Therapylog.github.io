@@ -425,6 +425,30 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
 /* The share card (?og=1) in the one face. */
 .og h2{font-family:var(--font-ui);font-weight:500;font-size:58px;letter-spacing:-0.03em;line-height:1.08}
 .og-kicker{font-weight:500;letter-spacing:0.08em}
+
+/* W3: an article page's column and its sidebar. Below 960 the sidebar goes:
+   the page's own call to open the app stays in the article. */
+main.wrap>.ref-grid{max-width:none;display:grid;grid-template-columns:minmax(0,720px) minmax(260px,300px);gap:56px;align-items:start}
+.ref-main{min-width:0}
+.ref-main>*{max-width:720px}
+.ref-side{position:sticky;top:24px;display:flex;flex-direction:column;gap:14px;font-size:14.5px;line-height:1.5}
+.ref-side .shared{display:flex;flex-direction:column;gap:14px}
+.ref-box{padding:16px 18px;border-radius:var(--radius-lg);background:var(--color-surface);border:1px solid var(--color-divider)}
+.ref-label{font-size:13px;font-weight:500;color:var(--color-accent-300);margin:0 0 8px}
+.ref-toc ul,.ref-related ul{list-style:none;margin:0;padding:0}
+.ref-toc li{margin:0}
+.ref-toc a{display:block;padding:6px 0;color:var(--color-text);text-decoration:none;font-size:14px;line-height:1.4}
+.ref-toc a:hover{color:var(--color-accent)}
+.ref-track{border-color:color-mix(in srgb,var(--color-accent) 40%,transparent)}
+.ref-track-h{font-size:17px;font-weight:500;color:var(--color-text);margin:0 0 6px}
+.ref-track p{font-size:14px;color:var(--text2);margin:0 0 14px}
+.ref-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-accent);color:var(--color-accent);font-weight:500;text-decoration:none}
+.ref-btn:hover{background:color-mix(in srgb,var(--color-accent) 12%,transparent);text-decoration:none}
+.ref-related{padding:2px 4px}
+.ref-related a{display:block;padding:5px 0;color:var(--color-text);text-decoration:none}
+.ref-related a:hover{color:var(--color-accent)}
+h2[data-toc]{scroll-margin-top:16px}
+@media (max-width:960px){main.wrap>.ref-grid{display:block}.ref-side{display:none}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script></head>
 <body>
@@ -441,6 +465,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
   </div></header>
   <main class="wrap">
     <div class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/compounds/">Compounds</a> &rsaquo; Semaglutide</div>
+<div class="ref-grid"><div class="ref-main">
 <!--tl:c-->    <h1>Semaglutide: what it does, how it is titrated, and what to watch</h1>
 
     <p class="lede">A GLP-1 receptor agonist engineered to survive for a week in a body that clears the natural hormone in minutes. What that engineering did, what the trials measured, and the two things worth monitoring that are not the number on the scale.</p>
@@ -462,16 +487,16 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </dl>
     </div>
 
-    <h2>A hormone with its half-life problem solved</h2>
+    <h2 id="a-hormone-with-its-half-life-problem-solved" data-toc>A hormone with its half-life problem solved</h2>
     <p>Native glucagon-like peptide-1 is released from the gut after a meal, and it is destroyed almost immediately &mdash; the enzyme DPP-4 dismantles it within about two minutes. Semaglutide is that hormone with three changes: a substitution at position 8 that DPP-4 cannot cut, a fatty-acid side chain that binds it tightly to circulating albumin, and a linker holding the two together. The albumin binding is the important one. Bound drug is not filtered by the kidney and is not available for degradation, so it acts as a reservoir that releases slowly.</p>
     <p><span class="ev ev-est">Established clinical use</span> The result is a molecule with a roughly one-week half-life doing the job of one with a two-minute half-life. Its effects are the natural hormone's, amplified and sustained: it slows gastric emptying, increases glucose-dependent insulin secretion, suppresses glucagon, and acts on hypothalamic circuits that regulate appetite and food reward. The appetite effect is central rather than gastric, which is why it does not simply feel like a full stomach.</p>
 
-    <h2>What the trials actually measured</h2>
+    <h2 id="what-the-trials-actually-measured" data-toc>What the trials actually measured</h2>
     <p><span class="ev ev-est">Established clinical use</span> In the STEP 1 trial, published in 2021, adults without diabetes taking 2.4 mg weekly alongside lifestyle intervention lost about 15% of body weight over 68 weeks against roughly 2.4% on placebo. In SELECT, published in 2023, adults with established cardiovascular disease and overweight or obesity but without diabetes had roughly a 20% relative reduction in major adverse cardiovascular events. SELECT is the more consequential of the two, because it measured events rather than a surrogate.</p>
     <p>Two caveats travel with those numbers and rarely travel with the headlines. Both are averages across a distribution that includes people who lost very little. And both were measured on continued treatment: STEP 4 examined what happens after withdrawal and found that most of the lost weight returns over the following year. Framing the drug as a course of treatment with an end date is not what the evidence supports; framing it as ongoing is.</p>
     <p><span class="ev ev-off">Off-label or community practice</span> The muscle question is genuine and under-discussed. Weight lost on any large caloric deficit includes lean mass, and the trials measured weight rather than composition in most cases. This is the basis for the widespread practice of pairing GLP-1 treatment with resistance training and adequate protein, which is sensible and not the same thing as proven &mdash; the evidence for it is inference from body-composition principles rather than a trial of the combination.</p>
 
-    <h2>Why titration is in four-week steps</h2>
+    <h2 id="why-titration-is-in-four-week-steps" data-toc>Why titration is in four-week steps</h2>
     <p>The titration schedule is not caution for its own sake; it is pharmacokinetics. At a one-week half-life the level roughly doubles from the first dose to steady state, and it takes about five weeks to get there. A step taken sooner than that raises the amount before the previous step has finished arriving, which is how people end up with nausea they attribute to the new amount when it was the old one still accumulating.</p>
     <p>Gastrointestinal effects &mdash; nausea, vomiting, diarrhoea, constipation &mdash; are the dominant adverse effects and are worst during titration steps. They are usually transient. Slower titration is the standard response, and stepping back down is a normal part of the process rather than a failure of it. Anything severe, persistent, or accompanied by significant abdominal pain is a reason to contact the prescriber rather than to wait it out.</p>
 
@@ -479,7 +504,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       peak-to-trough figures have a page of their own: <a href="/tools/half-life/semaglutide/">Semaglutide
       half-life and steady state</a>.</p>
 
-    <h2>The dosing rows the app records</h2>
+    <h2 id="the-dosing-rows-the-app-records" data-toc>The dosing rows the app records</h2>
 
     <p><span class="ev ev-est">Established clinical use</span> Reproduced from the app&rsquo;s reference so you can
       see what it holds, not as a recommendation. Which row applies to a particular person, if
@@ -498,7 +523,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </table>
     </div>
 
-    <h2>What the app monitors alongside it</h2>
+    <h2 id="what-the-app-monitors-alongside-it" data-toc>What the app monitors alongside it</h2>
 
     <p>The panel below is the app&rsquo;s own monitoring note for Semaglutide,
       verbatim. The analytes in it that have a page here are linked; those pages cover what each one measures, which assay produced it and how to read a trend.</p>
@@ -514,7 +539,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <li><a href="/markers/hba1c-and-fasting-glucose/">HbA1c and fasting glucose</a></li>
     </ul>
 
-    <h2>Drawbacks and risks the app records</h2>
+    <h2 id="drawbacks-and-risks-the-app-records" data-toc>Drawbacks and risks the app records</h2>
 
     <p>From the app's own entry. Worth reading alongside the trial results above rather than after them: the same trials that produced the efficacy figures are where most of these came from.</p>
 
@@ -534,7 +559,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       weigh it against your history, your other medications and your bloodwork.</p>
     </div>
 
-    <h2>Interaction rules that name Semaglutide</h2>
+    <h2 id="interaction-rules-that-name-semaglutide" data-toc>Interaction rules that name Semaglutide</h2>
 
     <p>From the app&rsquo;s interaction data, filtered so no rule naming a compound this
       site does not publish appears. Not exhaustive, and not a safety clearance: a combination
@@ -580,7 +605,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </div>
     </div>
 
-    <h2>Questions people actually ask</h2>
+    <h2 id="questions-people-actually-ask" data-toc>Questions people actually ask</h2>
 
     <h3>How long does it take to leave the system after stopping?</h3>
     <p>At a one-week half-life, most of a dose is gone in about five weeks and effectively all
@@ -606,7 +631,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
          the muscle-preservation question above. Whether any combination applies to a particular
          person is a prescribing decision.</p>
 
-    <h2>Where the load-bearing numbers come from</h2>
+    <h2 id="where-the-load-bearing-numbers-come-from" data-toc>Where the load-bearing numbers come from</h2>
 
     <p>Named rather than linked. Publisher URLs move, and a citation that resolves to a
       404 two years from now is worse than one you can search for by name &mdash; every entry
@@ -627,6 +652,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <a href="/app?utm_source=tools&amp;utm_medium=web&amp;utm_campaign=compound-semaglutide"
          id="tl-cta" data-campaign="compound-semaglutide">Save this dose to your log</a>
     </div><!--/tl:c-->
+</div><aside class="ref-side" aria-label="On this page and related"><div class="shared"><nav class="ref-box ref-toc" aria-label="On this page"><p class="ref-label">On this page</p><ul><li><a href="#a-hormone-with-its-half-life-problem-solved">A hormone with its half-life problem solved</a></li><li><a href="#what-the-trials-actually-measured">What the trials actually measured</a></li><li><a href="#why-titration-is-in-four-week-steps">Why titration is in four-week steps</a></li><li><a href="#the-dosing-rows-the-app-records">The dosing rows the app records</a></li><li><a href="#what-the-app-monitors-alongside-it">What the app monitors alongside it</a></li><li><a href="#drawbacks-and-risks-the-app-records">Drawbacks and risks the app records</a></li><li><a href="#interaction-rules-that-name-semaglutide">Interaction rules that name Semaglutide</a></li><li><a href="#questions-people-actually-ask">Questions people actually ask</a></li><li><a href="#where-the-load-bearing-numbers-come-from">Where the load-bearing numbers come from</a></li></ul></nav><div class="ref-box ref-track"><p class="ref-track-h">Track it in TherapyLog</p><p>Log doses and sites, see the estimated level, and check it against your stack.</p><a class="ref-btn" href="/app">Open the app</a></div><div class="ref-related"><p class="ref-label">Related tools</p><ul><li><a href="/tools/half-life/semaglutide/">Semaglutide half-life and steady state</a></li><li><a href="/tools/stack-checker/">Combination checker</a></li></ul></div></div></aside></div>
     <div class="byline">
       <p><strong>Built by Joel Gonzales, founder of TherapyLog.</strong> Not a clinician.
       Last reviewed 8 September 2026. The calculator on this page runs the same code as the app;

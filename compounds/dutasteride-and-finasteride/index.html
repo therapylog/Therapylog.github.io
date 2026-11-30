@@ -425,6 +425,30 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
 /* The share card (?og=1) in the one face. */
 .og h2{font-family:var(--font-ui);font-weight:500;font-size:58px;letter-spacing:-0.03em;line-height:1.08}
 .og-kicker{font-weight:500;letter-spacing:0.08em}
+
+/* W3: an article page's column and its sidebar. Below 960 the sidebar goes:
+   the page's own call to open the app stays in the article. */
+main.wrap>.ref-grid{max-width:none;display:grid;grid-template-columns:minmax(0,720px) minmax(260px,300px);gap:56px;align-items:start}
+.ref-main{min-width:0}
+.ref-main>*{max-width:720px}
+.ref-side{position:sticky;top:24px;display:flex;flex-direction:column;gap:14px;font-size:14.5px;line-height:1.5}
+.ref-side .shared{display:flex;flex-direction:column;gap:14px}
+.ref-box{padding:16px 18px;border-radius:var(--radius-lg);background:var(--color-surface);border:1px solid var(--color-divider)}
+.ref-label{font-size:13px;font-weight:500;color:var(--color-accent-300);margin:0 0 8px}
+.ref-toc ul,.ref-related ul{list-style:none;margin:0;padding:0}
+.ref-toc li{margin:0}
+.ref-toc a{display:block;padding:6px 0;color:var(--color-text);text-decoration:none;font-size:14px;line-height:1.4}
+.ref-toc a:hover{color:var(--color-accent)}
+.ref-track{border-color:color-mix(in srgb,var(--color-accent) 40%,transparent)}
+.ref-track-h{font-size:17px;font-weight:500;color:var(--color-text);margin:0 0 6px}
+.ref-track p{font-size:14px;color:var(--text2);margin:0 0 14px}
+.ref-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-accent);color:var(--color-accent);font-weight:500;text-decoration:none}
+.ref-btn:hover{background:color-mix(in srgb,var(--color-accent) 12%,transparent);text-decoration:none}
+.ref-related{padding:2px 4px}
+.ref-related a{display:block;padding:5px 0;color:var(--color-text);text-decoration:none}
+.ref-related a:hover{color:var(--color-accent)}
+h2[data-toc]{scroll-margin-top:16px}
+@media (max-width:960px){main.wrap>.ref-grid{display:block}.ref-side{display:none}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script></head>
 <body>
@@ -441,6 +465,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
   </div></header>
   <main class="wrap">
     <div class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/compounds/">Compounds</a> &rsaquo; Dutasteride / Finasteride</div>
+<div class="ref-grid"><div class="ref-main">
 <!--tl:c-->    <h1>Dutasteride and finasteride: what suppressing DHT actually costs</h1>
 
     <p class="lede">Two drugs that do the same thing to different degrees, with a genuine benefit, a genuine and contested harm, and one practical consequence for bloodwork that gets missed more often than either.</p>
@@ -462,21 +487,21 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </dl>
     </div>
 
-    <h2>Two isoenzymes, two drugs</h2>
+    <h2 id="two-isoenzymes-two-drugs" data-toc>Two isoenzymes, two drugs</h2>
     <p>5-alpha reductase converts testosterone to dihydrotestosterone, an androgen several times more potent at the receptor. It exists as two main isoenzymes: type II dominates in the prostate and hair follicles, type I in skin, liver and sebaceous glands. <span class="ev ev-est">Established clinical use</span> Finasteride inhibits type II and lowers serum DHT by roughly 70 per cent; dutasteride inhibits both and lowers it by roughly 90 per cent. That is the entire pharmacological difference, and it is a difference of degree.</p>
     <p>The half-lives are not a difference of degree. Finasteride clears in hours. The app models dutasteride at about 35 days, which is among the longest in this whole reference, and the practical consequence is that stopping it is not an event but a process: serum DHT takes months to return, and anyone deciding whether an effect is drug-related is working against a very slow washout.</p>
     <p>Both are established treatments &mdash; benign prostatic hyperplasia for both, male pattern hair loss for finasteride &mdash; and the hair-loss efficacy data is solid. This page is not arguing that they do not work. It is about what else they do.</p>
 
-    <h2>The PSA correction almost nobody is told about</h2>
+    <h2 id="the-psa-correction-almost-nobody-is-told-about" data-toc>The PSA correction almost nobody is told about</h2>
     <p><span class="ev ev-est">Established clinical use</span> A 5-alpha reductase inhibitor roughly halves serum PSA after six to twelve months of use. That is a drug effect, not a change in the prostate, and it means a PSA drawn on one of these drugs has to be interpreted against that: the conventional adjustment is to double the measured value before comparing it to a reference range built on untreated men.</p>
     <p>The failure mode is specific and serious. A man on finasteride with a PSA of 2.0 has an effective PSA nearer 4.0, and a clinician who does not know he is taking it reads a reassuring number. This is why the drug belongs on the medication list handed to whoever orders the test, and why a rising PSA on a 5-ARI &mdash; even one still inside the range &mdash; is the finding that matters rather than the absolute value.</p>
 
-    <h2>The contested harm, described accurately</h2>
+    <h2 id="the-contested-harm-described-accurately" data-toc>The contested harm, described accurately</h2>
     <p><span class="ev ev-off">Off-label or community practice</span> Sexual dysfunction &mdash; reduced libido, erectile difficulty, reduced ejaculate volume &mdash; is a recognised adverse effect and appears in the labelling. What is contested is whether a subset of men experience symptoms that persist after stopping, the cluster usually called post-finasteride syndrome. Reports are consistent enough that regulators in several countries have added warnings; controlled evidence establishing incidence, mechanism or predisposition does not exist, and the studies that have looked disagree.</p>
     <p>Two things follow from that honestly. The risk is not zero and not quantified, which means a decision to take one of these is a decision made under genuine uncertainty rather than a settled calculation. And the long washout means a trial period is not really available with dutasteride the way it is with finasteride.</p>
     <p>DHT is not a waste product. It contributes to libido, erectile function, and to the androgenic side of body composition, and the <a href="/markers/dht/">DHT page</a> covers what a serum measurement can and cannot tell you about any of that. There is also a teratogenicity point that is not optional: these drugs are hazardous in pregnancy, and the tablets should not be handled by anyone who could be pregnant. Every part of this belongs in a conversation with the clinician who prescribes, before starting rather than after.</p>
 
-    <h2>How long one dose lasts</h2>
+    <h2 id="how-long-one-dose-lasts" data-toc>How long one dose lasts</h2>
 
     <figure class="curve">
 <svg viewBox="0 0 720 300" role="img" aria-label="Modelled serum level after a single dose of Dutasteride / Finasteride: rising to a peak at 2.5 h and falling to half the peak roughly one half-life (35 days) after that, shown as a percentage of the peak." xmlns="http://www.w3.org/2000/svg">
@@ -499,7 +524,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       steady-state calculator</a>, which runs the same function against whatever cadence you
       type.</p>
 
-    <h2>The dosing rows the app records</h2>
+    <h2 id="the-dosing-rows-the-app-records" data-toc>The dosing rows the app records</h2>
 
     <p><span class="ev ev-est">Established clinical use</span> Reproduced from the app&rsquo;s reference so you can
       see what it holds, not as a recommendation. Which row applies to a particular person, if
@@ -517,7 +542,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </table>
     </div>
 
-    <h2>What the app monitors alongside it</h2>
+    <h2 id="what-the-app-monitors-alongside-it" data-toc>What the app monitors alongside it</h2>
 
     <p>The panel below is the app&rsquo;s own monitoring note for Dutasteride / Finasteride,
       verbatim. The analytes in it that have a page here are linked; those pages cover what each one measures, which assay produced it and how to read a trend.</p>
@@ -534,7 +559,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <li><a href="/markers/dht/">DHT (dihydrotestosterone)</a></li>
     </ul>
 
-    <h2>Drawbacks and risks the app records</h2>
+    <h2 id="drawbacks-and-risks-the-app-records" data-toc>Drawbacks and risks the app records</h2>
 
     <p>From the app&rsquo;s own entry, and the first item is the one that deserves the most thought rather than the least.</p>
 
@@ -554,7 +579,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       weigh it against your history, your other medications and your bloodwork.</p>
     </div>
 
-    <h2>Interaction rules that name Dutasteride / Finasteride</h2>
+    <h2 id="interaction-rules-that-name-dutasteride-finasteride" data-toc>Interaction rules that name Dutasteride / Finasteride</h2>
 
     <p>From the app&rsquo;s interaction data, filtered so no rule naming a compound this
       site does not publish appears. Not exhaustive, and not a safety clearance: a combination
@@ -576,7 +601,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </div>
     </div>
 
-    <h2>Questions people actually ask</h2>
+    <h2 id="questions-people-actually-ask" data-toc>Questions people actually ask</h2>
 
     <h3>Is dutasteride simply stronger finasteride?</h3>
     <p>It inhibits both isoenzymes rather than one, so it suppresses more DHT, and it has a
@@ -598,7 +623,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
          figure is roughly six months. Any assessment of whether an effect was drug-related has to be
          read against that timescale.</p>
 
-    <h2>Where the load-bearing numbers come from</h2>
+    <h2 id="where-the-load-bearing-numbers-come-from" data-toc>Where the load-bearing numbers come from</h2>
 
     <p>Named rather than linked. Publisher URLs move, and a citation that resolves to a
       404 two years from now is worse than one you can search for by name &mdash; every entry
@@ -619,6 +644,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <a href="/app?utm_source=tools&amp;utm_medium=web&amp;utm_campaign=compound-dutasteride-and-finasteride"
          id="tl-cta" data-campaign="compound-dutasteride-and-finasteride">Save this dose to your log</a>
     </div><!--/tl:c-->
+</div><aside class="ref-side" aria-label="On this page and related"><div class="shared"><nav class="ref-box ref-toc" aria-label="On this page"><p class="ref-label">On this page</p><ul><li><a href="#two-isoenzymes-two-drugs">Two isoenzymes, two drugs</a></li><li><a href="#the-psa-correction-almost-nobody-is-told-about">The PSA correction almost nobody is told about</a></li><li><a href="#the-contested-harm-described-accurately">The contested harm, described accurately</a></li><li><a href="#how-long-one-dose-lasts">How long one dose lasts</a></li><li><a href="#the-dosing-rows-the-app-records">The dosing rows the app records</a></li><li><a href="#what-the-app-monitors-alongside-it">What the app monitors alongside it</a></li><li><a href="#drawbacks-and-risks-the-app-records">Drawbacks and risks the app records</a></li><li><a href="#interaction-rules-that-name-dutasteride-finasteride">Interaction rules that name Dutasteride / Finasteride</a></li><li><a href="#questions-people-actually-ask">Questions people actually ask</a></li><li><a href="#where-the-load-bearing-numbers-come-from">Where the load-bearing numbers come from</a></li></ul></nav><div class="ref-box ref-track"><p class="ref-track-h">Track it in TherapyLog</p><p>Log doses and sites, see the estimated level, and check it against your stack.</p><a class="ref-btn" href="/app">Open the app</a></div><div class="ref-related"><p class="ref-label">Related tools</p><ul><li><a href="/tools/half-life-calculator/">Half-life and steady-state calculator</a></li><li><a href="/tools/stack-checker/">Combination checker</a></li></ul></div></div></aside></div>
     <div class="byline">
       <p><strong>Built by Joel Gonzales, founder of TherapyLog.</strong> Not a clinician.
       Last reviewed 8 September 2026. The calculator on this page runs the same code as the app;

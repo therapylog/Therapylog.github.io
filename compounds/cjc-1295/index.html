@@ -425,6 +425,30 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
 /* The share card (?og=1) in the one face. */
 .og h2{font-family:var(--font-ui);font-weight:500;font-size:58px;letter-spacing:-0.03em;line-height:1.08}
 .og-kicker{font-weight:500;letter-spacing:0.08em}
+
+/* W3: an article page's column and its sidebar. Below 960 the sidebar goes:
+   the page's own call to open the app stays in the article. */
+main.wrap>.ref-grid{max-width:none;display:grid;grid-template-columns:minmax(0,720px) minmax(260px,300px);gap:56px;align-items:start}
+.ref-main{min-width:0}
+.ref-main>*{max-width:720px}
+.ref-side{position:sticky;top:24px;display:flex;flex-direction:column;gap:14px;font-size:14.5px;line-height:1.5}
+.ref-side .shared{display:flex;flex-direction:column;gap:14px}
+.ref-box{padding:16px 18px;border-radius:var(--radius-lg);background:var(--color-surface);border:1px solid var(--color-divider)}
+.ref-label{font-size:13px;font-weight:500;color:var(--color-accent-300);margin:0 0 8px}
+.ref-toc ul,.ref-related ul{list-style:none;margin:0;padding:0}
+.ref-toc li{margin:0}
+.ref-toc a{display:block;padding:6px 0;color:var(--color-text);text-decoration:none;font-size:14px;line-height:1.4}
+.ref-toc a:hover{color:var(--color-accent)}
+.ref-track{border-color:color-mix(in srgb,var(--color-accent) 40%,transparent)}
+.ref-track-h{font-size:17px;font-weight:500;color:var(--color-text);margin:0 0 6px}
+.ref-track p{font-size:14px;color:var(--text2);margin:0 0 14px}
+.ref-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-accent);color:var(--color-accent);font-weight:500;text-decoration:none}
+.ref-btn:hover{background:color-mix(in srgb,var(--color-accent) 12%,transparent);text-decoration:none}
+.ref-related{padding:2px 4px}
+.ref-related a{display:block;padding:5px 0;color:var(--color-text);text-decoration:none}
+.ref-related a:hover{color:var(--color-accent)}
+h2[data-toc]{scroll-margin-top:16px}
+@media (max-width:960px){main.wrap>.ref-grid{display:block}.ref-side{display:none}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script></head>
 <body>
@@ -441,6 +465,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
   </div></header>
   <main class="wrap">
     <div class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/compounds/">Compounds</a> &rsaquo; CJC-1295</div>
+<div class="ref-grid"><div class="ref-main">
 <!--tl:c-->    <h1>CJC-1295 without DAC: a name that describes a different molecule</h1>
 
     <p class="lede">A growth-hormone-releasing hormone analogue with a half-life the app models at thirty minutes, sold under a name that belongs to a molecule with a half-life of about a week. The naming is the first thing to understand, because it determines the dosing.</p>
@@ -476,17 +501,17 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </dl>
     </div>
 
-    <h2>What the DAC was, and what removing it removes</h2>
+    <h2 id="what-the-dac-was-and-what-removing-it-removes" data-toc>What the DAC was, and what removing it removes</h2>
     <p>Native GHRH is a 44-amino-acid hypothalamic peptide; its first 29 residues carry the activity, and that fragment &mdash; GRF(1-29) &mdash; is the starting point for this whole family. It is degraded within minutes. Modified GRF(1-29) adds four amino-acid substitutions that resist that degradation and extend the half-life to roughly half an hour.</p>
     <p><span class="ev ev-est">Established clinical use</span> CJC-1295 proper is that modified peptide with one further addition: a drug affinity complex, a reactive linker that forms a covalent bond with circulating albumin. Bound to albumin, the peptide is protected from clearance and its half-life extends to about a week. The DAC is not a detail. It is the entire innovation the name CJC-1295 refers to.</p>
     <p>So "CJC-1295 without DAC" describes modified GRF(1-29) &mdash; a thirty-minute peptide &mdash; under the name of a week-long one. The app records the two separately, and this page covers the short-acting version. The distinction matters practically: a thirty-minute peptide produces a discrete pulse and is dosed accordingly, while the DAC version produces a sustained elevation, which is a pharmacologically different intervention with different implications for the feedback loops involved.</p>
 
-    <h2>Why the pulse is the design goal</h2>
+    <h2 id="why-the-pulse-is-the-design-goal" data-toc>Why the pulse is the design goal</h2>
     <p>Growth hormone is normally released in bursts, largely during slow-wave sleep, against a background of somatostatin tone that suppresses release between bursts. <span class="ev ev-est">Established clinical use</span> A GHRH analogue amplifies a pulse when the pituitary is ready to release one; it does not override somatostatin. That is the mechanistic argument for preferring a short-acting analogue: it works within the existing rhythm rather than flattening it, and the pituitary's own feedback remains in place.</p>
     <p><span class="ev ev-off">Off-label or community practice</span> It is also the argument for pairing a GHRH analogue with a ghrelin receptor agonist such as ipamorelin. The two act at different receptors &mdash; one raising the release signal, the other suppressing somatostatin tone &mdash; and the combined effect on a GH pulse is reported as larger than either alone. This is a well-founded piece of physiology and a near-universal community practice; it is not a combination that has been through trials in this population.</p>
     <p>The fasting requirement follows from the same physiology. Insulin and elevated glucose blunt GH release, which is why administration is described in the fasted state and typically before sleep, when the natural pulse is largest. The app's dosing rows carry that framing.</p>
 
-    <h2>What is not established</h2>
+    <h2 id="what-is-not-established" data-toc>What is not established</h2>
     <p><span class="ev ev-theo">Animal-only or theoretical</span> There is no approved product and no controlled trial of this peptide for the uses it is put to. The GH-releasing effect of GHRH analogues is well characterised; what is not characterised is whether producing larger GH pulses in a person with a normal axis changes body composition, recovery or anything else people are hoping for, over what timescale, or at what cost. IGF-1 is the marker that tells you whether the axis moved &mdash; see the <a href="/markers/igf-1/">IGF-1 page</a> &mdash; and it is a marker of exposure, not of benefit.</p>
     <p>The adverse effects reported are those of raising GH: fluid retention, transient bloating, occasional numbness or tingling suggesting carpal tunnel involvement at higher amounts, and reduced insulin sensitivity. The app records fasting glucose alongside IGF-1 for that reason. Sourcing carries the usual research-compound problem: identity, purity and concentration are unverified outside a regulated supply chain, and no vendor or testing service appears anywhere on this site.</p>
     <p>Anyone experiencing the effects described here should raise them with a clinician who knows their history, and a rising fasting glucose is a reason to have that conversation sooner rather than at the next scheduled panel.</p>
@@ -495,7 +520,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       peak-to-trough figures have a page of their own: <a href="/tools/half-life/cjc-1295/">CJC-1295
       half-life and steady state</a>.</p>
 
-    <h2>The dosing rows the app records</h2>
+    <h2 id="the-dosing-rows-the-app-records" data-toc>The dosing rows the app records</h2>
 
     <p><span class="ev ev-off">Off-label or community practice</span> Reproduced from the app&rsquo;s reference so you can
       see what it holds, not as a recommendation. Which row applies to a particular person, if
@@ -513,7 +538,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </table>
     </div>
 
-    <h2>What the app monitors alongside it</h2>
+    <h2 id="what-the-app-monitors-alongside-it" data-toc>What the app monitors alongside it</h2>
 
     <p>The panel below is the app&rsquo;s own monitoring note for CJC-1295,
       verbatim. The analytes in it that have a page here are linked; those pages cover what each one measures, which assay produced it and how to read a trend.</p>
@@ -529,7 +554,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <li><a href="/markers/hba1c-and-fasting-glucose/">HbA1c and fasting glucose</a></li>
     </ul>
 
-    <h2>Drawbacks and risks the app records</h2>
+    <h2 id="drawbacks-and-risks-the-app-records" data-toc>Drawbacks and risks the app records</h2>
 
     <p>From the app's own entry. These are the effects of raising growth hormone rather than effects unique to this peptide, which is worth knowing when comparing it against others in the class.</p>
 
@@ -549,7 +574,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       weigh it against your history, your other medications and your bloodwork.</p>
     </div>
 
-    <h2>Interaction rules that name CJC-1295</h2>
+    <h2 id="interaction-rules-that-name-cjc-1295" data-toc>Interaction rules that name CJC-1295</h2>
 
     <p>From the app&rsquo;s interaction data, filtered so no rule naming a compound this
       site does not publish appears. Not exhaustive, and not a safety clearance: a combination
@@ -577,7 +602,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </div>
     </div>
 
-    <h2>Questions people actually ask</h2>
+    <h2 id="questions-people-actually-ask" data-toc>Questions people actually ask</h2>
 
     <h3>Which one am I actually buying?</h3>
     <p>If it is labelled "CJC-1295 no DAC" or "Mod GRF 1-29", it is the thirty-minute peptide
@@ -599,7 +624,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
          fasted state is described throughout the literature and in the app's own rows. That is a
          property of the axis rather than of this peptide.</p>
 
-    <h2>Where the load-bearing numbers come from</h2>
+    <h2 id="where-the-load-bearing-numbers-come-from" data-toc>Where the load-bearing numbers come from</h2>
 
     <p>Named rather than linked. Publisher URLs move, and a citation that resolves to a
       404 two years from now is worse than one you can search for by name &mdash; every entry
@@ -620,6 +645,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <a href="/app?utm_source=tools&amp;utm_medium=web&amp;utm_campaign=compound-cjc-1295"
          id="tl-cta" data-campaign="compound-cjc-1295">Save this dose to your log</a>
     </div><!--/tl:c-->
+</div><aside class="ref-side" aria-label="On this page and related"><div class="shared"><nav class="ref-box ref-toc" aria-label="On this page"><p class="ref-label">On this page</p><ul><li><a href="#what-the-dac-was-and-what-removing-it-removes">What the DAC was, and what removing it removes</a></li><li><a href="#why-the-pulse-is-the-design-goal">Why the pulse is the design goal</a></li><li><a href="#what-is-not-established">What is not established</a></li><li><a href="#the-dosing-rows-the-app-records">The dosing rows the app records</a></li><li><a href="#what-the-app-monitors-alongside-it">What the app monitors alongside it</a></li><li><a href="#drawbacks-and-risks-the-app-records">Drawbacks and risks the app records</a></li><li><a href="#interaction-rules-that-name-cjc-1295">Interaction rules that name CJC-1295</a></li><li><a href="#questions-people-actually-ask">Questions people actually ask</a></li><li><a href="#where-the-load-bearing-numbers-come-from">Where the load-bearing numbers come from</a></li></ul></nav><div class="ref-box ref-track"><p class="ref-track-h">Track it in TherapyLog</p><p>Log doses and sites, see the estimated level, and check it against your stack.</p><a class="ref-btn" href="/app">Open the app</a></div><div class="ref-related"><p class="ref-label">Related tools</p><ul><li><a href="/tools/half-life/cjc-1295/">CJC-1295 half-life and steady state</a></li><li><a href="/tools/stack-checker/">Combination checker</a></li></ul></div></div></aside></div>
     <div class="byline">
       <p><strong>Built by Joel Gonzales, founder of TherapyLog.</strong> Not a clinician.
       Last reviewed 8 September 2026. The calculator on this page runs the same code as the app;

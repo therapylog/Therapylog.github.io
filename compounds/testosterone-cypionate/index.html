@@ -425,6 +425,30 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
 /* The share card (?og=1) in the one face. */
 .og h2{font-family:var(--font-ui);font-weight:500;font-size:58px;letter-spacing:-0.03em;line-height:1.08}
 .og-kicker{font-weight:500;letter-spacing:0.08em}
+
+/* W3: an article page's column and its sidebar. Below 960 the sidebar goes:
+   the page's own call to open the app stays in the article. */
+main.wrap>.ref-grid{max-width:none;display:grid;grid-template-columns:minmax(0,720px) minmax(260px,300px);gap:56px;align-items:start}
+.ref-main{min-width:0}
+.ref-main>*{max-width:720px}
+.ref-side{position:sticky;top:24px;display:flex;flex-direction:column;gap:14px;font-size:14.5px;line-height:1.5}
+.ref-side .shared{display:flex;flex-direction:column;gap:14px}
+.ref-box{padding:16px 18px;border-radius:var(--radius-lg);background:var(--color-surface);border:1px solid var(--color-divider)}
+.ref-label{font-size:13px;font-weight:500;color:var(--color-accent-300);margin:0 0 8px}
+.ref-toc ul,.ref-related ul{list-style:none;margin:0;padding:0}
+.ref-toc li{margin:0}
+.ref-toc a{display:block;padding:6px 0;color:var(--color-text);text-decoration:none;font-size:14px;line-height:1.4}
+.ref-toc a:hover{color:var(--color-accent)}
+.ref-track{border-color:color-mix(in srgb,var(--color-accent) 40%,transparent)}
+.ref-track-h{font-size:17px;font-weight:500;color:var(--color-text);margin:0 0 6px}
+.ref-track p{font-size:14px;color:var(--text2);margin:0 0 14px}
+.ref-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-accent);color:var(--color-accent);font-weight:500;text-decoration:none}
+.ref-btn:hover{background:color-mix(in srgb,var(--color-accent) 12%,transparent);text-decoration:none}
+.ref-related{padding:2px 4px}
+.ref-related a{display:block;padding:5px 0;color:var(--color-text);text-decoration:none}
+.ref-related a:hover{color:var(--color-accent)}
+h2[data-toc]{scroll-margin-top:16px}
+@media (max-width:960px){main.wrap>.ref-grid{display:block}.ref-side{display:none}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script></head>
 <body>
@@ -441,6 +465,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
   </div></header>
   <main class="wrap">
     <div class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/compounds/">Compounds</a> &rsaquo; Testosterone Cypionate</div>
+<div class="ref-grid"><div class="ref-main">
 <!--tl:c-->    <h1>Testosterone cypionate: how long it lasts, how it is dosed, and what to monitor</h1>
 
     <p class="lede">A six-day modelled half-life, a peak two days after the injection, and a panel that changes in fairly predictable ways. What the ester actually does, and what the numbers on the follow-up bloodwork are answering.</p>
@@ -462,17 +487,17 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </dl>
     </div>
 
-    <h2>The ester is the whole reason the schedule works</h2>
+    <h2 id="the-ester-is-the-whole-reason-the-schedule-works" data-toc>The ester is the whole reason the schedule works</h2>
     <p>Testosterone cypionate is testosterone with a cyclopentylpropionate group attached at the 17-beta position. That group does nothing hormonal. Its job is solubility: it makes the molecule fat-soluble enough to sit in an oil depot in muscle or subcutaneous tissue and leave slowly, and it has to be cleaved off by esterases in the blood before the testosterone underneath can bind an androgen receptor at all. Injected testosterone without an ester is cleared in hours, which is why unesterified suspension has to be given daily and why every practical injectable protocol uses an ester.</p>
     <p>The app models cypionate at a six-day half-life with the level peaking around 48 hours after an injection. Published estimates vary more than most people expect &mdash; figures between four and eight days appear in the literature, partly because the rate of release from the depot, not the clearance of testosterone itself, is what is being measured, and depot behaviour depends on injection volume, oil carrier and site. <span class="ev ev-est">Established clinical use</span> The ester chemistry and the depot mechanism are not controversial; the exact half-life figure is a range, and the fact box above reports the app's modelled value rather than a consensus.</p>
     <p>One consequence matters more than the number. Because release is slow and continuous, a serum testosterone drawn at an arbitrary time says relatively little on its own. The same person on the same protocol will produce different totals two days after an injection and seven days after it. A result without a stated interval since the last dose is difficult to compare against anything, including their own previous result.</p>
 
-    <h2>Why weekly and twice-weekly schedules both exist</h2>
+    <h2 id="why-weekly-and-twice-weekly-schedules-both-exist" data-toc>Why weekly and twice-weekly schedules both exist</h2>
     <p>At a six-day half-life, a weekly injection leaves roughly 44% of each dose still present when the next one arrives, so the level accumulates to somewhere near twice a single dose before it plateaus &mdash; about a month in. Splitting the same weekly amount into two injections does not change the average level at all. It changes the swing: half the amount, half as far to fall, so the difference between the highest and lowest point of the week narrows.</p>
     <p><span class="ev ev-off">Off-label or community practice</span> That is the entire argument behind twice-weekly and every-other-day protocols, and it is a real one for people whose symptoms track the trough &mdash; mood, energy or libido sliding in the last two days before the next injection. It is also a real one for people whose estradiol climbs at the peak, since aromatisation scales with the substrate available. What it is not is a way to raise the average level, and it is not automatically better: more injections is more injections, and plenty of people are stable on one a week.</p>
     <p>Subcutaneous and intramuscular administration are both in wide clinical use for cypionate. The subcutaneous depot releases somewhat more slowly and flattens the curve a little further; the practical difference for most people is the needle rather than the pharmacokinetics. Which of these applies to a particular person is a prescribing decision, and the schedule in a prescription is usually chosen from symptoms and trough labs rather than from a curve.</p>
 
-    <h2>What actually changes on the follow-up panel</h2>
+    <h2 id="what-actually-changes-on-the-follow-up-panel" data-toc>What actually changes on the follow-up panel</h2>
     <p>Four things move reliably, and they are the reason the monitoring panel looks the way it does. Luteinising hormone and FSH fall, usually to unmeasurable, because exogenous testosterone suppresses the hypothalamic-pituitary signal &mdash; that is expected on therapy rather than a finding. Haematocrit rises, sometimes substantially. Estradiol rises roughly in proportion to testosterone, because aromatase converts some of it. And SHBG usually falls, which is why free testosterone can move differently from total.</p>
     <p><span class="ev ev-est">Established clinical use</span> Haematocrit is the one with a threshold attached. The Endocrine Society's 2018 guideline recommends measuring it at baseline, again at three to six months, and annually after that, and evaluating a haematocrit above 54% rather than continuing unchanged. Different bodies quote different starting thresholds and the baseline figure is reported inconsistently across sources, but the withholding threshold is where the agreement is.</p>
     <p>Estradiol is where the most avoidable harm happens, and the mechanism is straightforward: symptoms of estradiol that is too low overlap almost completely with symptoms of estradiol that is too high &mdash; low libido, flat mood, joint discomfort. Treating one as the other on symptoms alone, without a sensitive assay, is how people end up worse. The estradiol page covers why the assay method changes the number.</p>
@@ -481,7 +506,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       peak-to-trough figures have a page of their own: <a href="/tools/half-life/testosterone-cypionate/">Testosterone Cypionate
       half-life and steady state</a>.</p>
 
-    <h2>The dosing rows the app records</h2>
+    <h2 id="the-dosing-rows-the-app-records" data-toc>The dosing rows the app records</h2>
 
     <p><span class="ev ev-off">Off-label or community practice</span> Reproduced from the app&rsquo;s reference so you can
       see what it holds, not as a recommendation. Which row applies to a particular person, if
@@ -499,7 +524,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </table>
     </div>
 
-    <h2>What the app monitors alongside it</h2>
+    <h2 id="what-the-app-monitors-alongside-it" data-toc>What the app monitors alongside it</h2>
 
     <p>The panel below is the app&rsquo;s own monitoring note for Testosterone Cypionate,
       verbatim. The analytes in it that have a page here are linked; those pages cover what each one measures, which assay produced it and how to read a trend.</p>
@@ -518,7 +543,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <li><a href="/markers/hematocrit-on-trt/">Hematocrit on testosterone therapy</a></li>
     </ul>
 
-    <h2>Drawbacks and risks the app records</h2>
+    <h2 id="drawbacks-and-risks-the-app-records" data-toc>Drawbacks and risks the app records</h2>
 
     <p>Reproduced from the app's own entry. This site publishes the drawback list and not the benefits list, on purpose: a risk you have not heard of is worth reading, and a benefits list under a founder's byline on an indexable page is advertising.</p>
 
@@ -538,7 +563,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       weigh it against your history, your other medications and your bloodwork.</p>
     </div>
 
-    <h2>Interaction rules that name Testosterone Cypionate</h2>
+    <h2 id="interaction-rules-that-name-testosterone-cypionate" data-toc>Interaction rules that name Testosterone Cypionate</h2>
 
     <p>From the app&rsquo;s interaction data, filtered so no rule naming a compound this
       site does not publish appears. Not exhaustive, and not a safety clearance: a combination
@@ -608,7 +633,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </div>
     </div>
 
-    <h2>Questions people actually ask</h2>
+    <h2 id="questions-people-actually-ask" data-toc>Questions people actually ask</h2>
 
     <h3>Is cypionate different from enanthate in practice?</h3>
     <p>Chemically they differ by two carbons on the ester chain, and the app models cypionate
@@ -636,7 +661,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
          page covers how the two relate and why calculated and measured free testosterone
          disagree.</p>
 
-    <h2>Where the load-bearing numbers come from</h2>
+    <h2 id="where-the-load-bearing-numbers-come-from" data-toc>Where the load-bearing numbers come from</h2>
 
     <p>Named rather than linked. Publisher URLs move, and a citation that resolves to a
       404 two years from now is worse than one you can search for by name &mdash; every entry
@@ -656,6 +681,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <a href="/app?utm_source=tools&amp;utm_medium=web&amp;utm_campaign=compound-testosterone-cypionate"
          id="tl-cta" data-campaign="compound-testosterone-cypionate">Save this dose to your log</a>
     </div><!--/tl:c-->
+</div><aside class="ref-side" aria-label="On this page and related"><div class="shared"><nav class="ref-box ref-toc" aria-label="On this page"><p class="ref-label">On this page</p><ul><li><a href="#the-ester-is-the-whole-reason-the-schedule-works">The ester is the whole reason the schedule works</a></li><li><a href="#why-weekly-and-twice-weekly-schedules-both-exist">Why weekly and twice-weekly schedules both exist</a></li><li><a href="#what-actually-changes-on-the-follow-up-panel">What actually changes on the follow-up panel</a></li><li><a href="#the-dosing-rows-the-app-records">The dosing rows the app records</a></li><li><a href="#what-the-app-monitors-alongside-it">What the app monitors alongside it</a></li><li><a href="#drawbacks-and-risks-the-app-records">Drawbacks and risks the app records</a></li><li><a href="#interaction-rules-that-name-testosterone-cypionate">Interaction rules that name Testosterone Cypionate</a></li><li><a href="#questions-people-actually-ask">Questions people actually ask</a></li><li><a href="#where-the-load-bearing-numbers-come-from">Where the load-bearing numbers come from</a></li></ul></nav><div class="ref-box ref-track"><p class="ref-track-h">Track it in TherapyLog</p><p>Log doses and sites, see the estimated level, and check it against your stack.</p><a class="ref-btn" href="/app">Open the app</a></div><div class="ref-related"><p class="ref-label">Related tools</p><ul><li><a href="/tools/half-life/testosterone-cypionate/">Testosterone Cypionate half-life and steady state</a></li><li><a href="/tools/stack-checker/">Combination checker</a></li></ul></div></div></aside></div>
     <div class="byline">
       <p><strong>Built by Joel Gonzales, founder of TherapyLog.</strong> Not a clinician.
       Last reviewed 8 September 2026. The calculator on this page runs the same code as the app;

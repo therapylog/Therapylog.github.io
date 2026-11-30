@@ -425,6 +425,30 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
 /* The share card (?og=1) in the one face. */
 .og h2{font-family:var(--font-ui);font-weight:500;font-size:58px;letter-spacing:-0.03em;line-height:1.08}
 .og-kicker{font-weight:500;letter-spacing:0.08em}
+
+/* W3: an article page's column and its sidebar. Below 960 the sidebar goes:
+   the page's own call to open the app stays in the article. */
+main.wrap>.ref-grid{max-width:none;display:grid;grid-template-columns:minmax(0,720px) minmax(260px,300px);gap:56px;align-items:start}
+.ref-main{min-width:0}
+.ref-main>*{max-width:720px}
+.ref-side{position:sticky;top:24px;display:flex;flex-direction:column;gap:14px;font-size:14.5px;line-height:1.5}
+.ref-side .shared{display:flex;flex-direction:column;gap:14px}
+.ref-box{padding:16px 18px;border-radius:var(--radius-lg);background:var(--color-surface);border:1px solid var(--color-divider)}
+.ref-label{font-size:13px;font-weight:500;color:var(--color-accent-300);margin:0 0 8px}
+.ref-toc ul,.ref-related ul{list-style:none;margin:0;padding:0}
+.ref-toc li{margin:0}
+.ref-toc a{display:block;padding:6px 0;color:var(--color-text);text-decoration:none;font-size:14px;line-height:1.4}
+.ref-toc a:hover{color:var(--color-accent)}
+.ref-track{border-color:color-mix(in srgb,var(--color-accent) 40%,transparent)}
+.ref-track-h{font-size:17px;font-weight:500;color:var(--color-text);margin:0 0 6px}
+.ref-track p{font-size:14px;color:var(--text2);margin:0 0 14px}
+.ref-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-accent);color:var(--color-accent);font-weight:500;text-decoration:none}
+.ref-btn:hover{background:color-mix(in srgb,var(--color-accent) 12%,transparent);text-decoration:none}
+.ref-related{padding:2px 4px}
+.ref-related a{display:block;padding:5px 0;color:var(--color-text);text-decoration:none}
+.ref-related a:hover{color:var(--color-accent)}
+h2[data-toc]{scroll-margin-top:16px}
+@media (max-width:960px){main.wrap>.ref-grid{display:block}.ref-side{display:none}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script></head>
 <body>
@@ -441,6 +465,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
   </div></header>
   <main class="wrap">
     <div class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/compounds/">Compounds</a> &rsaquo; Semax</div>
+<div class="ref-grid"><div class="ref-main">
 <!--tl:c-->    <h1>Semax: an ACTH fragment with no hormonal activity, and a research base in one country</h1>
 
     <p class="lede">A fragment of ACTH with the hormonal part removed, approved and used clinically in Russia for decades, and almost entirely absent from Western literature. Both of those facts are load bearing.</p>
@@ -473,22 +498,22 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </dl>
     </div>
 
-    <h2>What it is derived from, and what was taken out</h2>
+    <h2 id="what-it-is-derived-from-and-what-was-taken-out" data-toc>What it is derived from, and what was taken out</h2>
     <p><span class="ev ev-est">Established clinical use</span> Adrenocorticotropic hormone has effects on learning and attention that are separable from its hormonal role. Semax is the ACTH(4-7) fragment with a proline-glycine-proline tail added for stability, and the important consequence of using a fragment is that it has no corticotropic activity: it does not stimulate the adrenal gland and does not raise cortisol. The neurological activity was kept and the hormone was discarded.</p>
     <p><span class="ev ev-theo">Animal-only or theoretical</span> The mechanism most often cited is upregulation of brain-derived neurotrophic factor and nerve growth factor, along with effects on dopaminergic and serotonergic transmission and on the balance of neurotrophin expression after ischaemic injury. The animal and cell work supporting that is real and reasonably extensive; whether intranasal administration in a healthy person produces a meaningful central concentration is a separate question that is much less well answered.</p>
     <p>The app records no half-life for it, and that is not an oversight &mdash; no characterisation has been published, which is why the fact box above carries no pharmacokinetic rows.</p>
 
-    <h2>Approved somewhere, unstudied here</h2>
+    <h2 id="approved-somewhere-unstudied-here" data-toc>Approved somewhere, unstudied here</h2>
     <p><span class="ev ev-off">Off-label or community practice</span> Semax is an approved medicine in Russia, used for ischaemic stroke, transient ischaemic attack, cognitive impairment and optic nerve conditions, with a clinical history spanning decades and a safety record that appears good. That is substantially more than most compounds in this reference can claim.</p>
     <p>What does not exist is independent Western replication. There is no published randomised controlled trial of semax outside the research tradition that developed it, and the approval rests on a body of work that has largely not been examined by investigators with no connection to it. That is not an accusation of anything &mdash; it is the same criticism that applies to any finding concentrated in one research lineage, and it is why this site places it with the research compounds rather than the approved ones.</p>
     <p>The practical position for a reader outside Russia is that they cannot obtain the approved product, so what is available is a research-supply preparation. Identity and purity rest with whoever made it, and this site names no vendor or testing service.</p>
 
-    <h2>What people actually report, and what to watch</h2>
+    <h2 id="what-people-actually-report-and-what-to-watch" data-toc>What people actually report, and what to watch</h2>
     <p>The reported effects are stimulant-like &mdash; alertness, drive, verbal fluency &mdash; and the reported problems are the mirror image: anxiety, irritability and disturbed sleep at higher doses or later in the day. Vivid dreams turn up frequently in reports. Intranasal irritation is the local effect. None of that is surprising for something acting on catecholamine transmission, and none of it has been quantified in a controlled setting outside its country of origin.</p>
     <p>There is no bloodwork to follow. The app records none, and that is honest: nothing on a routine panel reflects this. Assessment is subjective, which makes a dated written record of dose, timing and effect the only evidence anyone will have &mdash; and makes it easy to attribute to the peptide a good week that had other causes.</p>
     <p>Anyone taking psychiatric medication, or with an anxiety or mood disorder, should be having this conversation with the clinician managing that rather than working it out alone. A compound reported to shift dopaminergic and serotonergic transmission is not a neutral addition to that picture.</p>
 
-    <h2>The dosing rows the app records</h2>
+    <h2 id="the-dosing-rows-the-app-records" data-toc>The dosing rows the app records</h2>
 
     <p><span class="ev ev-off">Off-label or community practice</span> Reproduced from the app&rsquo;s reference so you can
       see what it holds, not as a recommendation. Which row applies to a particular person, if
@@ -509,7 +534,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </table>
     </div>
 
-    <h2>What the app monitors alongside it</h2>
+    <h2 id="what-the-app-monitors-alongside-it" data-toc>What the app monitors alongside it</h2>
 
     <p>The panel below is the app&rsquo;s own monitoring note for Semax,
       verbatim. None of the analytes it names has a page here yet.</p>
@@ -520,7 +545,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </dl>
     </div>
 
-    <h2>Drawbacks and risks the app records</h2>
+    <h2 id="drawbacks-and-risks-the-app-records" data-toc>Drawbacks and risks the app records</h2>
 
     <p>From the app&rsquo;s own entry. The stimulation items and the sourcing item are the two that come up most in practice.</p>
 
@@ -544,7 +569,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       weigh it against your history, your other medications and your bloodwork.</p>
     </div>
 
-    <h2>Questions people actually ask</h2>
+    <h2 id="questions-people-actually-ask" data-toc>Questions people actually ask</h2>
 
     <h3>Does it raise cortisol like ACTH?</h3>
     <p>No. The fragment used excludes the corticotropic region, which is the point of using a
@@ -561,7 +586,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
          profile — selank is described as anxiolytic where semax is described as stimulating. Both
          carry the same replication gap.</p>
 
-    <h2>Where the load-bearing numbers come from</h2>
+    <h2 id="where-the-load-bearing-numbers-come-from" data-toc>Where the load-bearing numbers come from</h2>
 
     <p>Named rather than linked. Publisher URLs move, and a citation that resolves to a
       404 two years from now is worse than one you can search for by name &mdash; every entry
@@ -582,6 +607,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <a href="/app?utm_source=tools&amp;utm_medium=web&amp;utm_campaign=compound-semax"
          id="tl-cta" data-campaign="compound-semax">Save this dose to your log</a>
     </div><!--/tl:c-->
+</div><aside class="ref-side" aria-label="On this page and related"><div class="shared"><nav class="ref-box ref-toc" aria-label="On this page"><p class="ref-label">On this page</p><ul><li><a href="#what-it-is-derived-from-and-what-was-taken-out">What it is derived from, and what was taken out</a></li><li><a href="#approved-somewhere-unstudied-here">Approved somewhere, unstudied here</a></li><li><a href="#what-people-actually-report-and-what-to-watch">What people actually report, and what to watch</a></li><li><a href="#the-dosing-rows-the-app-records">The dosing rows the app records</a></li><li><a href="#what-the-app-monitors-alongside-it">What the app monitors alongside it</a></li><li><a href="#drawbacks-and-risks-the-app-records">Drawbacks and risks the app records</a></li><li><a href="#questions-people-actually-ask">Questions people actually ask</a></li><li><a href="#where-the-load-bearing-numbers-come-from">Where the load-bearing numbers come from</a></li></ul></nav><div class="ref-box ref-track"><p class="ref-track-h">Track it in TherapyLog</p><p>Log doses and sites, see the estimated level, and check it against your stack.</p><a class="ref-btn" href="/app">Open the app</a></div></div></aside></div>
     <div class="byline">
       <p><strong>Built by Joel Gonzales, founder of TherapyLog.</strong> Not a clinician.
       Last reviewed 8 September 2026. The calculator on this page runs the same code as the app;

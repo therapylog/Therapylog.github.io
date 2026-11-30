@@ -425,6 +425,30 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
 /* The share card (?og=1) in the one face. */
 .og h2{font-family:var(--font-ui);font-weight:500;font-size:58px;letter-spacing:-0.03em;line-height:1.08}
 .og-kicker{font-weight:500;letter-spacing:0.08em}
+
+/* W3: an article page's column and its sidebar. Below 960 the sidebar goes:
+   the page's own call to open the app stays in the article. */
+main.wrap>.ref-grid{max-width:none;display:grid;grid-template-columns:minmax(0,720px) minmax(260px,300px);gap:56px;align-items:start}
+.ref-main{min-width:0}
+.ref-main>*{max-width:720px}
+.ref-side{position:sticky;top:24px;display:flex;flex-direction:column;gap:14px;font-size:14.5px;line-height:1.5}
+.ref-side .shared{display:flex;flex-direction:column;gap:14px}
+.ref-box{padding:16px 18px;border-radius:var(--radius-lg);background:var(--color-surface);border:1px solid var(--color-divider)}
+.ref-label{font-size:13px;font-weight:500;color:var(--color-accent-300);margin:0 0 8px}
+.ref-toc ul,.ref-related ul{list-style:none;margin:0;padding:0}
+.ref-toc li{margin:0}
+.ref-toc a{display:block;padding:6px 0;color:var(--color-text);text-decoration:none;font-size:14px;line-height:1.4}
+.ref-toc a:hover{color:var(--color-accent)}
+.ref-track{border-color:color-mix(in srgb,var(--color-accent) 40%,transparent)}
+.ref-track-h{font-size:17px;font-weight:500;color:var(--color-text);margin:0 0 6px}
+.ref-track p{font-size:14px;color:var(--text2);margin:0 0 14px}
+.ref-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-accent);color:var(--color-accent);font-weight:500;text-decoration:none}
+.ref-btn:hover{background:color-mix(in srgb,var(--color-accent) 12%,transparent);text-decoration:none}
+.ref-related{padding:2px 4px}
+.ref-related a{display:block;padding:5px 0;color:var(--color-text);text-decoration:none}
+.ref-related a:hover{color:var(--color-accent)}
+h2[data-toc]{scroll-margin-top:16px}
+@media (max-width:960px){main.wrap>.ref-grid{display:block}.ref-side{display:none}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script></head>
 <body>
@@ -441,22 +465,23 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
   </div></header>
   <main class="wrap">
     <div class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/markers/">Lab markers</a> &rsaquo; LH and FSH</div>
+<div class="ref-grid"><div class="ref-main">
 <!--tl:c-->    <h1>LH and FSH: what they show during suppression and during recovery</h1>
 
     <p class="lede">LH and FSH are the difference between "my testosterone is fine" and "my testosterone is fine because I am injecting it". On therapy they are expected to be low; after it, they are how recovery is confirmed.</p>
 
     <div class="updated">Last reviewed: 8 September 2026</div>
 
-    <h2>What they do</h2>
+    <h2 id="what-they-do" data-toc>What they do</h2>
     <p>Luteinising hormone and follicle-stimulating hormone are pituitary gonadotrophins. LH drives testosterone production by the Leydig cells; FSH, with intratesticular testosterone, drives spermatogenesis in the Sertoli cells. Both are released in pulses under hypothalamic control, and both are suppressed by negative feedback from testosterone and estradiol.</p>
     <p><span class="ev ev-est">Established clinical use</span> That feedback loop is why they matter here. Exogenous testosterone suppresses LH and FSH, which switches off endogenous production and — because intratesticular testosterone collapses along with it — impairs spermatogenesis. This is expected physiology on therapy rather than a side effect of it, and it is why guidelines direct that fertility be discussed before treatment starts.<sup class="cite"><a href="#src-1">1</a></sup></p>
 
-    <h2>Reading them on therapy</h2>
+    <h2 id="reading-them-on-therapy" data-toc>Reading them on therapy</h2>
     <p>On adequate testosterone therapy, LH and FSH at or below the bottom of the reference interval are the expected finding. A suppressed LH alongside a good total testosterone tells you the testosterone is exogenous, which you already knew — the value of measuring is in the cases where it is <em>not</em> suppressed, or where it is being deliberately maintained.</p>
     <p><span class="ev ev-est">Established clinical use</span> The pair also does diagnostic work before therapy that it cannot do after. Low testosterone with low or inappropriately normal LH and FSH points to a secondary, pituitary or hypothalamic, cause; low testosterone with high LH and FSH points to a primary testicular one. Those are different conditions with different workups, and once exogenous testosterone is on board the distinction can no longer be made.<sup class="cite"><a href="#src-1">1</a></sup></p>
     <p>Anyone using hCG or a SERM alongside or instead of therapy has a further reason to watch these. hCG acts at the LH receptor rather than raising LH itself, so it will not show up as a rising LH — which surprises people. SERMs and enclomiphene work by blocking feedback, and there LH and FSH are exactly the markers that show whether the drug is doing anything.</p>
 
-    <h2>Reading them after stopping</h2>
+    <h2 id="reading-them-after-stopping" data-toc>Reading them after stopping</h2>
     <div class="sfx">
       <h3>HPTA suppression &amp; recovery</h3>
       <p><strong>What drives it:</strong> Any suppressive compound. The question is never if, only how deep and how long.</p>
@@ -471,11 +496,11 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
     <p>Recovery, when it happens, generally shows as LH and FSH rising first and testosterone following. A rising LH with a still-low testosterone is a different picture from a low LH with a low testosterone, and distinguishing the two is most of the reason to measure the pair rather than testosterone alone.</p>
     <p>How long recovery takes, and whether anything should be done to assist it, varies with how long and how heavily the axis was suppressed and with individual factors nobody can read off a chart. That belongs with a clinician, with a timeline and the actual numbers in front of them.</p>
 
-    <h2>Units, and why the numbers look odd</h2>
+    <h2 id="units-and-why-the-numbers-look-odd" data-toc>Units, and why the numbers look odd</h2>
     <p>LH and FSH are reported in mIU/mL or the numerically identical IU/L, so most reports agree without conversion. A report in mIU/L is a thousand-fold different and the converter handles it, but a value that looks wildly out of range is worth checking against the unit before anything else.</p>
     <p>Both are pulsatile, so a single value is a snapshot of a rhythm. That matters less on therapy — suppressed is suppressed — and more during recovery, where a single low reading is weaker evidence than a trend.</p>
 
-    <h2>What the app records for this marker</h2>
+    <h2 id="what-the-app-records-for-this-marker" data-toc>What the app records for this marker</h2>
 
     <div class="facts">
       <dl>
@@ -504,7 +529,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
     </div>
 
     <div class="shared">
-    <h2>Your lab's range wins</h2>
+    <h2 id="your-lab-s-range-wins" data-toc>Your lab's range wins</h2>
     <p>The reference interval printed on your own report is the one that counts, and it is the
     one TherapyLog flags against when your report carries it. That is not deference for its own
     sake: a reference interval belongs to the assay, the instrument and the population the lab
@@ -518,7 +543,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
     chart.</p>
     </div>
 
-    <h2>Compounds whose monitoring panel includes this marker</h2>
+    <h2 id="compounds-whose-monitoring-panel-includes-this-marker" data-toc>Compounds whose monitoring panel includes this marker</h2>
 
     <p>Generated by matching this marker's own aliases against the monitoring note on every
       compound in the app's reference, so the list is the app's, not an author's.</p>
@@ -534,7 +559,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <li>Estriol <span class="src">Estradiol (E2); Estriol (E3); Progesterone; FSH / LH; Bone density annually; Breast exam / mammogram</span></li>
     </ul>
 
-    <h2>Questions people actually ask</h2>
+    <h2 id="questions-people-actually-ask" data-toc>Questions people actually ask</h2>
 
     <h3>My LH is zero on TRT. Is that bad?</h3>
     <p>It is the expected consequence of exogenous testosterone rather than a finding. What it
@@ -553,7 +578,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
           least arbitrary way to pick a date. What to do with the result once you have it is a
           clinical conversation.</p>
 
-    <h2>Sources</h2>
+    <h2 id="sources" data-toc>Sources</h2>
 
     <p>Every claim above that is not a definition is either labelled by evidence tier or
     carries a numbered reference to one of these.</p>
@@ -578,6 +603,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <a href="/app?utm_source=tools&amp;utm_medium=web&amp;utm_campaign=lh-fsh"
          id="tl-cta" data-campaign="lh-fsh">Log your bloodwork</a>
     </div><!--/tl:c-->
+</div><aside class="ref-side" aria-label="On this page and related"><div class="shared"><nav class="ref-box ref-toc" aria-label="On this page"><p class="ref-label">On this page</p><ul><li><a href="#what-they-do">What they do</a></li><li><a href="#reading-them-on-therapy">Reading them on therapy</a></li><li><a href="#reading-them-after-stopping">Reading them after stopping</a></li><li><a href="#units-and-why-the-numbers-look-odd">Units, and why the numbers look odd</a></li><li><a href="#what-the-app-records-for-this-marker">What the app records for this marker</a></li><li><a href="#your-lab-s-range-wins">Your lab's range wins</a></li><li><a href="#compounds-whose-monitoring-panel-includes-this-marker">Compounds whose monitoring panel includes this marker</a></li><li><a href="#questions-people-actually-ask">Questions people actually ask</a></li><li><a href="#sources">Sources</a></li></ul></nav><div class="ref-box ref-track"><p class="ref-track-h">Track it in TherapyLog</p><p>Log your panels and see this marker on its reference band, panel after panel.</p><a class="ref-btn" href="/app">Open the app</a></div><div class="ref-related"><p class="ref-label">Related tools</p><ul><li><a href="/tools/half-life/hcg/">HCG</a></li><li><a href="/tools/half-life/enclomiphene/">Enclomiphene</a></li></ul></div></div></aside></div>
     <div class="byline">
       <p><strong>Built by Joel Gonzales, founder of TherapyLog.</strong> Not a clinician.
       Last reviewed 8 September 2026. The calculator on this page runs the same code as the app;

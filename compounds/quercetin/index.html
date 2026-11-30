@@ -425,6 +425,30 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
 /* The share card (?og=1) in the one face. */
 .og h2{font-family:var(--font-ui);font-weight:500;font-size:58px;letter-spacing:-0.03em;line-height:1.08}
 .og-kicker{font-weight:500;letter-spacing:0.08em}
+
+/* W3: an article page's column and its sidebar. Below 960 the sidebar goes:
+   the page's own call to open the app stays in the article. */
+main.wrap>.ref-grid{max-width:none;display:grid;grid-template-columns:minmax(0,720px) minmax(260px,300px);gap:56px;align-items:start}
+.ref-main{min-width:0}
+.ref-main>*{max-width:720px}
+.ref-side{position:sticky;top:24px;display:flex;flex-direction:column;gap:14px;font-size:14.5px;line-height:1.5}
+.ref-side .shared{display:flex;flex-direction:column;gap:14px}
+.ref-box{padding:16px 18px;border-radius:var(--radius-lg);background:var(--color-surface);border:1px solid var(--color-divider)}
+.ref-label{font-size:13px;font-weight:500;color:var(--color-accent-300);margin:0 0 8px}
+.ref-toc ul,.ref-related ul{list-style:none;margin:0;padding:0}
+.ref-toc li{margin:0}
+.ref-toc a{display:block;padding:6px 0;color:var(--color-text);text-decoration:none;font-size:14px;line-height:1.4}
+.ref-toc a:hover{color:var(--color-accent)}
+.ref-track{border-color:color-mix(in srgb,var(--color-accent) 40%,transparent)}
+.ref-track-h{font-size:17px;font-weight:500;color:var(--color-text);margin:0 0 6px}
+.ref-track p{font-size:14px;color:var(--text2);margin:0 0 14px}
+.ref-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-accent);color:var(--color-accent);font-weight:500;text-decoration:none}
+.ref-btn:hover{background:color-mix(in srgb,var(--color-accent) 12%,transparent);text-decoration:none}
+.ref-related{padding:2px 4px}
+.ref-related a{display:block;padding:5px 0;color:var(--color-text);text-decoration:none}
+.ref-related a:hover{color:var(--color-accent)}
+h2[data-toc]{scroll-margin-top:16px}
+@media (max-width:960px){main.wrap>.ref-grid{display:block}.ref-side{display:none}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script></head>
 <body>
@@ -441,6 +465,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
   </div></header>
   <main class="wrap">
     <div class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/compounds/">Compounds</a> &rsaquo; Quercetin</div>
+<div class="ref-grid"><div class="ref-main">
 <!--tl:c-->    <h1>Quercetin: the other half of the senolytic protocol, and a flavonoid with an absorption problem</h1>
 
     <p class="lede">Best known as half of a protocol rather than on its own. The pairing has a real mechanistic reason behind it, and quercetin taken alone is a different and much less studied proposition.</p>
@@ -459,21 +484,21 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </dl>
     </div>
 
-    <h2>Why the pairing exists</h2>
+    <h2 id="why-the-pairing-exists" data-toc>Why the pairing exists</h2>
     <p><span class="ev ev-theo">Animal-only or theoretical</span> Senescent cells resist apoptosis by upregulating survival pathways, and different cell types depend on different ones. That is the reason the senolytic screen that identified <a href="/compounds/dasatinib/">dasatinib</a> also identified quercetin, and the reason the two are used together: dasatinib is more effective against senescent preadipocytes, quercetin against senescent endothelial cells and some others. Neither covers the range alone.</p>
     <p>So the combination is not a supplement bolted onto a drug &mdash; it is what the protocol was designed as, and every human senolytic trial to date has used both. Quercetin on its own has not been tested as a senolytic in people, which makes taking it alone for that purpose an extrapolation from a pairing.</p>
     <p><span class="ev ev-est">Established clinical use</span> Separately from any of that, quercetin has a long history as an anti-inflammatory flavonoid: it inhibits NLRP3 inflammasome activation and stabilises mast cells, which is the basis for its use as a natural antihistamine. That use is at daily amounts rather than pulses and is a different intervention from the senolytic one.</p>
 
-    <h2>Absorption is the recurring problem</h2>
+    <h2 id="absorption-is-the-recurring-problem" data-toc>Absorption is the recurring problem</h2>
     <p><span class="ev ev-est">Established clinical use</span> Plain quercetin aglycone is poorly absorbed &mdash; low single-digit bioavailability &mdash; and is rapidly conjugated in the gut and liver, so plasma concentrations after an oral dose are a small fraction of what the cell studies used. That gap between the concentration that kills senescent cells in a dish and the concentration a capsule produces is the central uncertainty about the whole approach.</p>
     <p>Phytosome and other enhanced formulations improve absorption substantially and cost more, which is what the app&rsquo;s drawbacks list is pointing at. Taking it with a fat-containing meal helps. None of that resolves the underlying question of whether the achieved concentration is enough.</p>
 
-    <h2>The interaction nobody expects from a supplement</h2>
+    <h2 id="the-interaction-nobody-expects-from-a-supplement" data-toc>The interaction nobody expects from a supplement</h2>
     <p><span class="ev ev-est">Established clinical use</span> Quercetin inhibits CYP3A4 and P-glycoprotein and affects several drug transporters, so it can raise blood levels of drugs cleared by those routes. It also chelates and reduces the absorption of quinolone antibiotics, and it has antiplatelet activity that matters alongside anticoagulants. At the gram-per-day amounts a senolytic pulse uses, this is a pharmacological exposure rather than a dietary one.</p>
     <p>That is the practical thing to carry away: it belongs on the medication list you give a clinician even though it came from a shop, and a pulse taken while on prescription medication is a medication event rather than a supplement day.</p>
     <p>Monitoring, per the app, is inflammatory markers before and after a pulse &mdash; a plausible proxy rather than a validated one, since nothing measures senescent cell clearance outside a research setting. The <a href="/compounds/fisetin/">fisetin page</a> covers the other flavonoid senolytic and the dose-scaling problem both share.</p>
 
-    <h2>The dosing rows the app records</h2>
+    <h2 id="the-dosing-rows-the-app-records" data-toc>The dosing rows the app records</h2>
 
     <p><span class="ev ev-off">Off-label or community practice</span> Reproduced from the app&rsquo;s reference so you can
       see what it holds, not as a recommendation. Which row applies to a particular person, if
@@ -491,7 +516,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </table>
     </div>
 
-    <h2>What the app monitors alongside it</h2>
+    <h2 id="what-the-app-monitors-alongside-it" data-toc>What the app monitors alongside it</h2>
 
     <p>The panel below is the app&rsquo;s own monitoring note for Quercetin,
       verbatim. None of the analytes it names has a page here yet.</p>
@@ -502,7 +527,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </dl>
     </div>
 
-    <h2>Drawbacks and risks the app records</h2>
+    <h2 id="drawbacks-and-risks-the-app-records" data-toc>Drawbacks and risks the app records</h2>
 
     <p>From the app&rsquo;s own entry, and the last item is the honest one: the human trials used the combination, not quercetin alone.</p>
 
@@ -522,7 +547,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       weigh it against your history, your other medications and your bloodwork.</p>
     </div>
 
-    <h2>Questions people actually ask</h2>
+    <h2 id="questions-people-actually-ask" data-toc>Questions people actually ask</h2>
 
     <h3>Does quercetin work as a senolytic on its own?</h3>
     <p>That has not been tested in people. Every human senolytic trial used it paired with dasatinib,
@@ -540,7 +565,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
     <p>No. That is a daily anti-inflammatory and mast-cell-stabilising use at lower amounts, and it is a
          separate proposition from the intermittent high-dose senolytic protocol.</p>
 
-    <h2>Where the load-bearing numbers come from</h2>
+    <h2 id="where-the-load-bearing-numbers-come-from" data-toc>Where the load-bearing numbers come from</h2>
 
     <p>Named rather than linked. Publisher URLs move, and a citation that resolves to a
       404 two years from now is worse than one you can search for by name &mdash; every entry
@@ -561,6 +586,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <a href="/app?utm_source=tools&amp;utm_medium=web&amp;utm_campaign=compound-quercetin"
          id="tl-cta" data-campaign="compound-quercetin">Save this dose to your log</a>
     </div><!--/tl:c-->
+</div><aside class="ref-side" aria-label="On this page and related"><div class="shared"><nav class="ref-box ref-toc" aria-label="On this page"><p class="ref-label">On this page</p><ul><li><a href="#why-the-pairing-exists">Why the pairing exists</a></li><li><a href="#absorption-is-the-recurring-problem">Absorption is the recurring problem</a></li><li><a href="#the-interaction-nobody-expects-from-a-supplement">The interaction nobody expects from a supplement</a></li><li><a href="#the-dosing-rows-the-app-records">The dosing rows the app records</a></li><li><a href="#what-the-app-monitors-alongside-it">What the app monitors alongside it</a></li><li><a href="#drawbacks-and-risks-the-app-records">Drawbacks and risks the app records</a></li><li><a href="#questions-people-actually-ask">Questions people actually ask</a></li><li><a href="#where-the-load-bearing-numbers-come-from">Where the load-bearing numbers come from</a></li></ul></nav><div class="ref-box ref-track"><p class="ref-track-h">Track it in TherapyLog</p><p>Log doses and sites, see the estimated level, and check it against your stack.</p><a class="ref-btn" href="/app">Open the app</a></div></div></aside></div>
     <div class="byline">
       <p><strong>Built by Joel Gonzales, founder of TherapyLog.</strong> Not a clinician.
       Last reviewed 8 September 2026. The calculator on this page runs the same code as the app;

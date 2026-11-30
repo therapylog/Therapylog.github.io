@@ -425,6 +425,30 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
 /* The share card (?og=1) in the one face. */
 .og h2{font-family:var(--font-ui);font-weight:500;font-size:58px;letter-spacing:-0.03em;line-height:1.08}
 .og-kicker{font-weight:500;letter-spacing:0.08em}
+
+/* W3: an article page's column and its sidebar. Below 960 the sidebar goes:
+   the page's own call to open the app stays in the article. */
+main.wrap>.ref-grid{max-width:none;display:grid;grid-template-columns:minmax(0,720px) minmax(260px,300px);gap:56px;align-items:start}
+.ref-main{min-width:0}
+.ref-main>*{max-width:720px}
+.ref-side{position:sticky;top:24px;display:flex;flex-direction:column;gap:14px;font-size:14.5px;line-height:1.5}
+.ref-side .shared{display:flex;flex-direction:column;gap:14px}
+.ref-box{padding:16px 18px;border-radius:var(--radius-lg);background:var(--color-surface);border:1px solid var(--color-divider)}
+.ref-label{font-size:13px;font-weight:500;color:var(--color-accent-300);margin:0 0 8px}
+.ref-toc ul,.ref-related ul{list-style:none;margin:0;padding:0}
+.ref-toc li{margin:0}
+.ref-toc a{display:block;padding:6px 0;color:var(--color-text);text-decoration:none;font-size:14px;line-height:1.4}
+.ref-toc a:hover{color:var(--color-accent)}
+.ref-track{border-color:color-mix(in srgb,var(--color-accent) 40%,transparent)}
+.ref-track-h{font-size:17px;font-weight:500;color:var(--color-text);margin:0 0 6px}
+.ref-track p{font-size:14px;color:var(--text2);margin:0 0 14px}
+.ref-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-accent);color:var(--color-accent);font-weight:500;text-decoration:none}
+.ref-btn:hover{background:color-mix(in srgb,var(--color-accent) 12%,transparent);text-decoration:none}
+.ref-related{padding:2px 4px}
+.ref-related a{display:block;padding:5px 0;color:var(--color-text);text-decoration:none}
+.ref-related a:hover{color:var(--color-accent)}
+h2[data-toc]{scroll-margin-top:16px}
+@media (max-width:960px){main.wrap>.ref-grid{display:block}.ref-side{display:none}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script></head>
 <body>
@@ -441,6 +465,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
   </div></header>
   <main class="wrap">
     <div class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/tools/">Tools</a> &rsaquo; BPC-157 reconstitution</div>
+<div class="ref-grid"><div class="ref-main">
 <!--tl:c-->    <h1>BPC-157 reconstitution calculator</h1>
 
     <p class="lede">How many units of a reconstituted bpc-157
@@ -456,7 +481,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
 <div id="tool-calc"><div class="card" style="padding-bottom:4px"><div class="card-title">BPC-157 Reconstitution</div><div class="uc-step"><div class="uc-step-hd"><span class="uc-num">1</span> Mix your vial</div><div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px"><button class="preset-btn" onclick="ucPreset(5,2)">5mg / 2ml</button><button class="preset-btn" onclick="ucPreset(5,1)">5mg / 1ml</button><button class="preset-btn" onclick="ucPreset(10,2)">10mg / 2ml</button><button class="preset-btn" onclick="ucPreset(2,1)">2mg / 1ml</button><button class="preset-btn" onclick="ucPreset(10,1)">10mg / 1ml</button></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div class="ig"><label class="il">Vial Size (mg)</label><input inputmode="decimal" type="number" id="uc-vial" placeholder="5" step="0.1" oninput="calcUnified()"></div><div class="ig"><label class="il">BAC Water (ml)</label><input inputmode="decimal" type="number" id="uc-water" placeholder="2" step="0.1" oninput="calcUnified()"></div></div><div style="margin-top:10px"><button class="preset-btn" id="uc-solve-toggle" onclick="tlReconToggle()" style="width:100%;text-align:center">Not sure how much water? Work it out &#8595;</button><div id="uc-solve-panel" style="display:none;margin-top:10px;padding:12px;background:var(--surface2);border:1px solid var(--border2);border-radius:11px"><div style="font-size:11px;color:var(--text2);line-height:1.5;margin-bottom:10px">Enter your vial size above and the dose you want. This works backwards to the water volume that puts each dose on an easy number of units.</div><div class="ig"><label class="il">Dose you want per shot</label><div style="display:flex;gap:8px"><input inputmode="decimal" type="number" id="uc-solve-dose" placeholder="250" step="any" oninput="tlReconRender()" style="flex:1"><select id="uc-solve-unit" onchange="tlReconRender()" style="width:80px;flex:none"><option value="mcg" selected>mcg</option><option value="mg">mg</option></select></div></div><div id="uc-solve-out"></div><div style="font-size:10.5px;color:var(--text3);line-height:1.55;margin-top:12px;padding-top:10px;border-top:1px solid var(--border)">This does the arithmetic you typed and nothing else — it does not know your vial, your actual concentration, or whether the dose is right for you. Check the result against the markings on your syringe before you draw, and take dosing decisions to your prescriber.</div></div></div><div id="uc-s1" style="display:none;margin-top:10px;padding:11px 13px;background:rgba(74,222,154,0.06);border:1px solid rgba(74,222,154,0.22);border-radius:11px"><div style="font-size:10px;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;color:var(--accent);margin-bottom:4px">Concentration</div><div id="uc-conc-val" style="font-family:'DM Serif Display',serif;font-size:28px;color:var(--accent);line-height:1"></div><div id="uc-conc-sub" style="font-size:11px;color:var(--text2);margin-top:3px"></div></div></div><div class="uc-flow-arrow">&#8595;</div><div class="uc-step"><div class="uc-step-hd"><span class="uc-num">2</span> Calculate your draw</div><div class="ig"><label class="il">Target Dose</label><div style="display:flex;gap:8px"><input inputmode="decimal" type="number" id="uc-dose" placeholder="250" step="any" oninput="calcUnified()" style="flex:1"><select id="uc-unit" onchange="calcUnified()" style="width:80px;flex:none"><option value="mcg" selected>mcg</option><option value="mg">mg</option></select></div><div style="font-size:10px;color:var(--text3);margin-top:3px">1 mg = 1,000 mcg</div></div><div class="ig"><label class="il">Concentration (mcg/ml) <span style="color:var(--text3);font-size:10px;font-weight:400">auto-filled from Step 1</span></label><input inputmode="decimal" type="number" id="uc-conc" placeholder="Enter above or type here" step="1" oninput="calcUnified()"></div><div class="ig"><label class="il">Syringe</label><select id="uc-syringe" onchange="calcUnified()"><option value="100">U-100 insulin syringe (1ml, 100 units)</option><option value="50">U-50 insulin syringe (0.5ml, 50 units)</option><option value="30">0.3 ml insulin syringe (30 units)</option></select></div><div id="uc-s2" style="display:none;margin-top:10px"><div style="padding:12px;background:rgba(59,196,255,0.06);border:1px solid rgba(59,196,255,0.22);border-radius:11px;margin-bottom:10px"><div style="font-size:10px;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;color:var(--accent2);margin-bottom:4px">Draw to this line</div><div style="display:flex;align-items:baseline;gap:8px"><div id="uc-units" style="font-family:'DM Serif Display',serif;font-size:36px;color:var(--accent2);line-height:1"></div><div style="font-size:14px;color:var(--text2)">units</div></div><div id="uc-ml" style="font-size:12px;color:var(--text2);margin-top:2px"></div><div id="uc-warn" style="font-size:11px;margin-top:5px"></div></div><div style="background:var(--surface2);border-radius:11px;padding:14px"><div style="font-size:10px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--text2);margin-bottom:8px">Syringe Reference</div><div id="uc-syringe-diagram"></div></div></div></div><div class="uc-flow-arrow">&#8595;</div><div class="uc-step"><div class="uc-step-hd"><span class="uc-num">3</span> Supply &amp; cost</div><div style="font-size:12px;color:var(--text2);margin-bottom:10px;line-height:1.5"> How long does one vial last and what does it cost per month? </div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div class="ig"><label class="il">Injection frequency</label><div style="display:flex;gap:8px"><input inputmode="decimal" type="number" id="uc-freq-n" placeholder="2" step="1" min="1" oninput="calcUnified()" style="flex:1;min-width:0"><select id="uc-freq-period" onchange="calcUnified()" style="flex:1.4;min-width:0"><option value="1">times per day</option><option value="7" selected>times per week</option><option value="30">times per month</option></select></div><div id="uc-freq-hint" style="font-size:10px;color:var(--text3);margin-top:3px"></div></div><div class="ig"><label class="il">Vial cost $ <span style="color:var(--text3);font-weight:400;font-size:10px">optional</span></label><input inputmode="decimal" type="number" id="uc-cost" placeholder="45" step="0.01" oninput="calcUnified()"></div></div><div id="uc-s3" style="display:none;margin-top:10px"></div><div style="font-size:10.5px;color:var(--text3);line-height:1.55;margin-top:12px;padding-top:10px;border-top:1px solid var(--border)">This does the arithmetic you typed and nothing else — it does not know your vial, your actual concentration, or whether the dose is right for you. Check the result against the markings on your syringe before you draw, and take dosing decisions to your prescriber.</div></div><div id="uc-cta" style="display:none;margin-top:14px;padding-top:14px;border-top:1px solid var(--border)"><a class="btn btn-p" href="/app?utm_source=tools&amp;utm_medium=web&amp;utm_campaign=bpc-157-reconstitution-calculator" style="text-decoration:none;display:block;text-align:center;line-height:1.4">Save this dose to your log</a></div></div></div>
     </div>
 
-    <h2>BPC-157 milligrams to insulin units</h2>
+    <h2 id="bpc-157-milligrams-to-insulin-units" data-toc>BPC-157 milligrams to insulin units</h2>
 
     <p>Computed for a <strong>5 mg vial reconstituted in 2 ml</strong>
       of bacteriostatic water, which gives
@@ -477,12 +502,12 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </table>
     </div>
 
-    <h2>Why bpc-157 is reconstituted the way it is</h2>
+    <h2 id="why-bpc-157-is-reconstituted-the-way-it-is" data-toc>Why bpc-157 is reconstituted the way it is</h2>
 
     <p>BPC-157 is a synthetic pentadecapeptide and a research compound with no approval for human use anywhere; the evidence for it is largely animal work, and the dosing amounts in circulation come from that literature and from community practice rather than from human trials. Its modelled half-life of about four hours is an estimate, which is why the daily and twice-daily schedules people use are frequent by peptide standards.</p>
     <p>Reconstituted, it is a peptide in aqueous solution and behaves like one: refrigerated, dark, and used within a few weeks rather than months. Because the doses are so small relative to the vial, a 5 mg vial can outlast its own stability window — which is a reason to reconstitute less water into a smaller working volume, not more.</p>
 
-    <h2>What the app knows about BPC-157</h2>
+    <h2 id="what-the-app-knows-about-bpc-157" data-toc>What the app knows about BPC-157</h2>
 
     <p>Generated from the same entry the app's encyclopedia reads, so this page and the
       app cannot disagree about it.</p>
@@ -521,7 +546,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </table>
     </div>
 
-    <h2>How the math works</h2>
+    <h2 id="how-the-math-works" data-toc>How the math works</h2>
 
     <div class="formula">concentration  =  5 mg × 1000 ÷ 2 ml  =  2,500 mcg/ml<br>volume to draw =  dose (mcg) ÷ 2,500 mcg/ml<br>units (U-100)  =  volume to draw (ml) × 100</div>
 
@@ -530,7 +555,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
     U-100 syringe regardless of its barrel size; and a draw that exceeds the barrel is flagged
     rather than silently split across injections.</p>
 
-    <h2>Questions people ask about bpc-157 reconstitution</h2>
+    <h2 id="questions-people-ask-about-bpc-157-reconstitution" data-toc>Questions people ask about bpc-157 reconstitution</h2>
 
     <h3>How many units is 200 mcg of bpc-157?</h3>
     <p>At 5 mg in 2 ml — 2,500 mcg/ml — it is
@@ -557,7 +582,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
      preservative is what makes repeated entry reasonable, and it is the reason a mixed vial is
      a weeks-not-months proposition.</p>
 
-    <h2>Sold as part of a blend?</h2>
+    <h2 id="sold-as-part-of-a-blend" data-toc>Sold as part of a blend?</h2>
     <p>BPC-157 is very often sold pre-mixed with TB-500 in one vial — usually five milligrams of each at the low end — under the community nickname the <strong>Wolverine blend</strong>. If that is what you are holding, this page's arithmetic is only half the story: a draw takes both compounds in the vial's ratio, and a 1:1 vial cannot deliver each at the amounts described for it on its own. The <a href="/tools/bpc-157-tb-500-blend-calculator/">BPC-157 and TB-500 blend calculator</a> works out what a single draw contains of each. BPC-157 also appears in the multi-peptide <a href="/tools/glow-peptide-blend-calculator/">GLOW</a> and <a href="/tools/klow-peptide-blend-calculator/">KLOW</a> vials.</p>
 
     <p>Related: <a href="/tools/half-life/bpc-157/">BPC-157 half-life and steady state</a>,
@@ -569,6 +594,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <a href="/app?utm_source=tools&amp;utm_medium=web&amp;utm_campaign=bpc-157-reconstitution-calculator"
          id="tl-cta" data-campaign="bpc-157-reconstitution-calculator">Save this dose to your log</a>
     </div><!--/tl:c-->
+</div><aside class="ref-side" aria-label="On this page and related"><div class="shared"><nav class="ref-box ref-toc" aria-label="On this page"><p class="ref-label">On this page</p><ul><li><a href="#bpc-157-milligrams-to-insulin-units">BPC-157 milligrams to insulin units</a></li><li><a href="#why-bpc-157-is-reconstituted-the-way-it-is">Why bpc-157 is reconstituted the way it is</a></li><li><a href="#what-the-app-knows-about-bpc-157">What the app knows about BPC-157</a></li><li><a href="#how-the-math-works">How the math works</a></li><li><a href="#questions-people-ask-about-bpc-157-reconstitution">Questions people ask about bpc-157 reconstitution</a></li><li><a href="#sold-as-part-of-a-blend">Sold as part of a blend?</a></li></ul></nav><div class="ref-box ref-track"><p class="ref-track-h">Track it in TherapyLog</p><p>The same maths sits in the app, next to your log and your protocol.</p><a class="ref-btn" href="/app">Open the app</a></div><div class="ref-related"><p class="ref-label">Related tools</p><ul><li><a href="/tools/half-life/bpc-157/">BPC-157 half-life page</a></li><li><a href="/tools/bpc-157-tb-500-blend-calculator/">BPC-157 and TB-500 blend calculator</a></li><li><a href="/tools/glow-peptide-blend-calculator/">GLOW</a></li></ul></div></div></aside></div>
     <div class="byline">
       <p><strong>Built by Joel Gonzales, founder of TherapyLog.</strong> Not a clinician.
       Last reviewed 16 November 2026. The calculator on this page runs the same code as the app;

@@ -425,6 +425,30 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
 /* The share card (?og=1) in the one face. */
 .og h2{font-family:var(--font-ui);font-weight:500;font-size:58px;letter-spacing:-0.03em;line-height:1.08}
 .og-kicker{font-weight:500;letter-spacing:0.08em}
+
+/* W3: an article page's column and its sidebar. Below 960 the sidebar goes:
+   the page's own call to open the app stays in the article. */
+main.wrap>.ref-grid{max-width:none;display:grid;grid-template-columns:minmax(0,720px) minmax(260px,300px);gap:56px;align-items:start}
+.ref-main{min-width:0}
+.ref-main>*{max-width:720px}
+.ref-side{position:sticky;top:24px;display:flex;flex-direction:column;gap:14px;font-size:14.5px;line-height:1.5}
+.ref-side .shared{display:flex;flex-direction:column;gap:14px}
+.ref-box{padding:16px 18px;border-radius:var(--radius-lg);background:var(--color-surface);border:1px solid var(--color-divider)}
+.ref-label{font-size:13px;font-weight:500;color:var(--color-accent-300);margin:0 0 8px}
+.ref-toc ul,.ref-related ul{list-style:none;margin:0;padding:0}
+.ref-toc li{margin:0}
+.ref-toc a{display:block;padding:6px 0;color:var(--color-text);text-decoration:none;font-size:14px;line-height:1.4}
+.ref-toc a:hover{color:var(--color-accent)}
+.ref-track{border-color:color-mix(in srgb,var(--color-accent) 40%,transparent)}
+.ref-track-h{font-size:17px;font-weight:500;color:var(--color-text);margin:0 0 6px}
+.ref-track p{font-size:14px;color:var(--text2);margin:0 0 14px}
+.ref-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-accent);color:var(--color-accent);font-weight:500;text-decoration:none}
+.ref-btn:hover{background:color-mix(in srgb,var(--color-accent) 12%,transparent);text-decoration:none}
+.ref-related{padding:2px 4px}
+.ref-related a{display:block;padding:5px 0;color:var(--color-text);text-decoration:none}
+.ref-related a:hover{color:var(--color-accent)}
+h2[data-toc]{scroll-margin-top:16px}
+@media (max-width:960px){main.wrap>.ref-grid{display:block}.ref-side{display:none}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script></head>
 <body>
@@ -441,6 +465,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
   </div></header>
   <main class="wrap">
     <div class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/tools/">Tools</a> &rsaquo; Syringe planner</div>
+<div class="ref-grid"><div class="ref-main">
 <!--tl:c-->    <h1>Combined syringe planner</h1>
 
     <p class="lede">Plan a multi-compound draw, see the fill level compound by compound, and
@@ -472,7 +497,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
   <div id="syr-result"></div><div style="font-size:10.5px;color:var(--text3);line-height:1.55;margin-top:12px;padding-top:10px;border-top:1px solid var(--border)">This does the arithmetic you typed and nothing else — it does not know your vial, your actual concentration, or whether the dose is right for you. Check the result against the markings on your syringe before you draw, and take dosing decisions to your prescriber.</div>
     </div>
 
-    <h2>The compatibility rules, and why each one exists</h2>
+    <h2 id="the-compatibility-rules-and-why-each-one-exists" data-toc>The compatibility rules, and why each one exists</h2>
 
     <p><span class="ev ev-est">Established clinical use</span> These are formulation rules rather than clinical ones — they
     are about what the solutions do, and they are the same three the app enforces.</p>
@@ -505,7 +530,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
     into something inert. The planner flags these rather than blocking them, because the risk
     is loss of potency rather than an unmeasurable dose.</p>
 
-    <h2>What the planner knows about</h2>
+    <h2 id="what-the-planner-knows-about" data-toc>What the planner knows about</h2>
 
     <div class="facts">
       <dl>
@@ -525,7 +550,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       anything you are unsure about to your prescribing clinician or pharmacist.</p>
     </div>
 
-    <h2>Questions people actually ask</h2>
+    <h2 id="questions-people-actually-ask" data-toc>Questions people actually ask</h2>
 
     <h3>Can I mix two water-based peptides in one syringe?</h3>
     <p>Usually yes as far as the formulation goes, and the planner will let you — CJC-1295 and
@@ -555,6 +580,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <a href="/app?utm_source=tools&amp;utm_medium=web&amp;utm_campaign=syringe-builder"
          id="tl-cta" data-campaign="syringe-builder">Save this dose to your log</a>
     </div><!--/tl:c-->
+</div><aside class="ref-side" aria-label="On this page and related"><div class="shared"><nav class="ref-box ref-toc" aria-label="On this page"><p class="ref-label">On this page</p><ul><li><a href="#the-compatibility-rules-and-why-each-one-exists">The compatibility rules, and why each one exists</a></li><li><a href="#what-the-planner-knows-about">What the planner knows about</a></li><li><a href="#questions-people-actually-ask">Questions people actually ask</a></li></ul></nav><div class="ref-box ref-track"><p class="ref-track-h">Track it in TherapyLog</p><p>The same maths sits in the app, next to your log and your protocol.</p><a class="ref-btn" href="/app">Open the app</a></div><div class="ref-related"><p class="ref-label">Related tools</p><ul><li><a href="/tools/stack-checker/">Can you take these together</a></li><li><a href="/tools/peptide-reconstitution-calculator/">Reconstitution calculator</a></li><li><a href="/tools/insulin-syringe-units-calculator/">Units and millilitres</a></li></ul></div></div></aside></div>
     <div class="byline">
       <p><strong>Built by Joel Gonzales, founder of TherapyLog.</strong> Not a clinician.
       Last reviewed 16 November 2026. The calculator on this page runs the same code as the app;

@@ -425,6 +425,30 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
 /* The share card (?og=1) in the one face. */
 .og h2{font-family:var(--font-ui);font-weight:500;font-size:58px;letter-spacing:-0.03em;line-height:1.08}
 .og-kicker{font-weight:500;letter-spacing:0.08em}
+
+/* W3: an article page's column and its sidebar. Below 960 the sidebar goes:
+   the page's own call to open the app stays in the article. */
+main.wrap>.ref-grid{max-width:none;display:grid;grid-template-columns:minmax(0,720px) minmax(260px,300px);gap:56px;align-items:start}
+.ref-main{min-width:0}
+.ref-main>*{max-width:720px}
+.ref-side{position:sticky;top:24px;display:flex;flex-direction:column;gap:14px;font-size:14.5px;line-height:1.5}
+.ref-side .shared{display:flex;flex-direction:column;gap:14px}
+.ref-box{padding:16px 18px;border-radius:var(--radius-lg);background:var(--color-surface);border:1px solid var(--color-divider)}
+.ref-label{font-size:13px;font-weight:500;color:var(--color-accent-300);margin:0 0 8px}
+.ref-toc ul,.ref-related ul{list-style:none;margin:0;padding:0}
+.ref-toc li{margin:0}
+.ref-toc a{display:block;padding:6px 0;color:var(--color-text);text-decoration:none;font-size:14px;line-height:1.4}
+.ref-toc a:hover{color:var(--color-accent)}
+.ref-track{border-color:color-mix(in srgb,var(--color-accent) 40%,transparent)}
+.ref-track-h{font-size:17px;font-weight:500;color:var(--color-text);margin:0 0 6px}
+.ref-track p{font-size:14px;color:var(--text2);margin:0 0 14px}
+.ref-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-accent);color:var(--color-accent);font-weight:500;text-decoration:none}
+.ref-btn:hover{background:color-mix(in srgb,var(--color-accent) 12%,transparent);text-decoration:none}
+.ref-related{padding:2px 4px}
+.ref-related a{display:block;padding:5px 0;color:var(--color-text);text-decoration:none}
+.ref-related a:hover{color:var(--color-accent)}
+h2[data-toc]{scroll-margin-top:16px}
+@media (max-width:960px){main.wrap>.ref-grid{display:block}.ref-side{display:none}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script></head>
 <body>
@@ -441,6 +465,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
   </div></header>
   <main class="wrap">
     <div class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/compounds/">Compounds</a> &rsaquo; SS-31</div>
+<div class="ref-grid"><div class="ref-main">
 <!--tl:c-->    <h1>SS-31: a peptide that goes to the mitochondrion, and the trials that followed it there</h1>
 
     <p class="lede">Almost everything else in this reference acts on a receptor at the cell surface. This one accumulates inside the mitochondrion and binds a specific lipid there, which is a genuinely different kind of intervention and has a genuinely different evidence base.</p>
@@ -473,21 +498,21 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </dl>
     </div>
 
-    <h2>Cardiolipin, and why targeting it makes sense</h2>
+    <h2 id="cardiolipin-and-why-targeting-it-makes-sense" data-toc>Cardiolipin, and why targeting it makes sense</h2>
     <p><span class="ev ev-est">Established clinical use</span> Cardiolipin is a phospholipid found almost exclusively in the inner mitochondrial membrane, where it shapes the cristae and organises the electron transport chain complexes into functional supercomplexes. When cardiolipin is damaged &mdash; by oxidation, or by a genetic defect in the enzyme that remodels it &mdash; the membrane architecture degrades, electron transport becomes inefficient, and the mitochondrion leaks more reactive oxygen species, which damages more cardiolipin. It is a self-reinforcing failure.</p>
     <p>SS-31, also called elamipretide, is a four-amino-acid peptide with an alternating aromatic-cationic structure that causes it to concentrate in the inner mitochondrial membrane at concentrations far above the surrounding cytosol, where it associates with cardiolipin. The proposed effect is to stabilise the architecture and interrupt that cycle. <span class="ev ev-theo">Animal-only or theoretical</span> Preclinical work across ischaemia-reperfusion, heart failure and age-related mitochondrial decline supports it consistently.</p>
 
-    <h2>What the human trials found</h2>
+    <h2 id="what-the-human-trials-found" data-toc>What the human trials found</h2>
     <p><span class="ev ev-est">Established clinical use</span> This compound has had a real clinical programme, which distinguishes it sharply from most research peptides. It has been studied in primary mitochondrial myopathy, in Barth syndrome &mdash; a rare genetic disorder of cardiolipin remodelling, which is about as clean a test of the mechanism as biology offers &mdash; and in heart failure and other indications.</p>
     <p>The results have been mixed rather than triumphant. A phase III trial in primary mitochondrial myopathy did not meet its primary endpoint. The Barth syndrome work, conducted in a very small population with extension data, produced signals that the sponsor pursued toward approval. Heart failure trials have not delivered a clear positive. The overall picture is a well-founded mechanism that has been hard to convert into endpoints, which is a common outcome for mitochondrial therapeutics and not a disqualification of the idea.</p>
     <p>That is a far more informative position than "promising preclinical data", and it is the reason this page can say something concrete. It also means the longevity framing &mdash; which the app&rsquo;s entry reflects &mdash; runs ahead of the evidence: nothing in the programme measured ageing, and the populations studied had specific diseases.</p>
 
-    <h2>What is available, and what it costs to be wrong</h2>
+    <h2 id="what-is-available-and-what-it-costs-to-be-wrong" data-toc>What is available, and what it costs to be wrong</h2>
     <p><span class="ev ev-theo">Animal-only or theoretical</span> There is no approved product. What is available is research-supply material, and for a compound whose entire function depends on a precise aromatic-cationic sequence reaching an intracellular compartment, purity is not a peripheral concern. This site names no vendor and no testing service. The app&rsquo;s own drawbacks list flags sourcing and expense before anything else, which is the right ordering.</p>
     <p>The app records no half-life or time to peak, because none is published for the preparations in circulation, which is why the fact box above has no pharmacokinetic rows. It also records no meaningful monitoring: there is no blood test that reflects mitochondrial function well enough to follow a trend against, and the honest assessment markers are exercise capacity and how you actually feel, measured the same way each time.</p>
     <p>The dosing rows above include a performance-framed entry that survives this site&rsquo;s filters, and it is worth saying that nothing in the trial programme studied that use. The amounts in trials were set for disease indications under monitoring that does not exist outside one. Anyone considering this should be having that conversation with a clinician who knows their cardiac history in particular, given where the trials were run.</p>
 
-    <h2>The dosing rows the app records</h2>
+    <h2 id="the-dosing-rows-the-app-records" data-toc>The dosing rows the app records</h2>
 
     <p><span class="ev ev-off">Off-label or community practice</span> Reproduced from the app&rsquo;s reference so you can
       see what it holds, not as a recommendation. Which row applies to a particular person, if
@@ -506,7 +531,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </table>
     </div>
 
-    <h2>What the app monitors alongside it</h2>
+    <h2 id="what-the-app-monitors-alongside-it" data-toc>What the app monitors alongside it</h2>
 
     <p>The panel below is the app&rsquo;s own monitoring note for SS-31,
       verbatim. None of the analytes it names has a page here yet.</p>
@@ -517,7 +542,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </dl>
     </div>
 
-    <h2>Drawbacks and risks the app records</h2>
+    <h2 id="drawbacks-and-risks-the-app-records" data-toc>Drawbacks and risks the app records</h2>
 
     <p>From the app&rsquo;s own entry, and it is honest: cost, sourcing and the absence of established dosing are the practical barriers, ahead of any adverse effect.</p>
 
@@ -541,7 +566,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       weigh it against your history, your other medications and your bloodwork.</p>
     </div>
 
-    <h2>Interaction rules that name SS-31</h2>
+    <h2 id="interaction-rules-that-name-ss-31" data-toc>Interaction rules that name SS-31</h2>
 
     <p>From the app&rsquo;s interaction data, filtered so no rule naming a compound this
       site does not publish appears. Not exhaustive, and not a safety clearance: a combination
@@ -557,7 +582,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </div>
     </div>
 
-    <h2>Questions people actually ask</h2>
+    <h2 id="questions-people-actually-ask" data-toc>Questions people actually ask</h2>
 
     <h3>Did the trials work?</h3>
     <p>Mixed. The phase III in primary mitochondrial myopathy missed its primary endpoint; the Barth
@@ -576,7 +601,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
          consistently is the honest proxy, which means measuring it the same way each time rather than
          comparing impressions.</p>
 
-    <h2>Where the load-bearing numbers come from</h2>
+    <h2 id="where-the-load-bearing-numbers-come-from" data-toc>Where the load-bearing numbers come from</h2>
 
     <p>Named rather than linked. Publisher URLs move, and a citation that resolves to a
       404 two years from now is worse than one you can search for by name &mdash; every entry
@@ -597,6 +622,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <a href="/app?utm_source=tools&amp;utm_medium=web&amp;utm_campaign=compound-ss-31"
          id="tl-cta" data-campaign="compound-ss-31">Save this dose to your log</a>
     </div><!--/tl:c-->
+</div><aside class="ref-side" aria-label="On this page and related"><div class="shared"><nav class="ref-box ref-toc" aria-label="On this page"><p class="ref-label">On this page</p><ul><li><a href="#cardiolipin-and-why-targeting-it-makes-sense">Cardiolipin, and why targeting it makes sense</a></li><li><a href="#what-the-human-trials-found">What the human trials found</a></li><li><a href="#what-is-available-and-what-it-costs-to-be-wrong">What is available, and what it costs to be wrong</a></li><li><a href="#the-dosing-rows-the-app-records">The dosing rows the app records</a></li><li><a href="#what-the-app-monitors-alongside-it">What the app monitors alongside it</a></li><li><a href="#drawbacks-and-risks-the-app-records">Drawbacks and risks the app records</a></li><li><a href="#interaction-rules-that-name-ss-31">Interaction rules that name SS-31</a></li><li><a href="#questions-people-actually-ask">Questions people actually ask</a></li><li><a href="#where-the-load-bearing-numbers-come-from">Where the load-bearing numbers come from</a></li></ul></nav><div class="ref-box ref-track"><p class="ref-track-h">Track it in TherapyLog</p><p>Log doses and sites, see the estimated level, and check it against your stack.</p><a class="ref-btn" href="/app">Open the app</a></div><div class="ref-related"><p class="ref-label">Related tools</p><ul><li><a href="/tools/stack-checker/">Combination checker</a></li></ul></div></div></aside></div>
     <div class="byline">
       <p><strong>Built by Joel Gonzales, founder of TherapyLog.</strong> Not a clinician.
       Last reviewed 8 September 2026. The calculator on this page runs the same code as the app;

@@ -425,6 +425,30 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
 /* The share card (?og=1) in the one face. */
 .og h2{font-family:var(--font-ui);font-weight:500;font-size:58px;letter-spacing:-0.03em;line-height:1.08}
 .og-kicker{font-weight:500;letter-spacing:0.08em}
+
+/* W3: an article page's column and its sidebar. Below 960 the sidebar goes:
+   the page's own call to open the app stays in the article. */
+main.wrap>.ref-grid{max-width:none;display:grid;grid-template-columns:minmax(0,720px) minmax(260px,300px);gap:56px;align-items:start}
+.ref-main{min-width:0}
+.ref-main>*{max-width:720px}
+.ref-side{position:sticky;top:24px;display:flex;flex-direction:column;gap:14px;font-size:14.5px;line-height:1.5}
+.ref-side .shared{display:flex;flex-direction:column;gap:14px}
+.ref-box{padding:16px 18px;border-radius:var(--radius-lg);background:var(--color-surface);border:1px solid var(--color-divider)}
+.ref-label{font-size:13px;font-weight:500;color:var(--color-accent-300);margin:0 0 8px}
+.ref-toc ul,.ref-related ul{list-style:none;margin:0;padding:0}
+.ref-toc li{margin:0}
+.ref-toc a{display:block;padding:6px 0;color:var(--color-text);text-decoration:none;font-size:14px;line-height:1.4}
+.ref-toc a:hover{color:var(--color-accent)}
+.ref-track{border-color:color-mix(in srgb,var(--color-accent) 40%,transparent)}
+.ref-track-h{font-size:17px;font-weight:500;color:var(--color-text);margin:0 0 6px}
+.ref-track p{font-size:14px;color:var(--text2);margin:0 0 14px}
+.ref-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-accent);color:var(--color-accent);font-weight:500;text-decoration:none}
+.ref-btn:hover{background:color-mix(in srgb,var(--color-accent) 12%,transparent);text-decoration:none}
+.ref-related{padding:2px 4px}
+.ref-related a{display:block;padding:5px 0;color:var(--color-text);text-decoration:none}
+.ref-related a:hover{color:var(--color-accent)}
+h2[data-toc]{scroll-margin-top:16px}
+@media (max-width:960px){main.wrap>.ref-grid{display:block}.ref-side{display:none}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script></head>
 <body>
@@ -441,6 +465,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
   </div></header>
   <main class="wrap">
     <div class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/compounds/">Compounds</a> &rsaquo; GHK-Cu</div>
+<div class="ref-grid"><div class="ref-main">
 <!--tl:c-->    <h1>GHK-Cu: a copper-binding tripeptide with good topical evidence and a thinner injected case</h1>
 
     <p class="lede">Three amino acids carrying a copper ion, present naturally in plasma and declining with age. The topical case is the strongest cosmetic-peptide evidence in this reference; the injected case is a different question with a different answer.</p>
@@ -459,21 +484,21 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </dl>
     </div>
 
-    <h2>The copper is the active part</h2>
+    <h2 id="the-copper-is-the-active-part" data-toc>The copper is the active part</h2>
     <p><span class="ev ev-est">Established clinical use</span> GHK is glycyl-histidyl-lysine, a tripeptide that binds copper with high affinity. That complex is what does the work: copper is a cofactor for lysyl oxidase, which cross-links collagen and elastin, and for superoxide dismutase. The peptide is essentially a delivery vehicle that hands copper to the enzymes that need it, in a form the tissue can use without the toxicity free copper would cause.</p>
     <p>Its plasma concentration falls substantially between young adulthood and later life, which is where the anti-ageing framing comes from. The gene-expression work often cited &mdash; that GHK-Cu shifts the expression of a large number of genes toward a younger pattern &mdash; is real and is cell-culture work, and it is a long way from a clinical outcome.</p>
 
-    <h2>Topical is where the evidence is</h2>
+    <h2 id="topical-is-where-the-evidence-is" data-toc>Topical is where the evidence is</h2>
     <p><span class="ev ev-est">Established clinical use</span> Applied to skin, GHK-Cu has controlled cosmetic studies behind it reporting improved skin density, reduced fine lines and better wound healing. That is a genuinely better evidence base than most things in this reference and is why it appears in commercial skincare. The app records topical rows for exactly that use.</p>
     <p><span class="ev ev-theo">Animal-only or theoretical</span> Subcutaneous administration for systemic effect &mdash; injury healing, tissue regeneration, general anti-ageing &mdash; is a different proposition and has no controlled human trial. The app&rsquo;s own regulatory string draws the line precisely: topical use is cosmetic and over-the-counter, systemic use is research only. That is the cleanest statement of the situation on this page and it comes from the app rather than from me.</p>
     <p>The intranasal row is further out again. It exists in practice and has nothing published behind it.</p>
 
-    <h2>Copper is the thing to watch</h2>
+    <h2 id="copper-is-the-thing-to-watch" data-toc>Copper is the thing to watch</h2>
     <p><span class="ev ev-off">Off-label or community practice</span> A peptide whose function is to carry copper, injected daily, is delivering copper. Copper accumulation is theoretical rather than demonstrated at the amounts described, and it is the reason the app puts copper levels on the monitoring list for extended high-dose use. Anyone with Wilson&rsquo;s disease or another copper-handling disorder is in a different situation entirely and this is not a supplement decision for them.</p>
     <p>Copper and zinc also compete for absorption and transport, so someone supplementing zinc heavily alongside is running two things against each other. That is worth mentioning to whoever manages their supplements.</p>
     <p>There is no approved injectable product. Identity and purity rest with whoever made the vial, and this site names no vendor or brand. Photographic documentation is the honest assessment method for anything cosmetic, which is what the app records &mdash; the same before-and-after that makes a skin claim checkable is the one that makes a personal result readable.</p>
 
-    <h2>The dosing rows the app records</h2>
+    <h2 id="the-dosing-rows-the-app-records" data-toc>The dosing rows the app records</h2>
 
     <p><span class="ev ev-off">Off-label or community practice</span> Reproduced from the app&rsquo;s reference so you can
       see what it holds, not as a recommendation. Which row applies to a particular person, if
@@ -494,7 +519,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </table>
     </div>
 
-    <h2>What the app monitors alongside it</h2>
+    <h2 id="what-the-app-monitors-alongside-it" data-toc>What the app monitors alongside it</h2>
 
     <p>The panel below is the app&rsquo;s own monitoring note for GHK-Cu,
       verbatim. None of the analytes it names has a page here yet.</p>
@@ -505,7 +530,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </dl>
     </div>
 
-    <h2>Drawbacks and risks the app records</h2>
+    <h2 id="drawbacks-and-risks-the-app-records" data-toc>Drawbacks and risks the app records</h2>
 
     <p>From the app&rsquo;s own entry. The topical-versus-systemic item at the top is the whole page in one line.</p>
 
@@ -530,7 +555,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       weigh it against your history, your other medications and your bloodwork.</p>
     </div>
 
-    <h2>Questions people actually ask</h2>
+    <h2 id="questions-people-actually-ask" data-toc>Questions people actually ask</h2>
 
     <h3>Does the injected form work like the topical form?</h3>
     <p>Nobody has shown that. The controlled evidence is topical and cosmetic; systemic subcutaneous
@@ -547,7 +572,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
     <p>Because the app holds none, and for a topical the systemic half-life would not be the relevant
          quantity anyway.</p>
 
-    <h2>Where the load-bearing numbers come from</h2>
+    <h2 id="where-the-load-bearing-numbers-come-from" data-toc>Where the load-bearing numbers come from</h2>
 
     <p>Named rather than linked. Publisher URLs move, and a citation that resolves to a
       404 two years from now is worse than one you can search for by name &mdash; every entry
@@ -568,6 +593,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <a href="/app?utm_source=tools&amp;utm_medium=web&amp;utm_campaign=compound-ghk-cu"
          id="tl-cta" data-campaign="compound-ghk-cu">Save this dose to your log</a>
     </div><!--/tl:c-->
+</div><aside class="ref-side" aria-label="On this page and related"><div class="shared"><nav class="ref-box ref-toc" aria-label="On this page"><p class="ref-label">On this page</p><ul><li><a href="#the-copper-is-the-active-part">The copper is the active part</a></li><li><a href="#topical-is-where-the-evidence-is">Topical is where the evidence is</a></li><li><a href="#copper-is-the-thing-to-watch">Copper is the thing to watch</a></li><li><a href="#the-dosing-rows-the-app-records">The dosing rows the app records</a></li><li><a href="#what-the-app-monitors-alongside-it">What the app monitors alongside it</a></li><li><a href="#drawbacks-and-risks-the-app-records">Drawbacks and risks the app records</a></li><li><a href="#questions-people-actually-ask">Questions people actually ask</a></li><li><a href="#where-the-load-bearing-numbers-come-from">Where the load-bearing numbers come from</a></li></ul></nav><div class="ref-box ref-track"><p class="ref-track-h">Track it in TherapyLog</p><p>Log doses and sites, see the estimated level, and check it against your stack.</p><a class="ref-btn" href="/app">Open the app</a></div></div></aside></div>
     <div class="byline">
       <p><strong>Built by Joel Gonzales, founder of TherapyLog.</strong> Not a clinician.
       Last reviewed 8 September 2026. The calculator on this page runs the same code as the app;

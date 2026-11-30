@@ -425,6 +425,30 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
 /* The share card (?og=1) in the one face. */
 .og h2{font-family:var(--font-ui);font-weight:500;font-size:58px;letter-spacing:-0.03em;line-height:1.08}
 .og-kicker{font-weight:500;letter-spacing:0.08em}
+
+/* W3: an article page's column and its sidebar. Below 960 the sidebar goes:
+   the page's own call to open the app stays in the article. */
+main.wrap>.ref-grid{max-width:none;display:grid;grid-template-columns:minmax(0,720px) minmax(260px,300px);gap:56px;align-items:start}
+.ref-main{min-width:0}
+.ref-main>*{max-width:720px}
+.ref-side{position:sticky;top:24px;display:flex;flex-direction:column;gap:14px;font-size:14.5px;line-height:1.5}
+.ref-side .shared{display:flex;flex-direction:column;gap:14px}
+.ref-box{padding:16px 18px;border-radius:var(--radius-lg);background:var(--color-surface);border:1px solid var(--color-divider)}
+.ref-label{font-size:13px;font-weight:500;color:var(--color-accent-300);margin:0 0 8px}
+.ref-toc ul,.ref-related ul{list-style:none;margin:0;padding:0}
+.ref-toc li{margin:0}
+.ref-toc a{display:block;padding:6px 0;color:var(--color-text);text-decoration:none;font-size:14px;line-height:1.4}
+.ref-toc a:hover{color:var(--color-accent)}
+.ref-track{border-color:color-mix(in srgb,var(--color-accent) 40%,transparent)}
+.ref-track-h{font-size:17px;font-weight:500;color:var(--color-text);margin:0 0 6px}
+.ref-track p{font-size:14px;color:var(--text2);margin:0 0 14px}
+.ref-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-accent);color:var(--color-accent);font-weight:500;text-decoration:none}
+.ref-btn:hover{background:color-mix(in srgb,var(--color-accent) 12%,transparent);text-decoration:none}
+.ref-related{padding:2px 4px}
+.ref-related a{display:block;padding:5px 0;color:var(--color-text);text-decoration:none}
+.ref-related a:hover{color:var(--color-accent)}
+h2[data-toc]{scroll-margin-top:16px}
+@media (max-width:960px){main.wrap>.ref-grid{display:block}.ref-side{display:none}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script></head>
 <body>
@@ -441,6 +465,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
   </div></header>
   <main class="wrap">
     <div class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/compounds/">Compounds</a> &rsaquo; HGH Fragment 176-191</div>
+<div class="ref-grid"><div class="ref-main">
 <!--tl:c-->    <h1>HGH fragment 176-191: the fat-loss end of the molecule, and the number nobody sourced</h1>
 
     <p class="lede">A short piece of the growth hormone molecule, marketed almost entirely on one statistic. The mechanism is real and the statistic is not what people think it is &mdash; and the difference between those two sentences is most of what is worth knowing here.</p>
@@ -476,22 +501,22 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </dl>
     </div>
 
-    <h2>What the fragment is</h2>
+    <h2 id="what-the-fragment-is" data-toc>What the fragment is</h2>
     <p>Human growth hormone is 191 amino acids. <span class="ev ev-theo">Animal-only or theoretical</span> Work in the 1990s identified the C-terminal region as carrying the lipolytic activity independently of the rest of the molecule, and fragment 176-191 is that region synthesised on its own. The claim that follows is appealing: fat metabolism without the growth-promoting and insulin-desensitising effects that come with whole growth hormone, because the fragment does not bind the growth hormone receptor and does not raise IGF-1.</p>
     <p>That last part is testable and is the one genuinely useful monitoring instruction in the app&rsquo;s entry: IGF-1 should not move. If it does, the vial contains something other than what the label says. For a compound with no reference standard and no approved product, a marker that detects mislabelling is worth more than a marker of effect.</p>
     <p>The app models the half-life at about thirty minutes and flags it as an estimate. That is why the dosing rows describe one to two injections daily rather than a single dose, and like every estimated figure here, anything derived from it inherits the uncertainty.</p>
 
-    <h2>The 12.5-times figure</h2>
+    <h2 id="the-12-5-times-figure" data-toc>The 12.5-times figure</h2>
     <p><span class="ev ev-theo">Animal-only or theoretical</span> Nearly every description of this peptide reports that it is 12.5 times more potent than growth hormone for fat burning. The app&rsquo;s own entry repeats it. It traces back to animal work &mdash; obese rodent models comparing the fragment against whole growth hormone on lipolytic endpoints &mdash; and not to any human study. It is a real finding about mice, presented for two decades as though it were a fact about people.</p>
     <p>What exists in humans is much thinner: no published randomised controlled trial of this fragment for fat loss at all. Compare that with <a href="/compounds/aod-9604/">AOD-9604</a>, a modified version of the same region that was taken into phase IIb trials in humans and did not separate from placebo on its primary endpoint. That is the closest thing to a human test this mechanism has had, and it is not an encouraging one.</p>
     <p>None of that makes the mechanism wrong. It makes the confidence unwarranted, and it makes the specific number a marketing artefact rather than a result.</p>
 
-    <h2>The local-injection row, and sourcing</h2>
+    <h2 id="the-local-injection-row-and-sourcing" data-toc>The local-injection row, and sourcing</h2>
     <p>The app records a row describing injection near a target fat area. <span class="ev ev-theo">Animal-only or theoretical</span> It is reproduced above because this site publishes what the app holds, and it is worth saying plainly that the idea behind it &mdash; that injecting subcutaneously near a fat depot produces a local rather than systemic effect &mdash; has no controlled human evidence behind it. Spot reduction is one of the more thoroughly examined claims in exercise science and has not held up in other contexts.</p>
     <p>There is no approved product. Identity, purity and concentration rest entirely with whoever made the vial, and this fragment is a case where a mislabelled product is particularly plausible: the aka field in the app&rsquo;s own reference overlaps with AOD-9604&rsquo;s, and the two are frequently sold under each other&rsquo;s names. This site names no vendor and no testing service.</p>
     <p>There is no meaningful bloodwork to follow here beyond the IGF-1 check described above and a fasting glucose that should stay put. Assessment is body composition over months, which means an honest record of diet and training alongside it or the result means nothing. Anything experienced while using it belongs with a clinician who knows the whole picture.</p>
 
-    <h2>How long one dose lasts</h2>
+    <h2 id="how-long-one-dose-lasts" data-toc>How long one dose lasts</h2>
 
     <figure class="curve">
 <svg viewBox="0 0 720 300" role="img" aria-label="Modelled serum level after a single dose of HGH Fragment 176-191: rising to a peak at 15 min and falling to half the peak roughly one half-life (30 min) after that, shown as a percentage of the peak." xmlns="http://www.w3.org/2000/svg">
@@ -514,7 +539,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       steady-state calculator</a>, which runs the same function against whatever cadence you
       type.</p>
 
-    <h2>The dosing rows the app records</h2>
+    <h2 id="the-dosing-rows-the-app-records" data-toc>The dosing rows the app records</h2>
 
     <p><span class="ev ev-theo">Animal-only or theoretical</span> Reproduced from the app&rsquo;s reference so you can
       see what it holds, not as a recommendation. Which row applies to a particular person, if
@@ -532,7 +557,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </table>
     </div>
 
-    <h2>What the app monitors alongside it</h2>
+    <h2 id="what-the-app-monitors-alongside-it" data-toc>What the app monitors alongside it</h2>
 
     <p>The panel below is the app&rsquo;s own monitoring note for HGH Fragment 176-191,
       verbatim. The analytes in it that have a page here are linked; those pages cover what each one measures, which assay produced it and how to read a trend.</p>
@@ -548,7 +573,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <li><a href="/markers/hba1c-and-fasting-glucose/">HbA1c and fasting glucose</a></li>
     </ul>
 
-    <h2>Drawbacks and risks the app records</h2>
+    <h2 id="drawbacks-and-risks-the-app-records" data-toc>Drawbacks and risks the app records</h2>
 
     <p>From the app&rsquo;s own entry. The first item and the fourth are the load-bearing ones, and the sixth — that it does not build muscle — is a useful corrective to how it is usually sold.</p>
 
@@ -568,7 +593,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       weigh it against your history, your other medications and your bloodwork.</p>
     </div>
 
-    <h2>Questions people actually ask</h2>
+    <h2 id="questions-people-actually-ask" data-toc>Questions people actually ask</h2>
 
     <h3>Is the 12.5x potency figure real?</h3>
     <p>It is a real finding in animal models and it has never been demonstrated in people. Treating
@@ -585,7 +610,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
     <p>No controlled human evidence supports it. The app records the practice because it is in the
          reference; this page reports that the idea is untested rather than endorsing it.</p>
 
-    <h2>Where the load-bearing numbers come from</h2>
+    <h2 id="where-the-load-bearing-numbers-come-from" data-toc>Where the load-bearing numbers come from</h2>
 
     <p>Named rather than linked. Publisher URLs move, and a citation that resolves to a
       404 two years from now is worse than one you can search for by name &mdash; every entry
@@ -606,6 +631,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <a href="/app?utm_source=tools&amp;utm_medium=web&amp;utm_campaign=compound-hgh-fragment-176-191"
          id="tl-cta" data-campaign="compound-hgh-fragment-176-191">Save this dose to your log</a>
     </div><!--/tl:c-->
+</div><aside class="ref-side" aria-label="On this page and related"><div class="shared"><nav class="ref-box ref-toc" aria-label="On this page"><p class="ref-label">On this page</p><ul><li><a href="#what-the-fragment-is">What the fragment is</a></li><li><a href="#the-12-5-times-figure">The 12.5-times figure</a></li><li><a href="#the-local-injection-row-and-sourcing">The local-injection row, and sourcing</a></li><li><a href="#how-long-one-dose-lasts">How long one dose lasts</a></li><li><a href="#the-dosing-rows-the-app-records">The dosing rows the app records</a></li><li><a href="#what-the-app-monitors-alongside-it">What the app monitors alongside it</a></li><li><a href="#drawbacks-and-risks-the-app-records">Drawbacks and risks the app records</a></li><li><a href="#questions-people-actually-ask">Questions people actually ask</a></li><li><a href="#where-the-load-bearing-numbers-come-from">Where the load-bearing numbers come from</a></li></ul></nav><div class="ref-box ref-track"><p class="ref-track-h">Track it in TherapyLog</p><p>Log doses and sites, see the estimated level, and check it against your stack.</p><a class="ref-btn" href="/app">Open the app</a></div><div class="ref-related"><p class="ref-label">Related tools</p><ul><li><a href="/tools/half-life-calculator/">Half-life and steady-state calculator</a></li></ul></div></div></aside></div>
     <div class="byline">
       <p><strong>Built by Joel Gonzales, founder of TherapyLog.</strong> Not a clinician.
       Last reviewed 8 September 2026. The calculator on this page runs the same code as the app;

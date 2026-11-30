@@ -425,6 +425,30 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
 /* The share card (?og=1) in the one face. */
 .og h2{font-family:var(--font-ui);font-weight:500;font-size:58px;letter-spacing:-0.03em;line-height:1.08}
 .og-kicker{font-weight:500;letter-spacing:0.08em}
+
+/* W3: an article page's column and its sidebar. Below 960 the sidebar goes:
+   the page's own call to open the app stays in the article. */
+main.wrap>.ref-grid{max-width:none;display:grid;grid-template-columns:minmax(0,720px) minmax(260px,300px);gap:56px;align-items:start}
+.ref-main{min-width:0}
+.ref-main>*{max-width:720px}
+.ref-side{position:sticky;top:24px;display:flex;flex-direction:column;gap:14px;font-size:14.5px;line-height:1.5}
+.ref-side .shared{display:flex;flex-direction:column;gap:14px}
+.ref-box{padding:16px 18px;border-radius:var(--radius-lg);background:var(--color-surface);border:1px solid var(--color-divider)}
+.ref-label{font-size:13px;font-weight:500;color:var(--color-accent-300);margin:0 0 8px}
+.ref-toc ul,.ref-related ul{list-style:none;margin:0;padding:0}
+.ref-toc li{margin:0}
+.ref-toc a{display:block;padding:6px 0;color:var(--color-text);text-decoration:none;font-size:14px;line-height:1.4}
+.ref-toc a:hover{color:var(--color-accent)}
+.ref-track{border-color:color-mix(in srgb,var(--color-accent) 40%,transparent)}
+.ref-track-h{font-size:17px;font-weight:500;color:var(--color-text);margin:0 0 6px}
+.ref-track p{font-size:14px;color:var(--text2);margin:0 0 14px}
+.ref-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-accent);color:var(--color-accent);font-weight:500;text-decoration:none}
+.ref-btn:hover{background:color-mix(in srgb,var(--color-accent) 12%,transparent);text-decoration:none}
+.ref-related{padding:2px 4px}
+.ref-related a{display:block;padding:5px 0;color:var(--color-text);text-decoration:none}
+.ref-related a:hover{color:var(--color-accent)}
+h2[data-toc]{scroll-margin-top:16px}
+@media (max-width:960px){main.wrap>.ref-grid{display:block}.ref-side{display:none}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script></head>
 <body>
@@ -441,6 +465,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
   </div></header>
   <main class="wrap">
     <div class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/tools/">Tools</a> &rsaquo; Tendon loading protocols</div>
+<div class="ref-grid"><div class="ref-main">
 <!--tl:c-->
     <h1>Tendon loading protocols</h1>
     <p class="lede">Most tendon advice is &quot;do eccentrics&quot; with no numbers attached. The trials specify sets, reps, loads, angles and a rule for when to progress. Those parameters are below, each with the trial it came from.</p>
@@ -449,7 +474,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <strong>The short version.</strong> Heavy slow resistance and staged pain-limited loading both work and both beat or match corticosteroid injection in the long run. Isometric analgesia — the idea that an isometric hold reliably kills tendon pain — has failed replication three times.
     </div>
 
-    <h2>What the evidence shows</h2>
+    <h2 id="what-the-evidence-shows" data-toc>What the evidence shows</h2>
     <p>Findings are grouped by what kind of evidence each one is. That ordering is the point: a sentence from an FDA label and a sentence from a forum are not the same claim, and this page will not present them as though they were.</p>
 
     <h3>Clinical trial evidence</h3>
@@ -485,7 +510,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <li><p>GRIP AIDS, PART 2 — LIFTING STRAPS: in the only strap EMG trial retrieved, straps changed nothing in the lat pulldown — not 1RM, not reps to failure at 70% 1RM, not latissimus dorsi activation. IMPORTANT LIMITATION: this study measured latissimus dorsi only. It did NOT measure biceps brachii or forearm flexors, so it cannot answer whether straps offload the elbow flexors. That question is untested. <a href="#src-20" class="ref">[20]</a></p><p class="dose"><strong>Dose or parameter studied:</strong> Lat pulldown, 3 sets to concentric failure at 70% 1RM, 60 s rest, with vs without lifting straps; plus 1RM test</p><p class="pop"><strong>Studied in:</strong> 12 resistance-trained men, mean 6.6 years training experience, healthy. Crossover. Only latissimus dorsi EMG reported.</p></li>
     </ul>
 
-    <h2>What the regulator approved</h2>
+    <h2 id="what-the-regulator-approved" data-toc>What the regulator approved</h2>
     <p>Where a drug on this page has a US label, this is what it was approved for and at what dose. Anything else is off-label — which is not the same as unsafe, but does mean no regulator has reviewed it for that use.</p>
         <div class="tbl">
       <table>
@@ -496,7 +521,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </table>
     </div>
 
-    <h2>What nobody knows</h2>
+    <h2 id="what-nobody-knows" data-toc>What nobody knows</h2>
     <p>These are the questions the literature does not answer. They are listed because on this subject the gaps are load-bearing: most of what circulates as settled practice sits in one of them.</p>
     <ul class="gaps">
       <li>NO LOADING TRIAL EXISTS FOR DISTAL BICEPS TENDINOPATHY. Every parameter in this brief comes from patellar, Achilles or lateral elbow tendons. Donaldson 2014 (PMID 27582910) states the condition is 'very rare' with 'limited evidence published', and flags rupture as a sequela. Anyone applying a patellar HSR template to a distal biceps is improvising.</li>
@@ -515,7 +540,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <li>Time-under-tension and contraction tempo for elbow loading are unspecified in every elbow trial retrieved. The 3 s + 3 s HSR tempo is a patellar/Achilles convention that Couppé 2022 and Sveinall 2024 did not report in the sections retrieved.</li>
     </ul>
 
-    <h2>Sources</h2>
+    <h2 id="sources" data-toc>Sources</h2>
     <p>Every identifier below was checked to resolve to a real record before publication. Citations retrieved from PubMed and DailyMed.</p>
     <ol class="sources">
       <li id="src-1">
@@ -623,6 +648,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
     }
   } catch (e) {}
 })();</p><!--/tl:c-->
+</div><aside class="ref-side" aria-label="On this page and related"><div class="shared"><nav class="ref-box ref-toc" aria-label="On this page"><p class="ref-label">On this page</p><ul><li><a href="#what-the-evidence-shows">What the evidence shows</a></li><li><a href="#what-the-regulator-approved">What the regulator approved</a></li><li><a href="#what-nobody-knows">What nobody knows</a></li><li><a href="#sources">Sources</a></li></ul></nav><div class="ref-box ref-track"><p class="ref-track-h">Track it in TherapyLog</p><p>The same maths sits in the app, next to your log and your protocol.</p><a class="ref-btn" href="/app">Open the app</a></div></div></aside></div>
     <div class="byline">
       <p><strong>Built by Joel Gonzales, founder of TherapyLog.</strong> Not a clinician.
       Last reviewed 8 September 2026. The calculator on this page runs the same code as the app;

@@ -425,6 +425,30 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
 /* The share card (?og=1) in the one face. */
 .og h2{font-family:var(--font-ui);font-weight:500;font-size:58px;letter-spacing:-0.03em;line-height:1.08}
 .og-kicker{font-weight:500;letter-spacing:0.08em}
+
+/* W3: an article page's column and its sidebar. Below 960 the sidebar goes:
+   the page's own call to open the app stays in the article. */
+main.wrap>.ref-grid{max-width:none;display:grid;grid-template-columns:minmax(0,720px) minmax(260px,300px);gap:56px;align-items:start}
+.ref-main{min-width:0}
+.ref-main>*{max-width:720px}
+.ref-side{position:sticky;top:24px;display:flex;flex-direction:column;gap:14px;font-size:14.5px;line-height:1.5}
+.ref-side .shared{display:flex;flex-direction:column;gap:14px}
+.ref-box{padding:16px 18px;border-radius:var(--radius-lg);background:var(--color-surface);border:1px solid var(--color-divider)}
+.ref-label{font-size:13px;font-weight:500;color:var(--color-accent-300);margin:0 0 8px}
+.ref-toc ul,.ref-related ul{list-style:none;margin:0;padding:0}
+.ref-toc li{margin:0}
+.ref-toc a{display:block;padding:6px 0;color:var(--color-text);text-decoration:none;font-size:14px;line-height:1.4}
+.ref-toc a:hover{color:var(--color-accent)}
+.ref-track{border-color:color-mix(in srgb,var(--color-accent) 40%,transparent)}
+.ref-track-h{font-size:17px;font-weight:500;color:var(--color-text);margin:0 0 6px}
+.ref-track p{font-size:14px;color:var(--text2);margin:0 0 14px}
+.ref-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-accent);color:var(--color-accent);font-weight:500;text-decoration:none}
+.ref-btn:hover{background:color-mix(in srgb,var(--color-accent) 12%,transparent);text-decoration:none}
+.ref-related{padding:2px 4px}
+.ref-related a{display:block;padding:5px 0;color:var(--color-text);text-decoration:none}
+.ref-related a:hover{color:var(--color-accent)}
+h2[data-toc]{scroll-margin-top:16px}
+@media (max-width:960px){main.wrap>.ref-grid{display:block}.ref-side{display:none}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script></head>
 <body>
@@ -441,6 +465,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
   </div></header>
   <main class="wrap">
     <div class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/compounds/">Compounds</a> &rsaquo; Thymosin Alpha-1</div>
+<div class="ref-grid"><div class="ref-main">
 <!--tl:c-->    <h1>Thymosin alpha-1: an approved drug, in about forty countries that are not this one</h1>
 
     <p class="lede">Most research peptides have no approval anywhere. This one has approvals in dozens of countries and none here, which puts it in an unusual position: a real drug with a real evidence base that a US reader still cannot obtain through a normal prescription.</p>
@@ -476,22 +501,22 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </dl>
     </div>
 
-    <h2>What it does to the immune system</h2>
+    <h2 id="what-it-does-to-the-immune-system" data-toc>What it does to the immune system</h2>
     <p><span class="ev ev-est">Established clinical use</span> Thymosin alpha-1 is a 28-amino-acid peptide originally isolated from thymic tissue, where T cells mature. Its action is immunomodulatory rather than immunostimulatory in the blunt sense: it acts largely through toll-like receptors on dendritic cells and promotes T-cell maturation and function, improving antigen presentation and the response to a challenge without the generalised inflammatory activation that a cytokine produces.</p>
     <p>That distinction is the reason it has an unusually clean tolerability record for something that acts on immunity. It has been used as an adjuvant in chronic hepatitis B and C, in vaccine response, and in sepsis and cancer settings, and the adverse-effect profile across those uses is mild &mdash; injection-site reactions and little else.</p>
     <p>The app models a two-hour half-life. As with the growth hormone peptides, that number describes the molecule rather than the effect: what it triggers is a change in immune cell behaviour that persists well beyond clearance, which is why the dosing rows describe twice weekly rather than continuous administration.</p>
 
-    <h2>The evidence, and the gap in it</h2>
+    <h2 id="the-evidence-and-the-gap-in-it" data-toc>The evidence, and the gap in it</h2>
     <p><span class="ev ev-est">Established clinical use</span> The approvals rest on hepatitis trials, and that is a specific population with a specific problem: an immune system failing to clear a chronic viral infection. The sepsis and oncology work is real and more mixed. Across all of it, the endpoint is a measurable immunological or clinical outcome in someone who is unwell.</p>
     <p><span class="ev ev-theo">Animal-only or theoretical</span> What the app&rsquo;s entry describes as immune optimisation in healthy people is a different proposition and has essentially no evidence behind it. There is no trial showing that a healthy adult with a normal immune system gets anything from this, and the app&rsquo;s own drawbacks list says as much &mdash; effects may be subtle in healthy individuals is a polite way of putting it. The plausible reading is that a modulator has more to modulate when something is dysregulated.</p>
     <p>Monitoring reflects that honestly: the app records a complete blood count and general inflammatory markers, which is a reasonable baseline and is not a way to tell whether the compound is doing anything. There is no biomarker that tracks it.</p>
 
-    <h2>The regulatory position, and why it puts this in Tier B</h2>
+    <h2 id="the-regulatory-position-and-why-it-puts-this-in-tier-b" data-toc>The regulatory position, and why it puts this in Tier B</h2>
     <p>Approved in dozens of countries, not approved here. This site places it with the research compounds rather than the approved ones for a practical reason rather than a scientific one: a reader in the United States cannot obtain it on a prescription for an approved indication, so what they would actually be getting is a compounded preparation with no reference product behind it. That is the same situation as any research peptide regardless of what a regulator elsewhere concluded.</p>
     <p>The identity and purity question therefore stands: it rests entirely with whoever made the vial. It ships lyophilised and becomes a refrigerated, time-limited solution once reconstituted, and the storage rule above is the app&rsquo;s own with its handling caveat attached. This site names no pharmacy, vendor or testing service.</p>
     <p>One group should have this conversation with a clinician before rather than after: anyone with an autoimmune condition or on immunosuppressive therapy. A compound that modulates T-cell function is not a neutral addition in either of those situations, and the reasoning cuts both ways rather than obviously one.</p>
 
-    <h2>How long one dose lasts</h2>
+    <h2 id="how-long-one-dose-lasts" data-toc>How long one dose lasts</h2>
 
     <figure class="curve">
 <svg viewBox="0 0 720 300" role="img" aria-label="Modelled serum level after a single dose of Thymosin Alpha-1: rising to a peak at 1.5 h and falling to half the peak roughly one half-life (2 h) after that, shown as a percentage of the peak." xmlns="http://www.w3.org/2000/svg">
@@ -514,7 +539,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       steady-state calculator</a>, which runs the same function against whatever cadence you
       type.</p>
 
-    <h2>The dosing rows the app records</h2>
+    <h2 id="the-dosing-rows-the-app-records" data-toc>The dosing rows the app records</h2>
 
     <p><span class="ev ev-off">Off-label or community practice</span> Reproduced from the app&rsquo;s reference so you can
       see what it holds, not as a recommendation. Which row applies to a particular person, if
@@ -532,7 +557,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </table>
     </div>
 
-    <h2>What the app monitors alongside it</h2>
+    <h2 id="what-the-app-monitors-alongside-it" data-toc>What the app monitors alongside it</h2>
 
     <p>The panel below is the app&rsquo;s own monitoring note for Thymosin Alpha-1,
       verbatim. None of the analytes it names has a page here yet.</p>
@@ -543,7 +568,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </dl>
     </div>
 
-    <h2>Drawbacks and risks the app records</h2>
+    <h2 id="drawbacks-and-risks-the-app-records" data-toc>Drawbacks and risks the app records</h2>
 
     <p>From the app&rsquo;s own entry, and the last item is the most useful one on it — the effect may be subtle in people who are already well, which is most of the people reading.</p>
 
@@ -563,7 +588,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       weigh it against your history, your other medications and your bloodwork.</p>
     </div>
 
-    <h2>Interaction rules that name Thymosin Alpha-1</h2>
+    <h2 id="interaction-rules-that-name-thymosin-alpha-1" data-toc>Interaction rules that name Thymosin Alpha-1</h2>
 
     <p>From the app&rsquo;s interaction data, filtered so no rule naming a compound this
       site does not publish appears. Not exhaustive, and not a safety clearance: a combination
@@ -579,7 +604,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </div>
     </div>
 
-    <h2>Questions people actually ask</h2>
+    <h2 id="questions-people-actually-ask" data-toc>Questions people actually ask</h2>
 
     <h3>If it is approved elsewhere, why is it Tier B here?</h3>
     <p>Because a US reader cannot get it on a prescription. What is actually obtainable is a
@@ -597,7 +622,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
          T-cell modulator in an autoimmune setting is not a neutral addition and the reasoning does not
          obviously run one way.</p>
 
-    <h2>Where the load-bearing numbers come from</h2>
+    <h2 id="where-the-load-bearing-numbers-come-from" data-toc>Where the load-bearing numbers come from</h2>
 
     <p>Named rather than linked. Publisher URLs move, and a citation that resolves to a
       404 two years from now is worse than one you can search for by name &mdash; every entry
@@ -618,6 +643,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <a href="/app?utm_source=tools&amp;utm_medium=web&amp;utm_campaign=compound-thymosin-alpha-1"
          id="tl-cta" data-campaign="compound-thymosin-alpha-1">Save this dose to your log</a>
     </div><!--/tl:c-->
+</div><aside class="ref-side" aria-label="On this page and related"><div class="shared"><nav class="ref-box ref-toc" aria-label="On this page"><p class="ref-label">On this page</p><ul><li><a href="#what-it-does-to-the-immune-system">What it does to the immune system</a></li><li><a href="#the-evidence-and-the-gap-in-it">The evidence, and the gap in it</a></li><li><a href="#the-regulatory-position-and-why-it-puts-this-in-tier-b">The regulatory position, and why it puts this in Tier B</a></li><li><a href="#how-long-one-dose-lasts">How long one dose lasts</a></li><li><a href="#the-dosing-rows-the-app-records">The dosing rows the app records</a></li><li><a href="#what-the-app-monitors-alongside-it">What the app monitors alongside it</a></li><li><a href="#drawbacks-and-risks-the-app-records">Drawbacks and risks the app records</a></li><li><a href="#interaction-rules-that-name-thymosin-alpha-1">Interaction rules that name Thymosin Alpha-1</a></li><li><a href="#questions-people-actually-ask">Questions people actually ask</a></li><li><a href="#where-the-load-bearing-numbers-come-from">Where the load-bearing numbers come from</a></li></ul></nav><div class="ref-box ref-track"><p class="ref-track-h">Track it in TherapyLog</p><p>Log doses and sites, see the estimated level, and check it against your stack.</p><a class="ref-btn" href="/app">Open the app</a></div><div class="ref-related"><p class="ref-label">Related tools</p><ul><li><a href="/tools/half-life-calculator/">Half-life and steady-state calculator</a></li><li><a href="/tools/stack-checker/">Combination checker</a></li></ul></div></div></aside></div>
     <div class="byline">
       <p><strong>Built by Joel Gonzales, founder of TherapyLog.</strong> Not a clinician.
       Last reviewed 8 September 2026. The calculator on this page runs the same code as the app;

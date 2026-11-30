@@ -425,6 +425,30 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
 /* The share card (?og=1) in the one face. */
 .og h2{font-family:var(--font-ui);font-weight:500;font-size:58px;letter-spacing:-0.03em;line-height:1.08}
 .og-kicker{font-weight:500;letter-spacing:0.08em}
+
+/* W3: an article page's column and its sidebar. Below 960 the sidebar goes:
+   the page's own call to open the app stays in the article. */
+main.wrap>.ref-grid{max-width:none;display:grid;grid-template-columns:minmax(0,720px) minmax(260px,300px);gap:56px;align-items:start}
+.ref-main{min-width:0}
+.ref-main>*{max-width:720px}
+.ref-side{position:sticky;top:24px;display:flex;flex-direction:column;gap:14px;font-size:14.5px;line-height:1.5}
+.ref-side .shared{display:flex;flex-direction:column;gap:14px}
+.ref-box{padding:16px 18px;border-radius:var(--radius-lg);background:var(--color-surface);border:1px solid var(--color-divider)}
+.ref-label{font-size:13px;font-weight:500;color:var(--color-accent-300);margin:0 0 8px}
+.ref-toc ul,.ref-related ul{list-style:none;margin:0;padding:0}
+.ref-toc li{margin:0}
+.ref-toc a{display:block;padding:6px 0;color:var(--color-text);text-decoration:none;font-size:14px;line-height:1.4}
+.ref-toc a:hover{color:var(--color-accent)}
+.ref-track{border-color:color-mix(in srgb,var(--color-accent) 40%,transparent)}
+.ref-track-h{font-size:17px;font-weight:500;color:var(--color-text);margin:0 0 6px}
+.ref-track p{font-size:14px;color:var(--text2);margin:0 0 14px}
+.ref-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-accent);color:var(--color-accent);font-weight:500;text-decoration:none}
+.ref-btn:hover{background:color-mix(in srgb,var(--color-accent) 12%,transparent);text-decoration:none}
+.ref-related{padding:2px 4px}
+.ref-related a{display:block;padding:5px 0;color:var(--color-text);text-decoration:none}
+.ref-related a:hover{color:var(--color-accent)}
+h2[data-toc]{scroll-margin-top:16px}
+@media (max-width:960px){main.wrap>.ref-grid{display:block}.ref-side{display:none}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script></head>
 <body>
@@ -441,32 +465,33 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
   </div></header>
   <main class="wrap">
     <div class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/markers/">Lab markers</a> &rsaquo; Free versus total testosterone, and the three ways labs get the free number</div>
+<div class="ref-grid"><div class="ref-main">
 <!--tl:c-->    <h1>Free versus total testosterone, and the three ways labs get the free number</h1>
 
     <p class="lede">"Free testosterone" on a report can mean any of three quite different procedures. Two of them are reasonable and one is widely regarded as unreliable, and reports do not always say which you got.</p>
 
     <div class="updated">Last reviewed: 8 September 2026</div>
 
-    <h2>Why a free number exists at all</h2>
+    <h2 id="why-a-free-number-exists-at-all" data-toc>Why a free number exists at all</h2>
     <p>Most circulating testosterone is bound. A large fraction is held tightly by sex hormone-binding globulin, a further fraction is held loosely by albumin, and a small percentage circulates free. The bound-to-SHBG portion is generally considered unavailable to tissue on the relevant timescale; the free portion, and to a debated degree the albumin-bound portion, are not.</p>
     <p>That is the entire reason free and bioavailable testosterone are measured. If your SHBG is unusual in either direction, total testosterone stops tracking what is actually available — which is how two men with identical total testosterone end up with quite different free levels and quite different experiences.</p>
 
-    <h2>The three methods, and which to trust</h2>
+    <h2 id="the-three-methods-and-which-to-trust" data-toc>The three methods, and which to trust</h2>
     <p><strong>Equilibrium dialysis</strong> physically separates the free fraction and measures it. It is the reference method, it is more expensive and slower, and it is what the other two are validated against.<sup class="cite"><a href="#src-2">2</a></sup></p>
     <p><strong>Calculated</strong> free testosterone derives the number from total testosterone, SHBG and albumin using the law of mass action. The widely used version comes from Vermeulen and colleagues in 1999,<sup class="cite"><a href="#src-1">1</a></sup> and it correlates well with dialysis when the inputs are measured on reliable assays.<sup class="cite"><a href="#src-1">1</a></sup> It is what most panels labelled "free testosterone, calculated" are giving you.</p>
     <p><strong>Direct immunoassay</strong> — sometimes called analogue free testosterone — is the cheap one, and the app's registry note calls it unreliable. That is the mainstream view rather than a strong opinion.</p>
     <p><span class="ev ev-est">Established clinical use</span> That the three methods are not interchangeable is established, and the app stores which one produced a value for the same reason it does for estradiol.</p>
 
-    <h2>The calculated number inherits its inputs</h2>
+    <h2 id="the-calculated-number-inherits-its-inputs" data-toc>The calculated number inherits its inputs</h2>
     <p>A calculated free testosterone is only as good as the total testosterone, the SHBG and the albumin that went into it. Change the SHBG assay and the calculated free value moves without anything having changed in you — which is the registry's own note on this marker, and the reason the app records the method.</p>
     <p><span class="ev ev-off">Off-label or community practice</span> There is also live scientific argument about the model itself. The binding model underlying the classic mass-action equations has been challenged, with evidence of allosteric interaction between the two SHBG binding sites, and reassessments have found discrepancies against direct equilibrium dialysis.<sup class="cite"><a href="#src-3">3</a></sup> This does not make calculated free testosterone useless — it remains the most practical option for most people — but it does mean a calculated value carries more uncertainty than its decimal places suggest.</p>
     <p><strong>Bioavailable testosterone</strong> is the free fraction plus the albumin-bound fraction, and it is usually calculated from the same three inputs, so it inherits the same error.</p>
 
-    <h2>Where SHBG comes into it</h2>
+    <h2 id="where-shbg-comes-into-it" data-toc>Where SHBG comes into it</h2>
     <p>SHBG is the lever. High SHBG binds more testosterone tightly, so a given total produces less free; low SHBG does the reverse. That is why a total testosterone result read without an SHBG alongside it is incomplete for anyone whose symptoms and numbers do not match.</p>
     <p>The <a href="/markers/shbg/">SHBG page</a> covers what moves it. For the arithmetic itself there is a <a href="/tools/free-testosterone-calculator/">free testosterone calculator</a> that runs the Vermeulen equation in whatever units your lab printed and shows its working.</p>
 
-    <h2>What the app records for this marker</h2>
+    <h2 id="what-the-app-records-for-this-marker" data-toc>What the app records for this marker</h2>
 
     <div class="facts">
       <dl>
@@ -515,7 +540,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
     </div>
 
     <div class="shared">
-    <h2>Your lab's range wins</h2>
+    <h2 id="your-lab-s-range-wins" data-toc>Your lab's range wins</h2>
     <p>The reference interval printed on your own report is the one that counts, and it is the
     one TherapyLog flags against when your report carries it. That is not deference for its own
     sake: a reference interval belongs to the assay, the instrument and the population the lab
@@ -529,7 +554,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
     chart.</p>
     </div>
 
-    <h2>Compounds whose monitoring panel includes this marker</h2>
+    <h2 id="compounds-whose-monitoring-panel-includes-this-marker" data-toc>Compounds whose monitoring panel includes this marker</h2>
 
     <p>Generated by matching this marker's own aliases against the monitoring note on every
       compound in the app's reference, so the list is the app's, not an author's.</p>
@@ -549,7 +574,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <li>Testosterone Propionate <span class="src">Total and Free Testosterone; Estradiol; Hematocrit; PSA men over 40; Lipid panel</span></li>
     </ul>
 
-    <h2>Questions people actually ask</h2>
+    <h2 id="questions-people-actually-ask" data-toc>Questions people actually ask</h2>
 
     <h3>Which free testosterone should I ask for?</h3>
     <p>Equilibrium dialysis is the reference method if you can get it and afford it. Calculated is
@@ -566,7 +591,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
           labs. The app records the method with the value so a change of that kind is visible as a
           method change rather than read as a change in you.</p>
 
-    <h2>Sources</h2>
+    <h2 id="sources" data-toc>Sources</h2>
 
     <p>Every claim above that is not a definition is either labelled by evidence tier or
     carries a numbered reference to one of these.</p>
@@ -591,6 +616,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <a href="/app?utm_source=tools&amp;utm_medium=web&amp;utm_campaign=free-vs-total-testosterone"
          id="tl-cta" data-campaign="free-vs-total-testosterone">Log your bloodwork</a>
     </div><!--/tl:c-->
+</div><aside class="ref-side" aria-label="On this page and related"><div class="shared"><nav class="ref-box ref-toc" aria-label="On this page"><p class="ref-label">On this page</p><ul><li><a href="#why-a-free-number-exists-at-all">Why a free number exists at all</a></li><li><a href="#the-three-methods-and-which-to-trust">The three methods, and which to trust</a></li><li><a href="#the-calculated-number-inherits-its-inputs">The calculated number inherits its inputs</a></li><li><a href="#where-shbg-comes-into-it">Where SHBG comes into it</a></li><li><a href="#what-the-app-records-for-this-marker">What the app records for this marker</a></li><li><a href="#your-lab-s-range-wins">Your lab's range wins</a></li><li><a href="#compounds-whose-monitoring-panel-includes-this-marker">Compounds whose monitoring panel includes this marker</a></li><li><a href="#questions-people-actually-ask">Questions people actually ask</a></li><li><a href="#sources">Sources</a></li></ul></nav><div class="ref-box ref-track"><p class="ref-track-h">Track it in TherapyLog</p><p>Log your panels and see this marker on its reference band, panel after panel.</p><a class="ref-btn" href="/app">Open the app</a></div><div class="ref-related"><p class="ref-label">Related tools</p><ul><li><a href="/tools/free-testosterone-calculator/">Free testosterone calculator</a></li><li><a href="/tools/half-life/testosterone-cypionate/">Testosterone Cypionate</a></li><li><a href="/tools/half-life/anastrozole/">Anastrozole</a></li></ul></div></div></aside></div>
     <div class="byline">
       <p><strong>Built by Joel Gonzales, founder of TherapyLog.</strong> Not a clinician.
       Last reviewed 8 September 2026. The calculator on this page runs the same code as the app;

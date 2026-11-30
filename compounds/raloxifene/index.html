@@ -425,6 +425,30 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
 /* The share card (?og=1) in the one face. */
 .og h2{font-family:var(--font-ui);font-weight:500;font-size:58px;letter-spacing:-0.03em;line-height:1.08}
 .og-kicker{font-weight:500;letter-spacing:0.08em}
+
+/* W3: an article page's column and its sidebar. Below 960 the sidebar goes:
+   the page's own call to open the app stays in the article. */
+main.wrap>.ref-grid{max-width:none;display:grid;grid-template-columns:minmax(0,720px) minmax(260px,300px);gap:56px;align-items:start}
+.ref-main{min-width:0}
+.ref-main>*{max-width:720px}
+.ref-side{position:sticky;top:24px;display:flex;flex-direction:column;gap:14px;font-size:14.5px;line-height:1.5}
+.ref-side .shared{display:flex;flex-direction:column;gap:14px}
+.ref-box{padding:16px 18px;border-radius:var(--radius-lg);background:var(--color-surface);border:1px solid var(--color-divider)}
+.ref-label{font-size:13px;font-weight:500;color:var(--color-accent-300);margin:0 0 8px}
+.ref-toc ul,.ref-related ul{list-style:none;margin:0;padding:0}
+.ref-toc li{margin:0}
+.ref-toc a{display:block;padding:6px 0;color:var(--color-text);text-decoration:none;font-size:14px;line-height:1.4}
+.ref-toc a:hover{color:var(--color-accent)}
+.ref-track{border-color:color-mix(in srgb,var(--color-accent) 40%,transparent)}
+.ref-track-h{font-size:17px;font-weight:500;color:var(--color-text);margin:0 0 6px}
+.ref-track p{font-size:14px;color:var(--text2);margin:0 0 14px}
+.ref-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-accent);color:var(--color-accent);font-weight:500;text-decoration:none}
+.ref-btn:hover{background:color-mix(in srgb,var(--color-accent) 12%,transparent);text-decoration:none}
+.ref-related{padding:2px 4px}
+.ref-related a{display:block;padding:5px 0;color:var(--color-text);text-decoration:none}
+.ref-related a:hover{color:var(--color-accent)}
+h2[data-toc]{scroll-margin-top:16px}
+@media (max-width:960px){main.wrap>.ref-grid{display:block}.ref-side{display:none}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script></head>
 <body>
@@ -441,6 +465,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
   </div></header>
   <main class="wrap">
     <div class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/compounds/">Compounds</a> &rsaquo; Raloxifene</div>
+<div class="ref-grid"><div class="ref-main">
 <!--tl:c-->    <h1>Raloxifene: the SERM used when gynaecomastia is already there</h1>
 
     <p class="lede">Tamoxifen is the first thing tried; raloxifene is what comes up when the tissue is established. The reason people prefer it here is a real pharmacological difference, and the evidence for that preference is thinner than the confidence around it.</p>
@@ -462,21 +487,21 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </dl>
     </div>
 
-    <h2>The same class, a different profile</h2>
+    <h2 id="the-same-class-a-different-profile" data-toc>The same class, a different profile</h2>
     <p><span class="ev ev-est">Established clinical use</span> Raloxifene is a selective oestrogen receptor modulator, like <a href="/compounds/tamoxifen/">tamoxifen</a>: it antagonises the oestrogen receptor in breast tissue and behaves as an agonist elsewhere. The difference between them is the tissue pattern. Tamoxifen is a partial agonist in the uterus, which is why it carries an endometrial cancer signal in women; raloxifene is not, which is why it was developed and why its approvals are for osteoporosis and for breast cancer risk reduction rather than for treatment.</p>
     <p><span class="ev ev-off">Off-label or community practice</span> In gynaecomastia, the preference for raloxifene over tamoxifen for established tissue comes from small comparative work in adolescent gynaecomastia suggesting a greater reduction in breast diameter. That is a real finding in a small, specific population, and it is doing a lot of work in how confidently the preference is usually stated. There is no large trial in adults.</p>
     <p>The important framing is the same as on the tamoxifen page. Gynaecomastia responds to receptor blockade while it is proliferative &mdash; tender, recent, still changing. Once the tissue fibroses, typically after about a year, no SERM reliably reverses it and surgery is what does. How long it has been there matters more than which SERM is chosen.</p>
 
-    <h2>It does not lower estradiol, and that is the point</h2>
+    <h2 id="it-does-not-lower-estradiol-and-that-is-the-point" data-toc>It does not lower estradiol, and that is the point</h2>
     <p><span class="ev ev-est">Established clinical use</span> Like every SERM, raloxifene occupies the receptor and leaves circulating oestrogen where it is. Someone watching their estradiol number expecting it to fall will be confused by a result that has not moved, and the unchanged number is not evidence the drug is not working. The app&rsquo;s own drawbacks list is explicit that it does not prevent conversion and is not a substitute for an aromatase inhibitor.</p>
     <p>That is also the argument for using it rather than an aromatase inhibitor when the problem is breast tissue specifically: an aromatase inhibitor lowers oestrogen everywhere, including the bone and vasculature where a man needs it, to fix a problem in one tissue. The <a href="/compounds/anastrozole/">anastrozole page</a> covers what over-suppression costs.</p>
 
-    <h2>The risk it shares with the class</h2>
+    <h2 id="the-risk-it-shares-with-the-class" data-toc>The risk it shares with the class</h2>
     <p><span class="ev ev-est">Established clinical use</span> Venous thromboembolism is a class effect of the SERMs and is established for raloxifene in its own large trials &mdash; the same trials that produced the osteoporosis and risk-reduction approvals also produced a clear increase in venous thromboembolic events. This is the finding that determines who should not take it: a personal or family history of clotting, prolonged immobility, or a planned operation all change the calculation.</p>
     <p>Hot flushes and leg cramps are the common tolerability complaints and follow from the same receptor pharmacology. The app&rsquo;s monitoring note asks for signs of clotting &mdash; calf pain, swelling &mdash; alongside the breast examination, which is the right emphasis: one of those is the reason for treatment and the other is the reason to stop it.</p>
     <p>Use for gynaecomastia is off-label everywhere. Whether it applies, at what amount, and for how long is a prescribing decision made against an examination rather than a lab value, and anything on the drawbacks list below belongs with that clinician.</p>
 
-    <h2>How long one dose lasts</h2>
+    <h2 id="how-long-one-dose-lasts" data-toc>How long one dose lasts</h2>
 
     <figure class="curve">
 <svg viewBox="0 0 720 300" role="img" aria-label="Modelled serum level after a single dose of Raloxifene: rising to a peak at 6 h and falling to half the peak roughly one half-life (27 h) after that, shown as a percentage of the peak." xmlns="http://www.w3.org/2000/svg">
@@ -499,7 +524,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       steady-state calculator</a>, which runs the same function against whatever cadence you
       type.</p>
 
-    <h2>The dosing rows the app records</h2>
+    <h2 id="the-dosing-rows-the-app-records" data-toc>The dosing rows the app records</h2>
 
     <p><span class="ev ev-off">Off-label or community practice</span> Reproduced from the app&rsquo;s reference so you can
       see what it holds, not as a recommendation. Which row applies to a particular person, if
@@ -517,7 +542,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </table>
     </div>
 
-    <h2>What the app monitors alongside it</h2>
+    <h2 id="what-the-app-monitors-alongside-it" data-toc>What the app monitors alongside it</h2>
 
     <p>The panel below is the app&rsquo;s own monitoring note for Raloxifene,
       verbatim. The analytes in it that have a page here are linked; those pages cover what each one measures, which assay produced it and how to read a trend.</p>
@@ -532,7 +557,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <li><a href="/markers/estradiol-sensitive-vs-standard/">Sensitive versus standard estradiol</a></li>
     </ul>
 
-    <h2>Drawbacks and risks the app records</h2>
+    <h2 id="drawbacks-and-risks-the-app-records" data-toc>Drawbacks and risks the app records</h2>
 
     <p>From the app&rsquo;s own entry. The clot item is the one that decides whether someone should take this at all, rather than how much.</p>
 
@@ -552,7 +577,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       weigh it against your history, your other medications and your bloodwork.</p>
     </div>
 
-    <h2>Questions people actually ask</h2>
+    <h2 id="questions-people-actually-ask" data-toc>Questions people actually ask</h2>
 
     <h3>Raloxifene or tamoxifen for gynaecomastia?</h3>
     <p>Tamoxifen has more use behind it; raloxifene is preferred by many for established tissue on the
@@ -568,7 +593,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
     <p>Not for general oestrogen control — it does not reduce how much oestrogen is made. For breast
          tissue specifically it is the more targeted option, which is a different question.</p>
 
-    <h2>Where the load-bearing numbers come from</h2>
+    <h2 id="where-the-load-bearing-numbers-come-from" data-toc>Where the load-bearing numbers come from</h2>
 
     <p>Named rather than linked. Publisher URLs move, and a citation that resolves to a
       404 two years from now is worse than one you can search for by name &mdash; every entry
@@ -589,6 +614,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <a href="/app?utm_source=tools&amp;utm_medium=web&amp;utm_campaign=compound-raloxifene"
          id="tl-cta" data-campaign="compound-raloxifene">Save this dose to your log</a>
     </div><!--/tl:c-->
+</div><aside class="ref-side" aria-label="On this page and related"><div class="shared"><nav class="ref-box ref-toc" aria-label="On this page"><p class="ref-label">On this page</p><ul><li><a href="#the-same-class-a-different-profile">The same class, a different profile</a></li><li><a href="#it-does-not-lower-estradiol-and-that-is-the-point">It does not lower estradiol, and that is the point</a></li><li><a href="#the-risk-it-shares-with-the-class">The risk it shares with the class</a></li><li><a href="#how-long-one-dose-lasts">How long one dose lasts</a></li><li><a href="#the-dosing-rows-the-app-records">The dosing rows the app records</a></li><li><a href="#what-the-app-monitors-alongside-it">What the app monitors alongside it</a></li><li><a href="#drawbacks-and-risks-the-app-records">Drawbacks and risks the app records</a></li><li><a href="#questions-people-actually-ask">Questions people actually ask</a></li><li><a href="#where-the-load-bearing-numbers-come-from">Where the load-bearing numbers come from</a></li></ul></nav><div class="ref-box ref-track"><p class="ref-track-h">Track it in TherapyLog</p><p>Log doses and sites, see the estimated level, and check it against your stack.</p><a class="ref-btn" href="/app">Open the app</a></div><div class="ref-related"><p class="ref-label">Related tools</p><ul><li><a href="/tools/half-life-calculator/">Half-life and steady-state calculator</a></li></ul></div></div></aside></div>
     <div class="byline">
       <p><strong>Built by Joel Gonzales, founder of TherapyLog.</strong> Not a clinician.
       Last reviewed 8 September 2026. The calculator on this page runs the same code as the app;

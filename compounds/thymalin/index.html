@@ -425,6 +425,30 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
 /* The share card (?og=1) in the one face. */
 .og h2{font-family:var(--font-ui);font-weight:500;font-size:58px;letter-spacing:-0.03em;line-height:1.08}
 .og-kicker{font-weight:500;letter-spacing:0.08em}
+
+/* W3: an article page's column and its sidebar. Below 960 the sidebar goes:
+   the page's own call to open the app stays in the article. */
+main.wrap>.ref-grid{max-width:none;display:grid;grid-template-columns:minmax(0,720px) minmax(260px,300px);gap:56px;align-items:start}
+.ref-main{min-width:0}
+.ref-main>*{max-width:720px}
+.ref-side{position:sticky;top:24px;display:flex;flex-direction:column;gap:14px;font-size:14.5px;line-height:1.5}
+.ref-side .shared{display:flex;flex-direction:column;gap:14px}
+.ref-box{padding:16px 18px;border-radius:var(--radius-lg);background:var(--color-surface);border:1px solid var(--color-divider)}
+.ref-label{font-size:13px;font-weight:500;color:var(--color-accent-300);margin:0 0 8px}
+.ref-toc ul,.ref-related ul{list-style:none;margin:0;padding:0}
+.ref-toc li{margin:0}
+.ref-toc a{display:block;padding:6px 0;color:var(--color-text);text-decoration:none;font-size:14px;line-height:1.4}
+.ref-toc a:hover{color:var(--color-accent)}
+.ref-track{border-color:color-mix(in srgb,var(--color-accent) 40%,transparent)}
+.ref-track-h{font-size:17px;font-weight:500;color:var(--color-text);margin:0 0 6px}
+.ref-track p{font-size:14px;color:var(--text2);margin:0 0 14px}
+.ref-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-accent);color:var(--color-accent);font-weight:500;text-decoration:none}
+.ref-btn:hover{background:color-mix(in srgb,var(--color-accent) 12%,transparent);text-decoration:none}
+.ref-related{padding:2px 4px}
+.ref-related a{display:block;padding:5px 0;color:var(--color-text);text-decoration:none}
+.ref-related a:hover{color:var(--color-accent)}
+h2[data-toc]{scroll-margin-top:16px}
+@media (max-width:960px){main.wrap>.ref-grid{display:block}.ref-side{display:none}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script></head>
 <body>
@@ -441,6 +465,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
   </div></header>
   <main class="wrap">
     <div class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/compounds/">Compounds</a> &rsaquo; Thymalin</div>
+<div class="ref-grid"><div class="ref-main">
 <!--tl:c-->    <h1>Thymalin: a thymic peptide complex, and the family of bioregulators it belongs to</h1>
 
     <p class="lede">The most cited compound in a family of about a dozen that share a protocol, an evidence base and a single research lineage. This page covers the family as well as the compound, because the arguments for and against are the same for all of them.</p>
@@ -473,22 +498,22 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </dl>
     </div>
 
-    <h2>What the bioregulator family is</h2>
+    <h2 id="what-the-bioregulator-family-is" data-toc>What the bioregulator family is</h2>
     <p><span class="ev ev-theo">Animal-only or theoretical</span> The Khavinson bioregulators are short peptide preparations, each derived from or modelled on a specific organ &mdash; thymus, pineal, vascular tissue, cartilage, bone marrow, lung &mdash; on the premise that each carries tissue-specific regulatory information and restores function in that organ. Thymalin is the thymic one; <a href="/compounds/epithalon/">epithalon</a> is the pineal one and the best known.</p>
     <p>They share almost everything: a ten-day course repeated once or twice a year, an identical regulatory position, and a research base concentrated almost entirely in one programme. The app holds around a dozen of them and their entries differ mainly in which organ is named. That is the honest description, and it is why this site publishes two of them rather than twelve near-identical pages.</p>
     <p>Thymalin itself is a polypeptide complex rather than a defined molecule, which the app&rsquo;s drawbacks list flags as a standardisation problem. That distinguishes it from the synthetic tetrapeptides in the same family and puts it closer to <a href="/compounds/cerebrolysin/">cerebrolysin</a> in kind.</p>
 
-    <h2>The thymus premise, and the mortality follow-up</h2>
+    <h2 id="the-thymus-premise-and-the-mortality-follow-up" data-toc>The thymus premise, and the mortality follow-up</h2>
     <p><span class="ev ev-est">Established clinical use</span> The biological starting point is real. The thymus involutes after puberty, output of naive T cells falls steadily, and that decline is a well-characterised component of immune ageing. Restoring thymic function is a legitimate target &mdash; other groups pursue it with growth hormone and with thymic transplantation.</p>
     <p><span class="ev ev-theo">Animal-only or theoretical</span> The finding most often cited for thymalin is a long-term follow-up of older adults reporting substantially reduced mortality in treated groups over a period of years. If that result were robust it would be among the most important findings in geroscience. The reasons to hold it loosely are the design &mdash; allocation, blinding and outcome ascertainment do not meet the standard a contemporary trial would be held to &mdash; and the concentration of the work in the group that produced it. Independent replication is what is missing rather than what has failed.</p>
     <p>That combination, a large claimed effect from a single lineage with methodological limits, is the same situation the epithalon page describes. It is a reason for interest and not a basis for confidence.</p>
 
-    <h2>Practical position</h2>
+    <h2 id="practical-position" data-toc>Practical position</h2>
     <p>There is no approved product outside the country where the research was done, and what is available elsewhere is research-supply material with identity and purity resting on whoever made it &mdash; more so for a polypeptide complex than for a defined peptide, because there is less to verify against. This site names no vendor or testing service.</p>
     <p>The app records a complete blood count with differential and infection frequency, which is a reasonable way to look for an immune effect and is not a validated marker of one. The app&rsquo;s own drawbacks list makes the useful observation that effects are most pronounced in older or immunocompromised people and subtle in the young and healthy &mdash; which is what a restorative intervention should look like, and also what a null result looks like in a group with nothing to restore.</p>
     <p>Anyone with an autoimmune condition or on immunosuppressive therapy should treat a T-cell-directed compound as a conversation with the clinician managing that, as with <a href="/compounds/thymosin-alpha-1/">thymosin alpha-1</a>.</p>
 
-    <h2>The dosing rows the app records</h2>
+    <h2 id="the-dosing-rows-the-app-records" data-toc>The dosing rows the app records</h2>
 
     <p><span class="ev ev-off">Off-label or community practice</span> Reproduced from the app&rsquo;s reference so you can
       see what it holds, not as a recommendation. Which row applies to a particular person, if
@@ -505,7 +530,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </table>
     </div>
 
-    <h2>What the app monitors alongside it</h2>
+    <h2 id="what-the-app-monitors-alongside-it" data-toc>What the app monitors alongside it</h2>
 
     <p>The panel below is the app&rsquo;s own monitoring note for Thymalin,
       verbatim. None of the analytes it names has a page here yet.</p>
@@ -516,7 +541,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </dl>
     </div>
 
-    <h2>Drawbacks and risks the app records</h2>
+    <h2 id="drawbacks-and-risks-the-app-records" data-toc>Drawbacks and risks the app records</h2>
 
     <p>From the app&rsquo;s own entry, and it is candid: limited Western replication and standardisation difficulty are the two things that constrain everything else here.</p>
 
@@ -536,7 +561,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       weigh it against your history, your other medications and your bloodwork.</p>
     </div>
 
-    <h2>Questions people actually ask</h2>
+    <h2 id="questions-people-actually-ask" data-toc>Questions people actually ask</h2>
 
     <h3>Why does this site publish only two of the bioregulators?</h3>
     <p>Because their app entries differ mainly in which organ is named, and a dozen near-identical
@@ -554,7 +579,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
          hepatitis trial data behind it. Thymalin is an undefined polypeptide complex with a
          single-lineage evidence base. They are not equivalent.</p>
 
-    <h2>Where the load-bearing numbers come from</h2>
+    <h2 id="where-the-load-bearing-numbers-come-from" data-toc>Where the load-bearing numbers come from</h2>
 
     <p>Named rather than linked. Publisher URLs move, and a citation that resolves to a
       404 two years from now is worse than one you can search for by name &mdash; every entry
@@ -575,6 +600,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <a href="/app?utm_source=tools&amp;utm_medium=web&amp;utm_campaign=compound-thymalin"
          id="tl-cta" data-campaign="compound-thymalin">Save this dose to your log</a>
     </div><!--/tl:c-->
+</div><aside class="ref-side" aria-label="On this page and related"><div class="shared"><nav class="ref-box ref-toc" aria-label="On this page"><p class="ref-label">On this page</p><ul><li><a href="#what-the-bioregulator-family-is">What the bioregulator family is</a></li><li><a href="#the-thymus-premise-and-the-mortality-follow-up">The thymus premise, and the mortality follow-up</a></li><li><a href="#practical-position">Practical position</a></li><li><a href="#the-dosing-rows-the-app-records">The dosing rows the app records</a></li><li><a href="#what-the-app-monitors-alongside-it">What the app monitors alongside it</a></li><li><a href="#drawbacks-and-risks-the-app-records">Drawbacks and risks the app records</a></li><li><a href="#questions-people-actually-ask">Questions people actually ask</a></li><li><a href="#where-the-load-bearing-numbers-come-from">Where the load-bearing numbers come from</a></li></ul></nav><div class="ref-box ref-track"><p class="ref-track-h">Track it in TherapyLog</p><p>Log doses and sites, see the estimated level, and check it against your stack.</p><a class="ref-btn" href="/app">Open the app</a></div></div></aside></div>
     <div class="byline">
       <p><strong>Built by Joel Gonzales, founder of TherapyLog.</strong> Not a clinician.
       Last reviewed 8 September 2026. The calculator on this page runs the same code as the app;

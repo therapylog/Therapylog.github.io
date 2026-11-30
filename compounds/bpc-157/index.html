@@ -425,6 +425,30 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
 /* The share card (?og=1) in the one face. */
 .og h2{font-family:var(--font-ui);font-weight:500;font-size:58px;letter-spacing:-0.03em;line-height:1.08}
 .og-kicker{font-weight:500;letter-spacing:0.08em}
+
+/* W3: an article page's column and its sidebar. Below 960 the sidebar goes:
+   the page's own call to open the app stays in the article. */
+main.wrap>.ref-grid{max-width:none;display:grid;grid-template-columns:minmax(0,720px) minmax(260px,300px);gap:56px;align-items:start}
+.ref-main{min-width:0}
+.ref-main>*{max-width:720px}
+.ref-side{position:sticky;top:24px;display:flex;flex-direction:column;gap:14px;font-size:14.5px;line-height:1.5}
+.ref-side .shared{display:flex;flex-direction:column;gap:14px}
+.ref-box{padding:16px 18px;border-radius:var(--radius-lg);background:var(--color-surface);border:1px solid var(--color-divider)}
+.ref-label{font-size:13px;font-weight:500;color:var(--color-accent-300);margin:0 0 8px}
+.ref-toc ul,.ref-related ul{list-style:none;margin:0;padding:0}
+.ref-toc li{margin:0}
+.ref-toc a{display:block;padding:6px 0;color:var(--color-text);text-decoration:none;font-size:14px;line-height:1.4}
+.ref-toc a:hover{color:var(--color-accent)}
+.ref-track{border-color:color-mix(in srgb,var(--color-accent) 40%,transparent)}
+.ref-track-h{font-size:17px;font-weight:500;color:var(--color-text);margin:0 0 6px}
+.ref-track p{font-size:14px;color:var(--text2);margin:0 0 14px}
+.ref-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-accent);color:var(--color-accent);font-weight:500;text-decoration:none}
+.ref-btn:hover{background:color-mix(in srgb,var(--color-accent) 12%,transparent);text-decoration:none}
+.ref-related{padding:2px 4px}
+.ref-related a{display:block;padding:5px 0;color:var(--color-text);text-decoration:none}
+.ref-related a:hover{color:var(--color-accent)}
+h2[data-toc]{scroll-margin-top:16px}
+@media (max-width:960px){main.wrap>.ref-grid{display:block}.ref-side{display:none}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script></head>
 <body>
@@ -441,6 +465,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
   </div></header>
   <main class="wrap">
     <div class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/compounds/">Compounds</a> &rsaquo; BPC-157</div>
+<div class="ref-grid"><div class="ref-main">
 <!--tl:c-->    <h1>BPC-157: what the animal literature shows, and what nobody has tested in people</h1>
 
     <p class="lede">Fifteen amino acids derived from a sequence found in human gastric juice, with one of the largest animal literatures of any research peptide and essentially no controlled human data. Both halves of that sentence matter.</p>
@@ -476,17 +501,17 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </dl>
     </div>
 
-    <h2>What it is, and what the studies actually measured</h2>
+    <h2 id="what-it-is-and-what-the-studies-actually-measured" data-toc>What it is, and what the studies actually measured</h2>
     <p>BPC-157 is a synthetic peptide corresponding to a fifteen-residue fragment of a larger protein isolated from gastric juice. <span class="ev ev-theo">Animal-only or theoretical</span> The published work is overwhelmingly in rodents, and within that literature the findings are consistent and broad: accelerated healing of transected tendon, ligament and muscle; protection of gastrointestinal mucosa against several kinds of injury; effects on blood-vessel formation; and a range of neurological findings. Proposed mechanisms centre on angiogenesis through the VEGF pathway, modulation of nitric oxide signalling, and upregulation of growth factor receptors in healing tissue.</p>
     <p>The consistency of that literature is genuinely notable, and so is a second fact about it: a large share of it comes from a small number of related research groups. That is not an accusation, it is a description of the evidence base, and it is exactly the situation where independent replication carries more weight than volume. Consistent findings from one lineage of investigators are weaker evidence than the same findings from several.</p>
     <p>What does not exist is a published randomised controlled trial in humans for any indication. Not a negative one &mdash; an absent one. Everything said about human dose, human response, human duration or human safety is extrapolation from animals and uncontrolled reports, and the confidence with which it is usually stated is not supported by anything.</p>
 
-    <h2>Routes, stability and the oral question</h2>
+    <h2 id="routes-stability-and-the-oral-question" data-toc>Routes, stability and the oral question</h2>
     <p><span class="ev ev-theo">Animal-only or theoretical</span> The peptide is described as stable in gastric juice, which is unusual for a peptide and is the basis for oral administration &mdash; the argument being that it survives the stomach to act locally on gastrointestinal tissue. Local action on the gut is a coherent reading of that. Systemic absorption of an intact fifteen-residue peptide from the gut is a much stronger claim, and it is the one people make when they describe oral administration for a tendon injury.</p>
     <p>Injected subcutaneously, the app models a half-life of about four hours and flags it as an estimate &mdash; meaning published human pharmacokinetic data is limited or absent and the figure is inferred. Every number derived from it, on this page or anywhere, inherits that. Treat the four hours as an order of magnitude rather than a measurement.</p>
     <p>Administration near the site of an injury is the common practice and is described throughout the animal work, though several of the animal findings were produced with systemic administration. Whether local placement adds anything in humans is another question nobody has answered.</p>
 
-    <h2>What &quot;no serious adverse events reported&quot; is worth</h2>
+    <h2 id="what-no-serious-adverse-events-reported-is-worth" data-toc>What &quot;no serious adverse events reported&quot; is worth</h2>
     <p>The app's entry notes an absence of serious adverse events in the literature, and that is accurate as far as it goes. It is worth being clear about how far that is. Adverse events are found by controlled trials designed to look for them and by surveillance systems that collect them; neither exists here. An absence of reports from a body of animal studies and uncontrolled human use is not evidence of safety, and the specific unknowns are the ones that a short study cannot reach: chronic administration, interaction with existing disease, and the theoretical concern that attaches to any compound promoting angiogenesis in a person who may have an undetected malignancy.</p>
     <p>The sourcing problem compounds it. There is no approved product, so identity, purity and concentration depend entirely on whoever produced the vial. A peptide sold as BPC-157 may be a different sequence, a partially degraded one, or a different quantity than the label says, and none of that is visible. This site names no vendor and no testing service.</p>
     <p>The reasonable position is that this is an interesting compound with a real mechanistic literature and an unusually large evidence gap between the animal work and the way it is used. Anyone using it or considering it should have that conversation with a clinician who knows their history, and anything that feels wrong while using it is a reason to stop and ask rather than to continue.</p>
@@ -495,7 +520,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       peak-to-trough figures have a page of their own: <a href="/tools/half-life/bpc-157/">BPC-157
       half-life and steady state</a>.</p>
 
-    <h2>The dosing rows the app records</h2>
+    <h2 id="the-dosing-rows-the-app-records" data-toc>The dosing rows the app records</h2>
 
     <p><span class="ev ev-theo">Animal-only or theoretical</span> Reproduced from the app&rsquo;s reference so you can
       see what it holds, not as a recommendation. Which row applies to a particular person, if
@@ -514,7 +539,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </table>
     </div>
 
-    <h2>What the app monitors alongside it</h2>
+    <h2 id="what-the-app-monitors-alongside-it" data-toc>What the app monitors alongside it</h2>
 
     <p>The panel below is the app&rsquo;s own monitoring note for BPC-157,
       verbatim. None of the analytes it names has a page here yet.</p>
@@ -525,7 +550,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </dl>
     </div>
 
-    <h2>Drawbacks and risks the app records</h2>
+    <h2 id="drawbacks-and-risks-the-app-records" data-toc>Drawbacks and risks the app records</h2>
 
     <p>From the app's own entry, and unusually honest for a compound this popular — the first two items are the whole story.</p>
 
@@ -544,7 +569,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       weigh it against your history, your other medications and your bloodwork.</p>
     </div>
 
-    <h2>Interaction rules that name BPC-157</h2>
+    <h2 id="interaction-rules-that-name-bpc-157" data-toc>Interaction rules that name BPC-157</h2>
 
     <p>From the app&rsquo;s interaction data, filtered so no rule naming a compound this
       site does not publish appears. Not exhaustive, and not a safety clearance: a combination
@@ -572,7 +597,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </div>
     </div>
 
-    <h2>Questions people actually ask</h2>
+    <h2 id="questions-people-actually-ask" data-toc>Questions people actually ask</h2>
 
     <h3>Is there any human trial evidence?</h3>
     <p>No published randomised controlled trial for any indication. There is animal work, there
@@ -598,7 +623,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
          <a href="/tools/half-life/bpc-157/">half-life page</a> says so on every number it
          prints.</p>
 
-    <h2>Where the load-bearing numbers come from</h2>
+    <h2 id="where-the-load-bearing-numbers-come-from" data-toc>Where the load-bearing numbers come from</h2>
 
     <p>Named rather than linked. Publisher URLs move, and a citation that resolves to a
       404 two years from now is worse than one you can search for by name &mdash; every entry
@@ -619,6 +644,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <a href="/app?utm_source=tools&amp;utm_medium=web&amp;utm_campaign=compound-bpc-157"
          id="tl-cta" data-campaign="compound-bpc-157">Save this dose to your log</a>
     </div><!--/tl:c-->
+</div><aside class="ref-side" aria-label="On this page and related"><div class="shared"><nav class="ref-box ref-toc" aria-label="On this page"><p class="ref-label">On this page</p><ul><li><a href="#what-it-is-and-what-the-studies-actually-measured">What it is, and what the studies actually measured</a></li><li><a href="#routes-stability-and-the-oral-question">Routes, stability and the oral question</a></li><li><a href="#what-no-serious-adverse-events-reported-is-worth">What &quot;no serious adverse events reported&quot; is worth</a></li><li><a href="#the-dosing-rows-the-app-records">The dosing rows the app records</a></li><li><a href="#what-the-app-monitors-alongside-it">What the app monitors alongside it</a></li><li><a href="#drawbacks-and-risks-the-app-records">Drawbacks and risks the app records</a></li><li><a href="#interaction-rules-that-name-bpc-157">Interaction rules that name BPC-157</a></li><li><a href="#questions-people-actually-ask">Questions people actually ask</a></li><li><a href="#where-the-load-bearing-numbers-come-from">Where the load-bearing numbers come from</a></li></ul></nav><div class="ref-box ref-track"><p class="ref-track-h">Track it in TherapyLog</p><p>Log doses and sites, see the estimated level, and check it against your stack.</p><a class="ref-btn" href="/app">Open the app</a></div><div class="ref-related"><p class="ref-label">Related tools</p><ul><li><a href="/tools/half-life/bpc-157/">BPC-157 half-life and steady state</a></li><li><a href="/tools/stack-checker/">Combination checker</a></li><li><a href="/tools/bpc-157-tb-500-blend-calculator/">The blend calculator</a></li></ul></div></div></aside></div>
     <div class="byline">
       <p><strong>Built by Joel Gonzales, founder of TherapyLog.</strong> Not a clinician.
       Last reviewed 8 September 2026. The calculator on this page runs the same code as the app;

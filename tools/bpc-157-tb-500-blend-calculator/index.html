@@ -425,6 +425,30 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
 /* The share card (?og=1) in the one face. */
 .og h2{font-family:var(--font-ui);font-weight:500;font-size:58px;letter-spacing:-0.03em;line-height:1.08}
 .og-kicker{font-weight:500;letter-spacing:0.08em}
+
+/* W3: an article page's column and its sidebar. Below 960 the sidebar goes:
+   the page's own call to open the app stays in the article. */
+main.wrap>.ref-grid{max-width:none;display:grid;grid-template-columns:minmax(0,720px) minmax(260px,300px);gap:56px;align-items:start}
+.ref-main{min-width:0}
+.ref-main>*{max-width:720px}
+.ref-side{position:sticky;top:24px;display:flex;flex-direction:column;gap:14px;font-size:14.5px;line-height:1.5}
+.ref-side .shared{display:flex;flex-direction:column;gap:14px}
+.ref-box{padding:16px 18px;border-radius:var(--radius-lg);background:var(--color-surface);border:1px solid var(--color-divider)}
+.ref-label{font-size:13px;font-weight:500;color:var(--color-accent-300);margin:0 0 8px}
+.ref-toc ul,.ref-related ul{list-style:none;margin:0;padding:0}
+.ref-toc li{margin:0}
+.ref-toc a{display:block;padding:6px 0;color:var(--color-text);text-decoration:none;font-size:14px;line-height:1.4}
+.ref-toc a:hover{color:var(--color-accent)}
+.ref-track{border-color:color-mix(in srgb,var(--color-accent) 40%,transparent)}
+.ref-track-h{font-size:17px;font-weight:500;color:var(--color-text);margin:0 0 6px}
+.ref-track p{font-size:14px;color:var(--text2);margin:0 0 14px}
+.ref-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-accent);color:var(--color-accent);font-weight:500;text-decoration:none}
+.ref-btn:hover{background:color-mix(in srgb,var(--color-accent) 12%,transparent);text-decoration:none}
+.ref-related{padding:2px 4px}
+.ref-related a{display:block;padding:5px 0;color:var(--color-text);text-decoration:none}
+.ref-related a:hover{color:var(--color-accent)}
+h2[data-toc]{scroll-margin-top:16px}
+@media (max-width:960px){main.wrap>.ref-grid{display:block}.ref-side{display:none}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script></head>
 <body>
@@ -441,6 +465,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
   </div></header>
   <main class="wrap">
     <div class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/tools/">Tools</a> &rsaquo; BPC-157 and TB-500 blend calculator</div>
+<div class="ref-grid"><div class="ref-main">
 <!--tl:c-->    <h1>BPC-157 and TB-500 blend: what one draw actually delivers</h1>
 
     <p class="lede">A 1:1 BPC-157 and TB-500 vial cannot deliver both at the amounts the literature describes for each on its own. Work out what your draw really contains, in both compounds at once.</p>
@@ -486,7 +511,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       a fraction of the vial, so it takes the same fraction of <em>every</em> component. Draw a
       fifth of the vial and you get a fifth of each thing in it.</p>
 
-    <h2>The ratio problem, in numbers</h2>
+    <h2 id="the-ratio-problem-in-numbers" data-toc>The ratio problem, in numbers</h2>
 
     <p>Each row below anchors on one component at the low end of what the literature and
     community practice describe <em>for that compound on its own</em>, then shows what the same
@@ -519,12 +544,12 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
     as a recommendation. What matters on this page is the <em>gap</em> between the columns: it
     is a property of the vial's ratio, and no injection technique changes it.</p>
 
-    <h2>Why this blend is put together the way it is</h2>
+    <h2 id="why-this-blend-is-put-together-the-way-it-is" data-toc>Why this blend is put together the way it is</h2>
 
     <p>BPC-157 is a synthetic pentadecapeptide with a modelled half-life of about four hours — an estimate, from limited data — which is why the schedules in circulation are daily or twice daily. TB-500 is a synthetic fragment of thymosin beta-4 with a modelled half-life of about two days, also an estimate, and its schedules are weekly or twice weekly.</p>
     <p>So the two compounds disagree about frequency as well as amount. A blend injected daily to suit the first gives seven TB-500 injections a week; injected weekly to suit the second, it gives one BPC-157 injection a week. There is no schedule that is the usual schedule for both, and the vial cannot separate them. Neither compound is approved for human use anywhere, and none of this is a recommendation to run either — it is what the ratio does once the vial is mixed.</p>
 
-    <h2>What is in the reference vial</h2>
+    <h2 id="what-is-in-the-reference-vial" data-toc>What is in the reference vial</h2>
 
     <div class="facts">
       <dl>
@@ -539,7 +564,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </dl>
     </div>
 
-    <h2>Questions people actually ask</h2>
+    <h2 id="questions-people-actually-ask" data-toc>Questions people actually ask</h2>
 
     <h3>Is this the &quot;Wolverine blend&quot;?</h3>
     <p>Yes — "Wolverine blend" and "Wolverine stack" are the names this BPC-157 and TB-500
@@ -585,6 +610,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <a href="/app?utm_source=tools&amp;utm_medium=web&amp;utm_campaign=bpc-157-tb-500-blend-calculator"
          id="tl-cta" data-campaign="bpc-157-tb-500-blend-calculator">Save this draw to your log</a>
     </div><!--/tl:c-->
+</div><aside class="ref-side" aria-label="On this page and related"><div class="shared"><nav class="ref-box ref-toc" aria-label="On this page"><p class="ref-label">On this page</p><ul><li><a href="#the-ratio-problem-in-numbers">The ratio problem, in numbers</a></li><li><a href="#why-this-blend-is-put-together-the-way-it-is">Why this blend is put together the way it is</a></li><li><a href="#what-is-in-the-reference-vial">What is in the reference vial</a></li><li><a href="#questions-people-actually-ask">Questions people actually ask</a></li></ul></nav><div class="ref-box ref-track"><p class="ref-track-h">Track it in TherapyLog</p><p>The same maths sits in the app, next to your log and your protocol.</p><a class="ref-btn" href="/app">Open the app</a></div><div class="ref-related"><p class="ref-label">Related tools</p><ul><li><a href="/tools/half-life/bpc-157/">BPC-157</a></li><li><a href="/tools/half-life/tb-500/">TB-500</a></li></ul></div></div></aside></div>
     <div class="byline">
       <p><strong>Built by Joel Gonzales, founder of TherapyLog.</strong> Not a clinician.
       Last reviewed 16 November 2026. The calculator on this page runs the same code as the app;

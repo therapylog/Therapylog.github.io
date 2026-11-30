@@ -425,6 +425,30 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
 /* The share card (?og=1) in the one face. */
 .og h2{font-family:var(--font-ui);font-weight:500;font-size:58px;letter-spacing:-0.03em;line-height:1.08}
 .og-kicker{font-weight:500;letter-spacing:0.08em}
+
+/* W3: an article page's column and its sidebar. Below 960 the sidebar goes:
+   the page's own call to open the app stays in the article. */
+main.wrap>.ref-grid{max-width:none;display:grid;grid-template-columns:minmax(0,720px) minmax(260px,300px);gap:56px;align-items:start}
+.ref-main{min-width:0}
+.ref-main>*{max-width:720px}
+.ref-side{position:sticky;top:24px;display:flex;flex-direction:column;gap:14px;font-size:14.5px;line-height:1.5}
+.ref-side .shared{display:flex;flex-direction:column;gap:14px}
+.ref-box{padding:16px 18px;border-radius:var(--radius-lg);background:var(--color-surface);border:1px solid var(--color-divider)}
+.ref-label{font-size:13px;font-weight:500;color:var(--color-accent-300);margin:0 0 8px}
+.ref-toc ul,.ref-related ul{list-style:none;margin:0;padding:0}
+.ref-toc li{margin:0}
+.ref-toc a{display:block;padding:6px 0;color:var(--color-text);text-decoration:none;font-size:14px;line-height:1.4}
+.ref-toc a:hover{color:var(--color-accent)}
+.ref-track{border-color:color-mix(in srgb,var(--color-accent) 40%,transparent)}
+.ref-track-h{font-size:17px;font-weight:500;color:var(--color-text);margin:0 0 6px}
+.ref-track p{font-size:14px;color:var(--text2);margin:0 0 14px}
+.ref-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-accent);color:var(--color-accent);font-weight:500;text-decoration:none}
+.ref-btn:hover{background:color-mix(in srgb,var(--color-accent) 12%,transparent);text-decoration:none}
+.ref-related{padding:2px 4px}
+.ref-related a{display:block;padding:5px 0;color:var(--color-text);text-decoration:none}
+.ref-related a:hover{color:var(--color-accent)}
+h2[data-toc]{scroll-margin-top:16px}
+@media (max-width:960px){main.wrap>.ref-grid{display:block}.ref-side{display:none}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script></head>
 <body>
@@ -441,6 +465,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
   </div></header>
   <main class="wrap">
     <div class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/compounds/">Compounds</a> &rsaquo; PT-141</div>
+<div class="ref-grid"><div class="ref-main">
 <!--tl:c-->    <h1>PT-141: a melanocortin agonist that works on desire rather than plumbing</h1>
 
     <p class="lede">Every other drug in this category works on blood flow. This one works in the brain, which is why it does something different and why its side effects are different too.</p>
@@ -462,21 +487,21 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </dl>
     </div>
 
-    <h2>A completely different target</h2>
+    <h2 id="a-completely-different-target" data-toc>A completely different target</h2>
     <p><span class="ev ev-est">Established clinical use</span> PDE5 inhibitors act peripherally: they prevent the breakdown of cyclic GMP in vascular smooth muscle, so an erection that has been initiated is sustained. They do nothing about whether the signal to initiate one arrives. Bremelanotide is a melanocortin receptor agonist acting in the central nervous system, principally at MC4R in the hypothalamus, on the circuitry that generates sexual desire and arousal in the first place. It is a fragment of the alpha-MSH family rather than anything related to testosterone.</p>
     <p>That is why the two are not substitutes and why bremelanotide has been studied in people for whom PDE5 inhibitors did not work: they address different steps. It is also why it is taken before an occasion rather than daily &mdash; the app models a half-life under three hours, and the effect is an episode rather than a background state.</p>
     <p>The approval is real but narrow: it is approved for hypoactive sexual desire disorder in premenopausal women. <span class="ev ev-off">Off-label or community practice</span> Use in men is off-label, and it has been studied reasonably extensively in that population without an approval following. That is a meaningful distinction to hold on to when reading confident claims about it.</p>
 
-    <h2>Nausea is the effect that decides the dose</h2>
+    <h2 id="nausea-is-the-effect-that-decides-the-dose" data-toc>Nausea is the effect that decides the dose</h2>
     <p>Nausea is the most common adverse effect and it is dose-related, sometimes severe, and it is the reason the dosing rows the app records start low. Melanocortin receptors are expressed in brainstem regions involved in emesis, so this is mechanism rather than an idiosyncrasy. Flushing and a transient rise in blood pressure with a small fall in heart rate are the other consistent findings, which is why the approved labelling excludes people with uncontrolled hypertension or established cardiovascular disease.</p>
     <p><span class="ev ev-off">Off-label or community practice</span> Hyperpigmentation is the effect that turns up with repeated use rather than with a single dose, and it comes from MC1R activity &mdash; the same receptor that drives tanning. Darkening of the face, gums and existing naevi has been reported. A moleprogression that would be worth a dermatologist&rsquo;s attention is exactly the thing this drug can also cause benignly, which is an argument for a baseline skin check rather than a reason for alarm.</p>
 
-    <h2>What it is not</h2>
+    <h2 id="what-it-is-not" data-toc>What it is not</h2>
     <p>It is not a testosterone substitute and it does not treat low testosterone. Someone whose libido has fallen because their testosterone has fallen is being offered a drug that bypasses the question rather than answering it, and the useful order of operations is to measure first. The <a href="/markers/free-vs-total-testosterone/">free versus total testosterone page</a> covers what to measure and why the two can move differently.</p>
     <p>It is also not a treatment for the many non-hormonal causes of low desire &mdash; relationship context, depression, medication side effects, sleep debt, alcohol. A drug that acts on the desire circuit will produce an effect regardless of why desire was low, and that is not the same as it being the right intervention.</p>
     <p>Nitrates are the one hard contraindication worth stating on a page: the blood-pressure effect makes that combination dangerous. Everything else here &mdash; whether it applies, at what amount, alongside what else &mdash; is a prescribing decision, and any effect from the list below belongs with the clinician who prescribed it.</p>
 
-    <h2>How long one dose lasts</h2>
+    <h2 id="how-long-one-dose-lasts" data-toc>How long one dose lasts</h2>
 
     <figure class="curve">
 <svg viewBox="0 0 720 300" role="img" aria-label="Modelled serum level after a single dose of PT-141: rising to a peak at 1 h and falling to half the peak roughly one half-life (2.7 h) after that, shown as a percentage of the peak." xmlns="http://www.w3.org/2000/svg">
@@ -499,7 +524,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       steady-state calculator</a>, which runs the same function against whatever cadence you
       type.</p>
 
-    <h2>The dosing rows the app records</h2>
+    <h2 id="the-dosing-rows-the-app-records" data-toc>The dosing rows the app records</h2>
 
     <p><span class="ev ev-est">Established clinical use</span> Reproduced from the app&rsquo;s reference so you can
       see what it holds, not as a recommendation. Which row applies to a particular person, if
@@ -520,7 +545,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </table>
     </div>
 
-    <h2>What the app monitors alongside it</h2>
+    <h2 id="what-the-app-monitors-alongside-it" data-toc>What the app monitors alongside it</h2>
 
     <p>The panel below is the app&rsquo;s own monitoring note for PT-141,
       verbatim. None of the analytes it names has a page here yet.</p>
@@ -531,7 +556,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </dl>
     </div>
 
-    <h2>Drawbacks and risks the app records</h2>
+    <h2 id="drawbacks-and-risks-the-app-records" data-toc>Drawbacks and risks the app records</h2>
 
     <p>From the app&rsquo;s own entry. The nausea item is not a footnote — it is the effect that most often ends use, and it is predictable from the mechanism.</p>
 
@@ -555,7 +580,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       weigh it against your history, your other medications and your bloodwork.</p>
     </div>
 
-    <h2>Interaction rules that name PT-141</h2>
+    <h2 id="interaction-rules-that-name-pt-141" data-toc>Interaction rules that name PT-141</h2>
 
     <p>From the app&rsquo;s interaction data, filtered so no rule naming a compound this
       site does not publish appears. Not exhaustive, and not a safety clearance: a combination
@@ -571,7 +596,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </div>
     </div>
 
-    <h2>Questions people actually ask</h2>
+    <h2 id="questions-people-actually-ask" data-toc>Questions people actually ask</h2>
 
     <h3>Can it be combined with a PDE5 inhibitor?</h3>
     <p>They act at different steps and the combination is described in practice. Both affect blood
@@ -591,7 +616,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
          peptide, which is what you would expect from something acting on a signalling circuit
          rather than on a muscle.</p>
 
-    <h2>Where the load-bearing numbers come from</h2>
+    <h2 id="where-the-load-bearing-numbers-come-from" data-toc>Where the load-bearing numbers come from</h2>
 
     <p>Named rather than linked. Publisher URLs move, and a citation that resolves to a
       404 two years from now is worse than one you can search for by name &mdash; every entry
@@ -612,6 +637,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <a href="/app?utm_source=tools&amp;utm_medium=web&amp;utm_campaign=compound-pt-141"
          id="tl-cta" data-campaign="compound-pt-141">Save this dose to your log</a>
     </div><!--/tl:c-->
+</div><aside class="ref-side" aria-label="On this page and related"><div class="shared"><nav class="ref-box ref-toc" aria-label="On this page"><p class="ref-label">On this page</p><ul><li><a href="#a-completely-different-target">A completely different target</a></li><li><a href="#nausea-is-the-effect-that-decides-the-dose">Nausea is the effect that decides the dose</a></li><li><a href="#what-it-is-not">What it is not</a></li><li><a href="#how-long-one-dose-lasts">How long one dose lasts</a></li><li><a href="#the-dosing-rows-the-app-records">The dosing rows the app records</a></li><li><a href="#what-the-app-monitors-alongside-it">What the app monitors alongside it</a></li><li><a href="#drawbacks-and-risks-the-app-records">Drawbacks and risks the app records</a></li><li><a href="#interaction-rules-that-name-pt-141">Interaction rules that name PT-141</a></li><li><a href="#questions-people-actually-ask">Questions people actually ask</a></li><li><a href="#where-the-load-bearing-numbers-come-from">Where the load-bearing numbers come from</a></li></ul></nav><div class="ref-box ref-track"><p class="ref-track-h">Track it in TherapyLog</p><p>Log doses and sites, see the estimated level, and check it against your stack.</p><a class="ref-btn" href="/app">Open the app</a></div><div class="ref-related"><p class="ref-label">Related tools</p><ul><li><a href="/tools/half-life-calculator/">Half-life and steady-state calculator</a></li><li><a href="/tools/stack-checker/">Combination checker</a></li></ul></div></div></aside></div>
     <div class="byline">
       <p><strong>Built by Joel Gonzales, founder of TherapyLog.</strong> Not a clinician.
       Last reviewed 8 September 2026. The calculator on this page runs the same code as the app;

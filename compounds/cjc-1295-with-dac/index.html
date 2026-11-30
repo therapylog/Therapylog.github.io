@@ -425,6 +425,30 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
 /* The share card (?og=1) in the one face. */
 .og h2{font-family:var(--font-ui);font-weight:500;font-size:58px;letter-spacing:-0.03em;line-height:1.08}
 .og-kicker{font-weight:500;letter-spacing:0.08em}
+
+/* W3: an article page's column and its sidebar. Below 960 the sidebar goes:
+   the page's own call to open the app stays in the article. */
+main.wrap>.ref-grid{max-width:none;display:grid;grid-template-columns:minmax(0,720px) minmax(260px,300px);gap:56px;align-items:start}
+.ref-main{min-width:0}
+.ref-main>*{max-width:720px}
+.ref-side{position:sticky;top:24px;display:flex;flex-direction:column;gap:14px;font-size:14.5px;line-height:1.5}
+.ref-side .shared{display:flex;flex-direction:column;gap:14px}
+.ref-box{padding:16px 18px;border-radius:var(--radius-lg);background:var(--color-surface);border:1px solid var(--color-divider)}
+.ref-label{font-size:13px;font-weight:500;color:var(--color-accent-300);margin:0 0 8px}
+.ref-toc ul,.ref-related ul{list-style:none;margin:0;padding:0}
+.ref-toc li{margin:0}
+.ref-toc a{display:block;padding:6px 0;color:var(--color-text);text-decoration:none;font-size:14px;line-height:1.4}
+.ref-toc a:hover{color:var(--color-accent)}
+.ref-track{border-color:color-mix(in srgb,var(--color-accent) 40%,transparent)}
+.ref-track-h{font-size:17px;font-weight:500;color:var(--color-text);margin:0 0 6px}
+.ref-track p{font-size:14px;color:var(--text2);margin:0 0 14px}
+.ref-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-accent);color:var(--color-accent);font-weight:500;text-decoration:none}
+.ref-btn:hover{background:color-mix(in srgb,var(--color-accent) 12%,transparent);text-decoration:none}
+.ref-related{padding:2px 4px}
+.ref-related a{display:block;padding:5px 0;color:var(--color-text);text-decoration:none}
+.ref-related a:hover{color:var(--color-accent)}
+h2[data-toc]{scroll-margin-top:16px}
+@media (max-width:960px){main.wrap>.ref-grid{display:block}.ref-side{display:none}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script></head>
 <body>
@@ -441,6 +465,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
   </div></header>
   <main class="wrap">
     <div class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/compounds/">Compounds</a> &rsaquo; CJC-1295 with DAC</div>
+<div class="ref-grid"><div class="ref-main">
 <!--tl:c-->    <h1>CJC-1295 with DAC: the albumin trick, and what a week-long GHRH signal changes</h1>
 
     <p class="lede">This is the molecule the name CJC-1295 was coined for. The drug affinity complex is the innovation, and it turns a thirty-minute peptide into a week-long one &mdash; which changes what the compound is, not just how often it is injected.</p>
@@ -476,21 +501,21 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </dl>
     </div>
 
-    <h2>What the DAC is</h2>
+    <h2 id="what-the-dac-is" data-toc>What the DAC is</h2>
     <p><span class="ev ev-est">Established clinical use</span> The drug affinity complex is a maleimidopropionic acid group attached to the peptide. Maleimide reacts with free thiol groups, and the most abundant free thiol in blood is the cysteine-34 residue on serum albumin. So the peptide forms a covalent bond with albumin in circulation and travels as part of it: protected from enzymatic degradation, too large to be filtered by the kidney, and released slowly. The app models the result at a week-long half-life against the unmodified peptide&rsquo;s thirty minutes.</p>
     <p>That is the same strategic idea behind the fatty-acid chains on semaglutide and tirzepatide, executed with a covalent bond rather than a reversible one. <a href="/compounds/cjc-1295/">The non-DAC page</a> covers the naming confusion this creates: what most vendors sell as "CJC-1295 without DAC" is modified GRF(1-29), a different compound entirely, and the two are dosed nothing alike.</p>
 
-    <h2>Sustained elevation is a different intervention from a bigger pulse</h2>
+    <h2 id="sustained-elevation-is-a-different-intervention-from-a-bigge" data-toc>Sustained elevation is a different intervention from a bigger pulse</h2>
     <p>Growth hormone is normally released in discrete bursts, largely during slow-wave sleep, against a suppressive background of somatostatin. A short-acting GHRH analogue amplifies a burst when the pituitary is ready to produce one. <span class="ev ev-off">Off-label or community practice</span> A week-long analogue instead holds the releasing signal up continuously, which produces what practitioners call a GH bleed &mdash; a raised baseline rather than a taller peak.</p>
     <p>Whether that matters is a genuine open question rather than a settled preference. The argument that it does rests on the observation that pulsatility appears to matter to how tissues respond to growth hormone, which is established in physiology; the argument that it does not is that IGF-1 rises either way and IGF-1 is what mediates most of the downstream effect. Nobody has run the trial that would separate them in this population.</p>
     <p>Two consequences are less speculative. Receptor desensitisation is a recognised risk with continuous agonism at any receptor, and the app&rsquo;s own drawbacks list flags faster tachyphylaxis here than with the pulsatile version. And water retention is reported more often, which is what a sustained rather than intermittent GH elevation would predict.</p>
 
-    <h2>What to measure, and what nobody has measured</h2>
+    <h2 id="what-to-measure-and-what-nobody-has-measured" data-toc>What to measure, and what nobody has measured</h2>
     <p>IGF-1 is the marker, for the same reason it is on every page in this class: a random serum growth hormone reports where in a pulse the needle went. With a week-long compound the level plateaus over roughly five weeks, so an IGF-1 drawn at two weeks is measuring something still climbing. The <a href="/markers/igf-1/">IGF-1 page</a> covers why the reference interval is age-dependent. Fasting glucose sits beside it because raising growth hormone reduces insulin sensitivity.</p>
     <p><span class="ev ev-theo">Animal-only or theoretical</span> There is no approved product and no controlled trial of this compound for the uses it is put to. Identity, purity and concentration rest entirely with whoever made the vial, and for a molecule whose entire function depends on an intact reactive maleimide group, manufacturing quality is not a peripheral concern &mdash; a degraded batch would behave like the short-acting peptide while being dosed like the long one. This site names no vendor and no testing service.</p>
     <p>Anything experienced while using it, and a rising fasting glucose in particular, belongs with a clinician who knows the whole picture rather than being managed against a page.</p>
 
-    <h2>How long one dose lasts</h2>
+    <h2 id="how-long-one-dose-lasts" data-toc>How long one dose lasts</h2>
 
     <figure class="curve">
 <svg viewBox="0 0 720 300" role="img" aria-label="Modelled serum level after a single dose of CJC-1295 with DAC: rising to a peak at 12 h and falling to half the peak roughly one half-life (7 days) after that, shown as a percentage of the peak." xmlns="http://www.w3.org/2000/svg">
@@ -513,7 +538,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       steady-state calculator</a>, which runs the same function against whatever cadence you
       type.</p>
 
-    <h2>The dosing rows the app records</h2>
+    <h2 id="the-dosing-rows-the-app-records" data-toc>The dosing rows the app records</h2>
 
     <p><span class="ev ev-off">Off-label or community practice</span> Reproduced from the app&rsquo;s reference so you can
       see what it holds, not as a recommendation. Which row applies to a particular person, if
@@ -531,7 +556,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </table>
     </div>
 
-    <h2>What the app monitors alongside it</h2>
+    <h2 id="what-the-app-monitors-alongside-it" data-toc>What the app monitors alongside it</h2>
 
     <p>The panel below is the app&rsquo;s own monitoring note for CJC-1295 with DAC,
       verbatim. The analytes in it that have a page here are linked; those pages cover what each one measures, which assay produced it and how to read a trend.</p>
@@ -547,7 +572,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <li><a href="/markers/hba1c-and-fasting-glucose/">HbA1c and fasting glucose</a></li>
     </ul>
 
-    <h2>Drawbacks and risks the app records</h2>
+    <h2 id="drawbacks-and-risks-the-app-records" data-toc>Drawbacks and risks the app records</h2>
 
     <p>From the app&rsquo;s own entry. The first three all follow from the same property — continuous rather than pulsatile signalling — which is the thing the DAC buys and costs.</p>
 
@@ -567,7 +592,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       weigh it against your history, your other medications and your bloodwork.</p>
     </div>
 
-    <h2>Interaction rules that name CJC-1295 with DAC</h2>
+    <h2 id="interaction-rules-that-name-cjc-1295-with-dac" data-toc>Interaction rules that name CJC-1295 with DAC</h2>
 
     <p>From the app&rsquo;s interaction data, filtered so no rule naming a compound this
       site does not publish appears. Not exhaustive, and not a safety clearance: a combination
@@ -583,7 +608,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </div>
     </div>
 
-    <h2>Questions people actually ask</h2>
+    <h2 id="questions-people-actually-ask" data-toc>Questions people actually ask</h2>
 
     <h3>Is this the same as CJC-1295 without DAC?</h3>
     <p>No, and the naming is the single most common confusion in this family. Without the DAC the
@@ -603,7 +628,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
          continuously produces more total exposure than one that raises a pulse. That is the trade the
          weekly schedule buys.</p>
 
-    <h2>Where the load-bearing numbers come from</h2>
+    <h2 id="where-the-load-bearing-numbers-come-from" data-toc>Where the load-bearing numbers come from</h2>
 
     <p>Named rather than linked. Publisher URLs move, and a citation that resolves to a
       404 two years from now is worse than one you can search for by name &mdash; every entry
@@ -624,6 +649,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <a href="/app?utm_source=tools&amp;utm_medium=web&amp;utm_campaign=compound-cjc-1295-with-dac"
          id="tl-cta" data-campaign="compound-cjc-1295-with-dac">Save this dose to your log</a>
     </div><!--/tl:c-->
+</div><aside class="ref-side" aria-label="On this page and related"><div class="shared"><nav class="ref-box ref-toc" aria-label="On this page"><p class="ref-label">On this page</p><ul><li><a href="#what-the-dac-is">What the DAC is</a></li><li><a href="#sustained-elevation-is-a-different-intervention-from-a-bigge">Sustained elevation is a different intervention from a bigger pulse</a></li><li><a href="#what-to-measure-and-what-nobody-has-measured">What to measure, and what nobody has measured</a></li><li><a href="#how-long-one-dose-lasts">How long one dose lasts</a></li><li><a href="#the-dosing-rows-the-app-records">The dosing rows the app records</a></li><li><a href="#what-the-app-monitors-alongside-it">What the app monitors alongside it</a></li><li><a href="#drawbacks-and-risks-the-app-records">Drawbacks and risks the app records</a></li><li><a href="#interaction-rules-that-name-cjc-1295-with-dac">Interaction rules that name CJC-1295 with DAC</a></li><li><a href="#questions-people-actually-ask">Questions people actually ask</a></li><li><a href="#where-the-load-bearing-numbers-come-from">Where the load-bearing numbers come from</a></li></ul></nav><div class="ref-box ref-track"><p class="ref-track-h">Track it in TherapyLog</p><p>Log doses and sites, see the estimated level, and check it against your stack.</p><a class="ref-btn" href="/app">Open the app</a></div><div class="ref-related"><p class="ref-label">Related tools</p><ul><li><a href="/tools/half-life-calculator/">Half-life and steady-state calculator</a></li><li><a href="/tools/stack-checker/">Combination checker</a></li></ul></div></div></aside></div>
     <div class="byline">
       <p><strong>Built by Joel Gonzales, founder of TherapyLog.</strong> Not a clinician.
       Last reviewed 8 September 2026. The calculator on this page runs the same code as the app;

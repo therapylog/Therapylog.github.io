@@ -425,6 +425,30 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
 /* The share card (?og=1) in the one face. */
 .og h2{font-family:var(--font-ui);font-weight:500;font-size:58px;letter-spacing:-0.03em;line-height:1.08}
 .og-kicker{font-weight:500;letter-spacing:0.08em}
+
+/* W3: an article page's column and its sidebar. Below 960 the sidebar goes:
+   the page's own call to open the app stays in the article. */
+main.wrap>.ref-grid{max-width:none;display:grid;grid-template-columns:minmax(0,720px) minmax(260px,300px);gap:56px;align-items:start}
+.ref-main{min-width:0}
+.ref-main>*{max-width:720px}
+.ref-side{position:sticky;top:24px;display:flex;flex-direction:column;gap:14px;font-size:14.5px;line-height:1.5}
+.ref-side .shared{display:flex;flex-direction:column;gap:14px}
+.ref-box{padding:16px 18px;border-radius:var(--radius-lg);background:var(--color-surface);border:1px solid var(--color-divider)}
+.ref-label{font-size:13px;font-weight:500;color:var(--color-accent-300);margin:0 0 8px}
+.ref-toc ul,.ref-related ul{list-style:none;margin:0;padding:0}
+.ref-toc li{margin:0}
+.ref-toc a{display:block;padding:6px 0;color:var(--color-text);text-decoration:none;font-size:14px;line-height:1.4}
+.ref-toc a:hover{color:var(--color-accent)}
+.ref-track{border-color:color-mix(in srgb,var(--color-accent) 40%,transparent)}
+.ref-track-h{font-size:17px;font-weight:500;color:var(--color-text);margin:0 0 6px}
+.ref-track p{font-size:14px;color:var(--text2);margin:0 0 14px}
+.ref-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-accent);color:var(--color-accent);font-weight:500;text-decoration:none}
+.ref-btn:hover{background:color-mix(in srgb,var(--color-accent) 12%,transparent);text-decoration:none}
+.ref-related{padding:2px 4px}
+.ref-related a{display:block;padding:5px 0;color:var(--color-text);text-decoration:none}
+.ref-related a:hover{color:var(--color-accent)}
+h2[data-toc]{scroll-margin-top:16px}
+@media (max-width:960px){main.wrap>.ref-grid{display:block}.ref-side{display:none}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script></head>
 <body>
@@ -441,6 +465,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
   </div></header>
   <main class="wrap">
     <div class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/compounds/">Compounds</a> &rsaquo; Metformin</div>
+<div class="ref-grid"><div class="ref-main">
 <!--tl:c-->    <h1>Metformin: how it works, why the longevity interest, and what it depletes</h1>
 
     <p class="lede">Sixty years of use, one of the best-characterised safety profiles in medicine, and a second life as a longevity candidate on evidence that is thinner than its reputation suggests. What it does, and the two monitoring items that are genuinely non-optional.</p>
@@ -462,22 +487,22 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </dl>
     </div>
 
-    <h2>What it does, and where it does it</h2>
+    <h2 id="what-it-does-and-where-it-does-it" data-toc>What it does, and where it does it</h2>
     <p><span class="ev ev-est">Established clinical use</span> Metformin's dominant effect is on the liver: it suppresses hepatic gluconeogenesis, which is the process that keeps blood glucose up between meals and which runs inappropriately high in type 2 diabetes. It does this largely without stimulating insulin secretion, which is why it does not cause hypoglycaemia on its own. Secondary effects include improved peripheral insulin sensitivity and altered gut glucose handling &mdash; the gut contribution is larger than was appreciated for decades and is part of why the extended-release formulation works despite lower peak concentrations.</p>
     <p>The mechanism at the molecular level is usually given as AMPK activation, and that is part of it, but the fuller account is inhibition of mitochondrial complex I, which raises the cell's AMP-to-ATP ratio and activates AMPK as a consequence. AMPK-independent effects on hepatic glucose production have also been demonstrated. The short version &mdash; "it activates AMPK" &mdash; is the one that circulates, and it is a simplification of an incompletely settled question.</p>
     <p>Its half-life is short: the app models six hours, with the peak about two and a half hours after an immediate-release dose. That is why it is taken with meals two or three times a day in the immediate-release form, and why the extended-release version exists at all.</p>
 
-    <h2>The longevity case, stated accurately</h2>
+    <h2 id="the-longevity-case-stated-accurately" data-toc>The longevity case, stated accurately</h2>
     <p><span class="ev ev-off">Off-label or community practice</span> The interest comes from observational work: cohorts of people with diabetes taking metformin appeared to have mortality closer to non-diabetic controls than to diabetic controls on other treatments. That is a striking observation and it is also the kind of comparison most vulnerable to confounding, because metformin is prescribed to people at an earlier and healthier stage of disease than the drugs it was compared against.</p>
     <p><span class="ev ev-theo">Animal-only or theoretical</span> The TAME trial was designed to test the question directly in people without diabetes, with agreement from the FDA on a composite ageing-related endpoint &mdash; a regulatory first that is often mis-reported as approval of an indication. Its funding history has been difficult and it has not reported. Until it does, the honest summary is that metformin's longevity case rests on animal data, mechanism and confounded observational comparisons, which is a reasonable basis for interest and not a basis for confidence.</p>
     <p><span class="ev ev-theo">Animal-only or theoretical</span> The exercise question cuts the other way and deserves mention. Several controlled trials have found that metformin blunts some of the adaptations to resistance and aerobic training in older adults; others have not. The finding is unresolved rather than established, and it is directly relevant to anyone taking it alongside a training programme.</p>
 
-    <h2>The two things that are not optional</h2>
+    <h2 id="the-two-things-that-are-not-optional" data-toc>The two things that are not optional</h2>
     <p>Vitamin B12 depletion is real, dose-related and cumulative over years, and it can present as a peripheral neuropathy that is easy to attribute to diabetes itself. <span class="ev ev-est">Established clinical use</span> Periodic B12 measurement is standard in the guidance for long-term use, and the app records it on the monitoring panel for exactly this reason. It is the single most commonly skipped item on a metformin panel.</p>
     <p>Renal function is the other. Metformin is cleared by the kidney and does not undergo hepatic metabolism, so impaired clearance raises the level. Lactic acidosis &mdash; the serious adverse effect &mdash; is rare, and it is overwhelmingly associated with significant renal impairment, acute illness or contrast procedures rather than with ordinary use. This is why eGFR appears on the panel and why prescribing information carries thresholds below which it is reduced or stopped.</p>
     <p>Gastrointestinal intolerance is the common reason people stop, and it is substantially formulation-dependent: the extended-release form is better tolerated at the same daily amount. Any of this that you are experiencing belongs with the clinician who prescribes it &mdash; the dose, the formulation and the decision to continue are all theirs to make with your kidney function in front of them.</p>
 
-    <h2>How long one dose lasts</h2>
+    <h2 id="how-long-one-dose-lasts" data-toc>How long one dose lasts</h2>
 
     <figure class="curve">
 <svg viewBox="0 0 720 300" role="img" aria-label="Modelled serum level after a single dose of Metformin: rising to a peak at 2.5 h and falling to half the peak roughly one half-life (6 h) after that, shown as a percentage of the peak." xmlns="http://www.w3.org/2000/svg">
@@ -500,7 +525,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       steady-state calculator</a>, which runs the same function against whatever cadence you
       type.</p>
 
-    <h2>The dosing rows the app records</h2>
+    <h2 id="the-dosing-rows-the-app-records" data-toc>The dosing rows the app records</h2>
 
     <p><span class="ev ev-est">Established clinical use</span> Reproduced from the app&rsquo;s reference so you can
       see what it holds, not as a recommendation. Which row applies to a particular person, if
@@ -518,7 +543,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </table>
     </div>
 
-    <h2>What the app monitors alongside it</h2>
+    <h2 id="what-the-app-monitors-alongside-it" data-toc>What the app monitors alongside it</h2>
 
     <p>The panel below is the app&rsquo;s own monitoring note for Metformin,
       verbatim. The analytes in it that have a page here are linked; those pages cover what each one measures, which assay produced it and how to read a trend.</p>
@@ -534,7 +559,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <li><a href="/markers/hba1c-and-fasting-glucose/">HbA1c and fasting glucose</a></li>
     </ul>
 
-    <h2>Drawbacks and risks the app records</h2>
+    <h2 id="drawbacks-and-risks-the-app-records" data-toc>Drawbacks and risks the app records</h2>
 
     <p>From the app's own entry, and unusually well-founded for a compound page: metformin has been prescribed at scale for six decades, so its drawback list is drawn from evidence rather than from case reports.</p>
 
@@ -554,7 +579,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       weigh it against your history, your other medications and your bloodwork.</p>
     </div>
 
-    <h2>Interaction rules that name Metformin</h2>
+    <h2 id="interaction-rules-that-name-metformin" data-toc>Interaction rules that name Metformin</h2>
 
     <p>From the app&rsquo;s interaction data, filtered so no rule naming a compound this
       site does not publish appears. Not exhaustive, and not a safety clearance: a combination
@@ -594,7 +619,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </div>
     </div>
 
-    <h2>Questions people actually ask</h2>
+    <h2 id="questions-people-actually-ask" data-toc>Questions people actually ask</h2>
 
     <h3>Does metformin work in people without diabetes?</h3>
     <p>It lowers hepatic glucose output regardless, and it produces modest improvements in
@@ -618,7 +643,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
          normal B12 with a rising methylmalonic acid is the early picture and a supplement taken
          blindly hides it. Either way this is a conversation with the prescriber.</p>
 
-    <h2>Where the load-bearing numbers come from</h2>
+    <h2 id="where-the-load-bearing-numbers-come-from" data-toc>Where the load-bearing numbers come from</h2>
 
     <p>Named rather than linked. Publisher URLs move, and a citation that resolves to a
       404 two years from now is worse than one you can search for by name &mdash; every entry
@@ -639,6 +664,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <a href="/app?utm_source=tools&amp;utm_medium=web&amp;utm_campaign=compound-metformin"
          id="tl-cta" data-campaign="compound-metformin">Save this dose to your log</a>
     </div><!--/tl:c-->
+</div><aside class="ref-side" aria-label="On this page and related"><div class="shared"><nav class="ref-box ref-toc" aria-label="On this page"><p class="ref-label">On this page</p><ul><li><a href="#what-it-does-and-where-it-does-it">What it does, and where it does it</a></li><li><a href="#the-longevity-case-stated-accurately">The longevity case, stated accurately</a></li><li><a href="#the-two-things-that-are-not-optional">The two things that are not optional</a></li><li><a href="#how-long-one-dose-lasts">How long one dose lasts</a></li><li><a href="#the-dosing-rows-the-app-records">The dosing rows the app records</a></li><li><a href="#what-the-app-monitors-alongside-it">What the app monitors alongside it</a></li><li><a href="#drawbacks-and-risks-the-app-records">Drawbacks and risks the app records</a></li><li><a href="#interaction-rules-that-name-metformin">Interaction rules that name Metformin</a></li><li><a href="#questions-people-actually-ask">Questions people actually ask</a></li><li><a href="#where-the-load-bearing-numbers-come-from">Where the load-bearing numbers come from</a></li></ul></nav><div class="ref-box ref-track"><p class="ref-track-h">Track it in TherapyLog</p><p>Log doses and sites, see the estimated level, and check it against your stack.</p><a class="ref-btn" href="/app">Open the app</a></div><div class="ref-related"><p class="ref-label">Related tools</p><ul><li><a href="/tools/half-life-calculator/">Half-life and steady-state calculator</a></li><li><a href="/tools/stack-checker/">Combination checker</a></li></ul></div></div></aside></div>
     <div class="byline">
       <p><strong>Built by Joel Gonzales, founder of TherapyLog.</strong> Not a clinician.
       Last reviewed 8 September 2026. The calculator on this page runs the same code as the app;

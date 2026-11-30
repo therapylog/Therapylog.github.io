@@ -425,6 +425,30 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
 /* The share card (?og=1) in the one face. */
 .og h2{font-family:var(--font-ui);font-weight:500;font-size:58px;letter-spacing:-0.03em;line-height:1.08}
 .og-kicker{font-weight:500;letter-spacing:0.08em}
+
+/* W3: an article page's column and its sidebar. Below 960 the sidebar goes:
+   the page's own call to open the app stays in the article. */
+main.wrap>.ref-grid{max-width:none;display:grid;grid-template-columns:minmax(0,720px) minmax(260px,300px);gap:56px;align-items:start}
+.ref-main{min-width:0}
+.ref-main>*{max-width:720px}
+.ref-side{position:sticky;top:24px;display:flex;flex-direction:column;gap:14px;font-size:14.5px;line-height:1.5}
+.ref-side .shared{display:flex;flex-direction:column;gap:14px}
+.ref-box{padding:16px 18px;border-radius:var(--radius-lg);background:var(--color-surface);border:1px solid var(--color-divider)}
+.ref-label{font-size:13px;font-weight:500;color:var(--color-accent-300);margin:0 0 8px}
+.ref-toc ul,.ref-related ul{list-style:none;margin:0;padding:0}
+.ref-toc li{margin:0}
+.ref-toc a{display:block;padding:6px 0;color:var(--color-text);text-decoration:none;font-size:14px;line-height:1.4}
+.ref-toc a:hover{color:var(--color-accent)}
+.ref-track{border-color:color-mix(in srgb,var(--color-accent) 40%,transparent)}
+.ref-track-h{font-size:17px;font-weight:500;color:var(--color-text);margin:0 0 6px}
+.ref-track p{font-size:14px;color:var(--text2);margin:0 0 14px}
+.ref-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-accent);color:var(--color-accent);font-weight:500;text-decoration:none}
+.ref-btn:hover{background:color-mix(in srgb,var(--color-accent) 12%,transparent);text-decoration:none}
+.ref-related{padding:2px 4px}
+.ref-related a{display:block;padding:5px 0;color:var(--color-text);text-decoration:none}
+.ref-related a:hover{color:var(--color-accent)}
+h2[data-toc]{scroll-margin-top:16px}
+@media (max-width:960px){main.wrap>.ref-grid{display:block}.ref-side{display:none}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script></head>
 <body>
@@ -441,6 +465,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
   </div></header>
   <main class="wrap">
     <div class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/markers/">Lab markers</a> &rsaquo; Bloodwork checklist</div>
+<div class="ref-grid"><div class="ref-main">
 <!--tl:c-->    <h1>The bloodwork checklist: which markers, which assay, when to draw</h1>
 
     <p class="lede">Ordering the right markers is the easy half. The half that decides whether
@@ -449,7 +474,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
 
     <div class="updated">Last reviewed: 8 September 2026</div>
 
-    <h2>Why a checklist rather than a panel</h2>
+    <h2 id="why-a-checklist-rather-than-a-panel" data-toc>Why a checklist rather than a panel</h2>
 
     <p>Most bloodwork advice for this audience is a list of marker names. A list of names is
     not enough, and the reason is that several of the most-ordered markers here can be measured in
@@ -465,7 +490,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
     value for that reason, and the tables below are its own rules, published rather than
     described.</p>
 
-    <h2>Markers where you have to specify the assay</h2>
+    <h2 id="markers-where-you-have-to-specify-the-assay" data-toc>Markers where you have to specify the assay</h2>
 
     <p>These are the ones where the method changes the answer enough to change what you would
     do about it. Ask for the method by name when you order, and record which you got — a trend
@@ -485,7 +510,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </table>
     </div>
 
-    <h2>Results that need context recorded beside them</h2>
+    <h2 id="results-that-need-context-recorded-beside-them" data-toc>Results that need context recorded beside them</h2>
 
     <p>Each of these is uninterpretable without the second piece of information in the middle
     column, and each of them is routinely reported without it.</p>
@@ -505,7 +530,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </table>
     </div>
 
-    <h2>Values that must never be converted</h2>
+    <h2 id="values-that-must-never-be-converted" data-toc>Values that must never be converted</h2>
 
     <p>Most units convert with a factor. A few do not, and the app refuses those rather than
     approximating them — which is worth knowing, because conversion tables for exactly these
@@ -527,7 +552,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
     varies in size between individuals — so a factor that is right for one person is wrong for
     another. A value converted with a rule of thumb is not a measurement of anything. The <a href="/markers/lipoprotein-a/">Lp(a) page</a> covers what to do instead.</p>
 
-    <h2>When to draw, and how often</h2>
+    <h2 id="when-to-draw-and-how-often" data-toc>When to draw, and how often</h2>
 
     <p>Taken from the monitoring notes on the app's own protocol templates. They are a
     starting point for a conversation with whoever manages your therapy, not a schedule to adopt
@@ -556,7 +581,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
     production after stopping, wait out the ester first, or you are measuring the drug rather
     than yourself. The <a href="/markers/lh-fsh/">LH and FSH page</a> covers that in detail.</p>
 
-    <h2>Every marker the app tracks</h2>
+    <h2 id="every-marker-the-app-tracks" data-toc>Every marker the app tracks</h2>
 
     <p>All 100 of them, by panel group. Linked where a reference page
     exists; the rest are logged, unit-converted and flagged in the app just the same.</p>
@@ -577,7 +602,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
     </ul>
 
     <div class="shared">
-    <h2>Your lab's range wins</h2>
+    <h2 id="your-lab-s-range-wins" data-toc>Your lab's range wins</h2>
     <p>The reference interval printed on your own report is the one that counts, and it is the
     one TherapyLog flags against when your report carries it. That is not deference for its own
     sake: a reference interval belongs to the assay, the instrument and the population the lab
@@ -591,7 +616,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
     chart.</p>
     </div>
 
-    <h2>Questions people actually ask</h2>
+    <h2 id="questions-people-actually-ask" data-toc>Questions people actually ask</h2>
 
     <h3>What is the minimum useful panel on testosterone therapy?</h3>
     <p>The app's own TRT template records total testosterone, free testosterone, estradiol on a
@@ -620,6 +645,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <a href="/app?utm_source=tools&amp;utm_medium=web&amp;utm_campaign=trt-bloodwork-checklist"
          id="tl-cta" data-campaign="trt-bloodwork-checklist">Log your bloodwork</a>
     </div><!--/tl:c-->
+</div><aside class="ref-side" aria-label="On this page and related"><div class="shared"><nav class="ref-box ref-toc" aria-label="On this page"><p class="ref-label">On this page</p><ul><li><a href="#why-a-checklist-rather-than-a-panel">Why a checklist rather than a panel</a></li><li><a href="#markers-where-you-have-to-specify-the-assay">Markers where you have to specify the assay</a></li><li><a href="#results-that-need-context-recorded-beside-them">Results that need context recorded beside them</a></li><li><a href="#values-that-must-never-be-converted">Values that must never be converted</a></li><li><a href="#when-to-draw-and-how-often">When to draw, and how often</a></li><li><a href="#every-marker-the-app-tracks">Every marker the app tracks</a></li><li><a href="#your-lab-s-range-wins">Your lab's range wins</a></li><li><a href="#questions-people-actually-ask">Questions people actually ask</a></li></ul></nav><div class="ref-box ref-track"><p class="ref-track-h">Track it in TherapyLog</p><p>Log your panels and see this marker on its reference band, panel after panel.</p><a class="ref-btn" href="/app">Open the app</a></div></div></aside></div>
     <div class="byline">
       <p><strong>Built by Joel Gonzales, founder of TherapyLog.</strong> Not a clinician.
       Last reviewed 8 September 2026. The calculator on this page runs the same code as the app;

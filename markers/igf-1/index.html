@@ -425,6 +425,30 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
 /* The share card (?og=1) in the one face. */
 .og h2{font-family:var(--font-ui);font-weight:500;font-size:58px;letter-spacing:-0.03em;line-height:1.08}
 .og-kicker{font-weight:500;letter-spacing:0.08em}
+
+/* W3: an article page's column and its sidebar. Below 960 the sidebar goes:
+   the page's own call to open the app stays in the article. */
+main.wrap>.ref-grid{max-width:none;display:grid;grid-template-columns:minmax(0,720px) minmax(260px,300px);gap:56px;align-items:start}
+.ref-main{min-width:0}
+.ref-main>*{max-width:720px}
+.ref-side{position:sticky;top:24px;display:flex;flex-direction:column;gap:14px;font-size:14.5px;line-height:1.5}
+.ref-side .shared{display:flex;flex-direction:column;gap:14px}
+.ref-box{padding:16px 18px;border-radius:var(--radius-lg);background:var(--color-surface);border:1px solid var(--color-divider)}
+.ref-label{font-size:13px;font-weight:500;color:var(--color-accent-300);margin:0 0 8px}
+.ref-toc ul,.ref-related ul{list-style:none;margin:0;padding:0}
+.ref-toc li{margin:0}
+.ref-toc a{display:block;padding:6px 0;color:var(--color-text);text-decoration:none;font-size:14px;line-height:1.4}
+.ref-toc a:hover{color:var(--color-accent)}
+.ref-track{border-color:color-mix(in srgb,var(--color-accent) 40%,transparent)}
+.ref-track-h{font-size:17px;font-weight:500;color:var(--color-text);margin:0 0 6px}
+.ref-track p{font-size:14px;color:var(--text2);margin:0 0 14px}
+.ref-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-accent);color:var(--color-accent);font-weight:500;text-decoration:none}
+.ref-btn:hover{background:color-mix(in srgb,var(--color-accent) 12%,transparent);text-decoration:none}
+.ref-related{padding:2px 4px}
+.ref-related a{display:block;padding:5px 0;color:var(--color-text);text-decoration:none}
+.ref-related a:hover{color:var(--color-accent)}
+h2[data-toc]{scroll-margin-top:16px}
+@media (max-width:960px){main.wrap>.ref-grid{display:block}.ref-side{display:none}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script></head>
 <body>
@@ -441,26 +465,27 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
   </div></header>
   <main class="wrap">
     <div class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/markers/">Lab markers</a> &rsaquo; IGF-1</div>
+<div class="ref-grid"><div class="ref-main">
 <!--tl:c-->    <h1>IGF-1: why the range is age-banded, and what secretagogues do to it</h1>
 
     <p class="lede">IGF-1 is the marker people use to tell whether a growth hormone secretagogue is doing anything. It is also the marker most often quoted without the one piece of context it cannot be interpreted without: how old the person is.</p>
 
     <div class="updated">Last reviewed: 8 September 2026</div>
 
-    <h2>What IGF-1 measures, and why it is used instead of GH</h2>
+    <h2 id="what-igf-1-measures-and-why-it-is-used-instead-of-gh" data-toc>What IGF-1 measures, and why it is used instead of GH</h2>
     <p>Growth hormone is secreted in pulses, mostly at night, and a random GH measurement is close to meaningless as a result. IGF-1 is produced largely by the liver in response to that GH exposure, circulates bound to binding proteins with a much longer half-life, and is therefore stable enough across a day to be measured once and interpreted.</p>
     <p>That is the whole reason IGF-1 is the standard proxy: it integrates GH exposure over time instead of sampling a pulse. IGFBP-3, the main binding protein, is sometimes measured alongside it and moves in the same direction.</p>
 
-    <h2>The age problem</h2>
+    <h2 id="the-age-problem" data-toc>The age problem</h2>
     <p><span class="ev ev-est">Established clinical use</span> IGF-1 peaks in adolescence and declines continuously through adult life.<sup class="cite"><a href="#src-1">1</a></sup> A value of 200 ng/mL is unremarkable at twenty-five and high at sixty-five. This is not a minor adjustment: published adult reference intervals run roughly 114–400 ng/mL in the 25–39 band and roughly 70–290 ng/mL over 54.<sup class="cite"><a href="#src-1">1</a></sup></p>
     <p>That is why the registry marks age as context this marker <em>requires</em> rather than as a nicety, and why a raw IGF-1 quoted with no age attached — as they almost always are in forum posts — cannot be interpreted. Many labs report a Z-score or standard deviation score against an age- and sex-adjusted median for exactly this reason, and where you have one it is more informative than the raw number.</p>
     <p><span class="ev ev-off">Off-label or community practice</span> The generic band in the fact box is a broad adult default. It is a fallback for when your report did not carry an age-adjusted interval, and it is weaker than the one your lab printed, which is built for your age band.</p>
 
-    <h2>Assay standardisation, which is not settled</h2>
+    <h2 id="assay-standardisation-which-is-not-settled" data-toc>Assay standardisation, which is not settled</h2>
     <p><span class="ev ev-est">Established clinical use</span> IGF-1 assays have historically disagreed with each other enough to matter. Calibration against the WHO reference standard has been recommended, and assays conforming to that recommendation have been validated against large multicentre cohorts.<sup class="cite"><a href="#src-1">1</a></sup><sup class="cite"><a href="#src-2">2</a></sup> Not every assay in use is calibrated the same way, and studies comparing two modern immunoassays in the same cohort still find differences worth knowing about.<sup class="cite"><a href="#src-2">2</a></sup></p>
     <p>The practical consequence is the same as for every other marker on this site: a trend across two laboratories is partly a comparison of two assays. Stay with one lab if you are watching a number move.</p>
 
-    <h2>What secretagogues do to it</h2>
+    <h2 id="what-secretagogues-do-to-it" data-toc>What secretagogues do to it</h2>
     <div class="sfx">
       <h3>GH secretagogue effects</h3>
       <p><strong>What drives it:</strong> MK-677, GHRP-2/6, ipamorelin, CJC — water retention and blood-sugar drift come with the territory.</p>
@@ -475,7 +500,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
     <p>The number worth watching alongside it is fasting glucose, and the reason is mechanistic rather than theoretical: growth hormone antagonises insulin. A rising IGF-1 with a drifting fasting glucose is the trade, and the app's own guidance is that a rising fasting glucose on a secretagogue is the signal to reconsider the dose. The <a href="/markers/hba1c-and-fasting-glucose/">HbA1c and fasting glucose page</a> covers what to watch and how often.</p>
     <p>How high is too high is not a question with a clean published answer for people using these compounds off-label, because the trials that would establish it have not been done. What is documented is what sustained GH excess does over years in acromegaly, which is the reason the ceiling is worth taking seriously rather than treating a high-normal IGF-1 as a target. That is a discussion for a doctor, with an age-adjusted result in front of you.</p>
 
-    <h2>What the app records for this marker</h2>
+    <h2 id="what-the-app-records-for-this-marker" data-toc>What the app records for this marker</h2>
 
     <div class="facts">
       <dl>
@@ -506,7 +531,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
     </div>
 
     <div class="shared">
-    <h2>Your lab's range wins</h2>
+    <h2 id="your-lab-s-range-wins" data-toc>Your lab's range wins</h2>
     <p>The reference interval printed on your own report is the one that counts, and it is the
     one TherapyLog flags against when your report carries it. That is not deference for its own
     sake: a reference interval belongs to the assay, the instrument and the population the lab
@@ -520,7 +545,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
     chart.</p>
     </div>
 
-    <h2>Compounds whose monitoring panel includes this marker</h2>
+    <h2 id="compounds-whose-monitoring-panel-includes-this-marker" data-toc>Compounds whose monitoring panel includes this marker</h2>
 
     <p>Generated by matching this marker's own aliases against the monitoring note on every
       compound in the app's reference, so the list is the app's, not an author's.</p>
@@ -540,7 +565,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <li>CJC-1295 with DAC <span class="src">IGF-1 every 6-8 weeks, fasting glucose, water retention assessment.</span></li>
     </ul>
 
-    <h2>Questions people actually ask</h2>
+    <h2 id="questions-people-actually-ask" data-toc>Questions people actually ask</h2>
 
     <h3>What IGF-1 should I be aiming for?</h3>
     <p>This page will not give you a target, because one does not exist for off-label use. The
@@ -557,7 +582,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
           roughly how many standard deviations you sit from the median for your age and sex. If your
           report gives one, prefer it to comparing a raw number against a generic adult band.</p>
 
-    <h2>Sources</h2>
+    <h2 id="sources" data-toc>Sources</h2>
 
     <p>Every claim above that is not a definition is either labelled by evidence tier or
     carries a numbered reference to one of these.</p>
@@ -582,6 +607,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <a href="/app?utm_source=tools&amp;utm_medium=web&amp;utm_campaign=igf-1"
          id="tl-cta" data-campaign="igf-1">Log your bloodwork</a>
     </div><!--/tl:c-->
+</div><aside class="ref-side" aria-label="On this page and related"><div class="shared"><nav class="ref-box ref-toc" aria-label="On this page"><p class="ref-label">On this page</p><ul><li><a href="#what-igf-1-measures-and-why-it-is-used-instead-of-gh">What IGF-1 measures, and why it is used instead of GH</a></li><li><a href="#the-age-problem">The age problem</a></li><li><a href="#assay-standardisation-which-is-not-settled">Assay standardisation, which is not settled</a></li><li><a href="#what-secretagogues-do-to-it">What secretagogues do to it</a></li><li><a href="#what-the-app-records-for-this-marker">What the app records for this marker</a></li><li><a href="#your-lab-s-range-wins">Your lab's range wins</a></li><li><a href="#compounds-whose-monitoring-panel-includes-this-marker">Compounds whose monitoring panel includes this marker</a></li><li><a href="#questions-people-actually-ask">Questions people actually ask</a></li><li><a href="#sources">Sources</a></li></ul></nav><div class="ref-box ref-track"><p class="ref-track-h">Track it in TherapyLog</p><p>Log your panels and see this marker on its reference band, panel after panel.</p><a class="ref-btn" href="/app">Open the app</a></div><div class="ref-related"><p class="ref-label">Related tools</p><ul><li><a href="/tools/half-life/cjc-1295/">CJC-1295</a></li><li><a href="/tools/half-life/ipamorelin/">Ipamorelin</a></li><li><a href="/tools/half-life/sermorelin/">Sermorelin</a></li></ul></div></div></aside></div>
     <div class="byline">
       <p><strong>Built by Joel Gonzales, founder of TherapyLog.</strong> Not a clinician.
       Last reviewed 8 September 2026. The calculator on this page runs the same code as the app;

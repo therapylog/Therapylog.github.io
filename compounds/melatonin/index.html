@@ -425,6 +425,30 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
 /* The share card (?og=1) in the one face. */
 .og h2{font-family:var(--font-ui);font-weight:500;font-size:58px;letter-spacing:-0.03em;line-height:1.08}
 .og-kicker{font-weight:500;letter-spacing:0.08em}
+
+/* W3: an article page's column and its sidebar. Below 960 the sidebar goes:
+   the page's own call to open the app stays in the article. */
+main.wrap>.ref-grid{max-width:none;display:grid;grid-template-columns:minmax(0,720px) minmax(260px,300px);gap:56px;align-items:start}
+.ref-main{min-width:0}
+.ref-main>*{max-width:720px}
+.ref-side{position:sticky;top:24px;display:flex;flex-direction:column;gap:14px;font-size:14.5px;line-height:1.5}
+.ref-side .shared{display:flex;flex-direction:column;gap:14px}
+.ref-box{padding:16px 18px;border-radius:var(--radius-lg);background:var(--color-surface);border:1px solid var(--color-divider)}
+.ref-label{font-size:13px;font-weight:500;color:var(--color-accent-300);margin:0 0 8px}
+.ref-toc ul,.ref-related ul{list-style:none;margin:0;padding:0}
+.ref-toc li{margin:0}
+.ref-toc a{display:block;padding:6px 0;color:var(--color-text);text-decoration:none;font-size:14px;line-height:1.4}
+.ref-toc a:hover{color:var(--color-accent)}
+.ref-track{border-color:color-mix(in srgb,var(--color-accent) 40%,transparent)}
+.ref-track-h{font-size:17px;font-weight:500;color:var(--color-text);margin:0 0 6px}
+.ref-track p{font-size:14px;color:var(--text2);margin:0 0 14px}
+.ref-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-accent);color:var(--color-accent);font-weight:500;text-decoration:none}
+.ref-btn:hover{background:color-mix(in srgb,var(--color-accent) 12%,transparent);text-decoration:none}
+.ref-related{padding:2px 4px}
+.ref-related a{display:block;padding:5px 0;color:var(--color-text);text-decoration:none}
+.ref-related a:hover{color:var(--color-accent)}
+h2[data-toc]{scroll-margin-top:16px}
+@media (max-width:960px){main.wrap>.ref-grid{display:block}.ref-side{display:none}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script></head>
 <body>
@@ -441,6 +465,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
   </div></header>
   <main class="wrap">
     <div class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/compounds/">Compounds</a> &rsaquo; Melatonin (Therapeutic)</div>
+<div class="ref-grid"><div class="ref-main">
 <!--tl:c-->    <h1>Melatonin: a timing signal that gets used as a sedative, at doses far above what it needs</h1>
 
     <p class="lede">The most commonly misused compound in this reference, and the misuse is a dosing error rather than a safety one. It is a circadian signal, and most people take ten to a hundred times more of it than the signal requires.</p>
@@ -455,22 +480,22 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </dl>
     </div>
 
-    <h2>A clock signal, not a sleeping tablet</h2>
+    <h2 id="a-clock-signal-not-a-sleeping-tablet" data-toc>A clock signal, not a sleeping tablet</h2>
     <p><span class="ev ev-est">Established clinical use</span> Melatonin is secreted by the pineal gland as darkness falls and acts on receptors in the suprachiasmatic nucleus &mdash; the body clock. Its physiological job is to tell the system what time it is, not to induce unconsciousness. That distinction predicts almost everything about how it behaves: it shifts the timing of sleep reliably, and it produces sedation weakly.</p>
     <p><span class="ev ev-est">Established clinical use</span> The dose that saturates those receptors is small. Physiological nocturnal concentrations are reproduced by roughly 0.3 mg, and studies comparing doses for sleep onset have generally not found more to be better &mdash; higher amounts produce concentrations far above anything the body makes, sustained into the morning, which is where next-day grogginess comes from. The app&rsquo;s own sleep row says 0.3 to 1 mg and explicitly advises against going higher for sleep, which is correct and unusual advice to find on a supplement.</p>
     <p>Timing matters more than amount for the circadian use. Taken several hours before the desired sleep time it advances the clock; taken in the early morning it delays it. For jet lag and for delayed sleep phase, that is the mechanism doing the work, and getting the timing wrong can move the clock in the wrong direction.</p>
 
-    <h2>The high-dose protocols, and where they come from</h2>
+    <h2 id="the-high-dose-protocols-and-where-they-come-from" data-toc>The high-dose protocols, and where they come from</h2>
     <p><span class="ev ev-theo">Animal-only or theoretical</span> The app records therapeutic rows an order of magnitude higher, and those come from a different literature: melatonin as an antioxidant and mitochondrial protectant, and from oncology, where high-dose melatonin has been studied as an adjunct alongside conventional treatment. Some of that work reports benefit and much of it is small and open-label.</p>
     <p>Two things follow. Those amounts are not for sleep &mdash; they are worse for sleep than the small ones &mdash; and the population they were studied in is people with cancer receiving treatment, which is not the population reading this page. Extrapolating an oncology adjunct dose into a longevity supplement is exactly the move this site keeps flagging.</p>
     <p>Melatonin is a hormone, which the app&rsquo;s own regulatory string says. Long-term high-dose use has not been characterised for its effects on the reproductive axis in adults, and the app puts reproductive hormones on the monitoring list for that reason &mdash; theoretical rather than demonstrated, and a reasonable thing to have measured rather than assumed.</p>
 
-    <h2>Practical points</h2>
+    <h2 id="practical-points" data-toc>Practical points</h2>
     <p>It is a supplement in the United States and a prescription medicine in much of Europe and in Australia, which tells you something about how the same evidence is read in different places. Independent analyses of commercial melatonin products have repeatedly found content varying widely from label, sometimes by several fold, and some products have been found to contain serotonin. This site names no brand and no testing service.</p>
     <p>The interaction worth naming is with anticoagulants, where melatonin may add to bleeding risk, and with anything sedating. Anyone on either should be raising it rather than assuming an over-the-counter product is inert.</p>
     <p>And the same caveat the DSIP page carries applies here: persistent sleep disruption is a symptom rather than a diagnosis, and sleep apnoea, thyroid disease, depression and medication effects are all worth excluding before treating it. Cognitive behavioural therapy for insomnia outperforms hypnotics in trials and keeps working after it stops.</p>
 
-    <h2>The dosing rows the app records</h2>
+    <h2 id="the-dosing-rows-the-app-records" data-toc>The dosing rows the app records</h2>
 
     <p><span class="ev ev-off">Off-label or community practice</span> Reproduced from the app&rsquo;s reference so you can
       see what it holds, not as a recommendation. Which row applies to a particular person, if
@@ -489,7 +514,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </table>
     </div>
 
-    <h2>What the app monitors alongside it</h2>
+    <h2 id="what-the-app-monitors-alongside-it" data-toc>What the app monitors alongside it</h2>
 
     <p>The panel below is the app&rsquo;s own monitoring note for Melatonin (Therapeutic),
       verbatim. None of the analytes it names has a page here yet.</p>
@@ -500,7 +525,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </dl>
     </div>
 
-    <h2>Drawbacks and risks the app records</h2>
+    <h2 id="drawbacks-and-risks-the-app-records" data-toc>Drawbacks and risks the app records</h2>
 
     <p>From the app&rsquo;s own entry, and the first two items are the practical consequences of taking a clock signal at sedative-sized amounts.</p>
 
@@ -520,7 +545,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       weigh it against your history, your other medications and your bloodwork.</p>
     </div>
 
-    <h2>Questions people actually ask</h2>
+    <h2 id="questions-people-actually-ask" data-toc>Questions people actually ask</h2>
 
     <h3>How much should be taken for sleep?</h3>
     <p>Less than most products sell. Roughly 0.3 to 1 mg reproduces physiological concentrations, and
@@ -538,7 +563,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
          label, sometimes several fold, and it is a prescription medicine in much of Europe and
          Australia.</p>
 
-    <h2>Where the load-bearing numbers come from</h2>
+    <h2 id="where-the-load-bearing-numbers-come-from" data-toc>Where the load-bearing numbers come from</h2>
 
     <p>Named rather than linked. Publisher URLs move, and a citation that resolves to a
       404 two years from now is worse than one you can search for by name &mdash; every entry
@@ -559,6 +584,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <a href="/app?utm_source=tools&amp;utm_medium=web&amp;utm_campaign=compound-melatonin"
          id="tl-cta" data-campaign="compound-melatonin">Save this dose to your log</a>
     </div><!--/tl:c-->
+</div><aside class="ref-side" aria-label="On this page and related"><div class="shared"><nav class="ref-box ref-toc" aria-label="On this page"><p class="ref-label">On this page</p><ul><li><a href="#a-clock-signal-not-a-sleeping-tablet">A clock signal, not a sleeping tablet</a></li><li><a href="#the-high-dose-protocols-and-where-they-come-from">The high-dose protocols, and where they come from</a></li><li><a href="#practical-points">Practical points</a></li><li><a href="#the-dosing-rows-the-app-records">The dosing rows the app records</a></li><li><a href="#what-the-app-monitors-alongside-it">What the app monitors alongside it</a></li><li><a href="#drawbacks-and-risks-the-app-records">Drawbacks and risks the app records</a></li><li><a href="#questions-people-actually-ask">Questions people actually ask</a></li><li><a href="#where-the-load-bearing-numbers-come-from">Where the load-bearing numbers come from</a></li></ul></nav><div class="ref-box ref-track"><p class="ref-track-h">Track it in TherapyLog</p><p>Log doses and sites, see the estimated level, and check it against your stack.</p><a class="ref-btn" href="/app">Open the app</a></div></div></aside></div>
     <div class="byline">
       <p><strong>Built by Joel Gonzales, founder of TherapyLog.</strong> Not a clinician.
       Last reviewed 8 September 2026. The calculator on this page runs the same code as the app;

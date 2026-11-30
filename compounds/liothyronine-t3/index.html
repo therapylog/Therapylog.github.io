@@ -425,6 +425,30 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
 /* The share card (?og=1) in the one face. */
 .og h2{font-family:var(--font-ui);font-weight:500;font-size:58px;letter-spacing:-0.03em;line-height:1.08}
 .og-kicker{font-weight:500;letter-spacing:0.08em}
+
+/* W3: an article page's column and its sidebar. Below 960 the sidebar goes:
+   the page's own call to open the app stays in the article. */
+main.wrap>.ref-grid{max-width:none;display:grid;grid-template-columns:minmax(0,720px) minmax(260px,300px);gap:56px;align-items:start}
+.ref-main{min-width:0}
+.ref-main>*{max-width:720px}
+.ref-side{position:sticky;top:24px;display:flex;flex-direction:column;gap:14px;font-size:14.5px;line-height:1.5}
+.ref-side .shared{display:flex;flex-direction:column;gap:14px}
+.ref-box{padding:16px 18px;border-radius:var(--radius-lg);background:var(--color-surface);border:1px solid var(--color-divider)}
+.ref-label{font-size:13px;font-weight:500;color:var(--color-accent-300);margin:0 0 8px}
+.ref-toc ul,.ref-related ul{list-style:none;margin:0;padding:0}
+.ref-toc li{margin:0}
+.ref-toc a{display:block;padding:6px 0;color:var(--color-text);text-decoration:none;font-size:14px;line-height:1.4}
+.ref-toc a:hover{color:var(--color-accent)}
+.ref-track{border-color:color-mix(in srgb,var(--color-accent) 40%,transparent)}
+.ref-track-h{font-size:17px;font-weight:500;color:var(--color-text);margin:0 0 6px}
+.ref-track p{font-size:14px;color:var(--text2);margin:0 0 14px}
+.ref-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-accent);color:var(--color-accent);font-weight:500;text-decoration:none}
+.ref-btn:hover{background:color-mix(in srgb,var(--color-accent) 12%,transparent);text-decoration:none}
+.ref-related{padding:2px 4px}
+.ref-related a{display:block;padding:5px 0;color:var(--color-text);text-decoration:none}
+.ref-related a:hover{color:var(--color-accent)}
+h2[data-toc]{scroll-margin-top:16px}
+@media (max-width:960px){main.wrap>.ref-grid{display:block}.ref-side{display:none}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script></head>
 <body>
@@ -441,6 +465,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
   </div></header>
   <main class="wrap">
     <div class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/compounds/">Compounds</a> &rsaquo; Liothyronine (T3)</div>
+<div class="ref-grid"><div class="ref-main">
 <!--tl:c-->    <h1>Liothyronine (T3): a short half-life, a suppressed TSH, and a real argument</h1>
 
     <p class="lede">T4 is a prohormone; T3 is the hormone. Taking it directly skips the conversion step, and it also skips most of the buffering that makes thyroid replacement forgiving. Two consequences follow, and both are about measurement.</p>
@@ -462,21 +487,21 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </dl>
     </div>
 
-    <h2>Skipping the conversion step</h2>
+    <h2 id="skipping-the-conversion-step" data-toc>Skipping the conversion step</h2>
     <p><span class="ev ev-est">Established clinical use</span> Triiodothyronine binds the thyroid hormone receptor directly. Every effect attributed to thyroid hormone &mdash; metabolic rate, cardiac output, thermogenesis, cognition &mdash; is a T3 effect, and T4 produces them only after deiodinase enzymes remove an iodine. Taking T3 removes that step, which is the entire argument for it: someone whose conversion is impaired gets the hormone anyway.</p>
     <p>It also removes the buffer. The body normally holds a large, slowly turning pool of T4 and converts from it as needed, which smooths supply. Dosing T3 directly replaces a regulated conversion with a fixed schedule, and the app models its half-life at about a day against thyroxine&rsquo;s week. That is why it is described in split doses, and why the level over a day is a series of peaks rather than a plateau.</p>
 
-    <h2>Two measurement problems it creates</h2>
+    <h2 id="two-measurement-problems-it-creates" data-toc>Two measurement problems it creates</h2>
     <p>The first is TSH. <span class="ev ev-est">Established clinical use</span> Therapeutic T3 suppresses thyroid-stimulating hormone, and that is expected rather than a finding. But it means the marker that titrates T4 therapy stops working here: a suppressed TSH on T3 tells you the pituitary is seeing hormone, not whether the dose is right. Whatever the target is, TSH is not it.</p>
     <p>The second is the free T3 measurement itself. With a day-long half-life and split dosing, a level drawn two hours after a dose is a peak and a level drawn before the next one is a trough, and they can differ substantially. A free T3 without a recorded interval since the last dose is close to uninterpretable, and comparing two of them drawn at different points is worse than having neither. The <a href="/markers/thyroid-panel/">thyroid panel page</a> covers what the individual values mean.</p>
     <p>Those two together are why this is a harder drug to run than levothyroxine, not a stronger one. The feedback loop that makes T4 forgiving has been removed at both ends.</p>
 
-    <h2>What the evidence says, and the risk that accrues quietly</h2>
+    <h2 id="what-the-evidence-says-and-the-risk-that-accrues-quietly" data-toc>What the evidence says, and the risk that accrues quietly</h2>
     <p><span class="ev ev-off">Off-label or community practice</span> The clinical argument is about people who remain symptomatic on levothyroxine with a normal TSH. Combination T4 and T3 therapy is the usual proposal, and the randomised trials have mostly not found consistent benefit over T4 alone on the outcomes they measured &mdash; while some preference studies have found patients choosing combination therapy when blinded. Those two findings are not contradictory and neither settles it. Anyone telling you the question is closed in either direction is overstating.</p>
     <p><span class="ev ev-est">Established clinical use</span> The risk side is better established. Sustained excess thyroid hormone reduces bone mineral density and raises the incidence of atrial fibrillation, and both accumulate silently over years rather than announcing themselves. This is the reason T3 is described as physician-supervised everywhere in the app&rsquo;s own entry, and the reason resting heart rate and bone density appear on the monitoring panel alongside the hormones.</p>
     <p>Symptoms of too much overlap with the symptoms people started treatment for &mdash; palpitations, anxiety, poor sleep, heat intolerance &mdash; which makes self-titration particularly unreliable here. Anything on that list belongs with the clinician who prescribed, read against your own lab&rsquo;s printed intervals.</p>
 
-    <h2>How long one dose lasts</h2>
+    <h2 id="how-long-one-dose-lasts" data-toc>How long one dose lasts</h2>
 
     <figure class="curve">
 <svg viewBox="0 0 720 300" role="img" aria-label="Modelled serum level after a single dose of Liothyronine (T3): rising to a peak at 2.5 h and falling to half the peak roughly one half-life (24 h) after that, shown as a percentage of the peak." xmlns="http://www.w3.org/2000/svg">
@@ -499,7 +524,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       steady-state calculator</a>, which runs the same function against whatever cadence you
       type.</p>
 
-    <h2>The dosing rows the app records</h2>
+    <h2 id="the-dosing-rows-the-app-records" data-toc>The dosing rows the app records</h2>
 
     <p><span class="ev ev-est">Established clinical use</span> Reproduced from the app&rsquo;s reference so you can
       see what it holds, not as a recommendation. Which row applies to a particular person, if
@@ -518,7 +543,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </table>
     </div>
 
-    <h2>What the app monitors alongside it</h2>
+    <h2 id="what-the-app-monitors-alongside-it" data-toc>What the app monitors alongside it</h2>
 
     <p>The panel below is the app&rsquo;s own monitoring note for Liothyronine (T3),
       verbatim. The analytes in it that have a page here are linked; those pages cover what each one measures, which assay produced it and how to read a trend.</p>
@@ -534,7 +559,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <li><a href="/markers/thyroid-panel/">Thyroid panel</a></li>
     </ul>
 
-    <h2>Drawbacks and risks the app records</h2>
+    <h2 id="drawbacks-and-risks-the-app-records" data-toc>Drawbacks and risks the app records</h2>
 
     <p>From the app&rsquo;s own entry. The bone and cardiac items are the ones that do not produce a symptom until they are advanced, which is what makes them the ones to plan around.</p>
 
@@ -554,7 +579,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       weigh it against your history, your other medications and your bloodwork.</p>
     </div>
 
-    <h2>Interaction rules that name Liothyronine (T3)</h2>
+    <h2 id="interaction-rules-that-name-liothyronine-t3" data-toc>Interaction rules that name Liothyronine (T3)</h2>
 
     <p>From the app&rsquo;s interaction data, filtered so no rule naming a compound this
       site does not publish appears. Not exhaustive, and not a safety clearance: a combination
@@ -600,7 +625,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </div>
     </div>
 
-    <h2>Questions people actually ask</h2>
+    <h2 id="questions-people-actually-ask" data-toc>Questions people actually ask</h2>
 
     <h3>Why is my TSH suppressed on T3?</h3>
     <p>Because exogenous T3 feeds back on the pituitary directly. It is expected on therapeutic
@@ -619,7 +644,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
          preparations vary in how well they achieve that, and a preparation whose release profile is
          not characterised does not remove the measurement problem — it hides it.</p>
 
-    <h2>Where the load-bearing numbers come from</h2>
+    <h2 id="where-the-load-bearing-numbers-come-from" data-toc>Where the load-bearing numbers come from</h2>
 
     <p>Named rather than linked. Publisher URLs move, and a citation that resolves to a
       404 two years from now is worse than one you can search for by name &mdash; every entry
@@ -640,6 +665,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <a href="/app?utm_source=tools&amp;utm_medium=web&amp;utm_campaign=compound-liothyronine-t3"
          id="tl-cta" data-campaign="compound-liothyronine-t3">Save this dose to your log</a>
     </div><!--/tl:c-->
+</div><aside class="ref-side" aria-label="On this page and related"><div class="shared"><nav class="ref-box ref-toc" aria-label="On this page"><p class="ref-label">On this page</p><ul><li><a href="#skipping-the-conversion-step">Skipping the conversion step</a></li><li><a href="#two-measurement-problems-it-creates">Two measurement problems it creates</a></li><li><a href="#what-the-evidence-says-and-the-risk-that-accrues-quietly">What the evidence says, and the risk that accrues quietly</a></li><li><a href="#how-long-one-dose-lasts">How long one dose lasts</a></li><li><a href="#the-dosing-rows-the-app-records">The dosing rows the app records</a></li><li><a href="#what-the-app-monitors-alongside-it">What the app monitors alongside it</a></li><li><a href="#drawbacks-and-risks-the-app-records">Drawbacks and risks the app records</a></li><li><a href="#interaction-rules-that-name-liothyronine-t3">Interaction rules that name Liothyronine (T3)</a></li><li><a href="#questions-people-actually-ask">Questions people actually ask</a></li><li><a href="#where-the-load-bearing-numbers-come-from">Where the load-bearing numbers come from</a></li></ul></nav><div class="ref-box ref-track"><p class="ref-track-h">Track it in TherapyLog</p><p>Log doses and sites, see the estimated level, and check it against your stack.</p><a class="ref-btn" href="/app">Open the app</a></div><div class="ref-related"><p class="ref-label">Related tools</p><ul><li><a href="/tools/half-life-calculator/">Half-life and steady-state calculator</a></li><li><a href="/tools/stack-checker/">Combination checker</a></li></ul></div></div></aside></div>
     <div class="byline">
       <p><strong>Built by Joel Gonzales, founder of TherapyLog.</strong> Not a clinician.
       Last reviewed 8 September 2026. The calculator on this page runs the same code as the app;

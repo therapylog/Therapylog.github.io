@@ -425,6 +425,30 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
 /* The share card (?og=1) in the one face. */
 .og h2{font-family:var(--font-ui);font-weight:500;font-size:58px;letter-spacing:-0.03em;line-height:1.08}
 .og-kicker{font-weight:500;letter-spacing:0.08em}
+
+/* W3: an article page's column and its sidebar. Below 960 the sidebar goes:
+   the page's own call to open the app stays in the article. */
+main.wrap>.ref-grid{max-width:none;display:grid;grid-template-columns:minmax(0,720px) minmax(260px,300px);gap:56px;align-items:start}
+.ref-main{min-width:0}
+.ref-main>*{max-width:720px}
+.ref-side{position:sticky;top:24px;display:flex;flex-direction:column;gap:14px;font-size:14.5px;line-height:1.5}
+.ref-side .shared{display:flex;flex-direction:column;gap:14px}
+.ref-box{padding:16px 18px;border-radius:var(--radius-lg);background:var(--color-surface);border:1px solid var(--color-divider)}
+.ref-label{font-size:13px;font-weight:500;color:var(--color-accent-300);margin:0 0 8px}
+.ref-toc ul,.ref-related ul{list-style:none;margin:0;padding:0}
+.ref-toc li{margin:0}
+.ref-toc a{display:block;padding:6px 0;color:var(--color-text);text-decoration:none;font-size:14px;line-height:1.4}
+.ref-toc a:hover{color:var(--color-accent)}
+.ref-track{border-color:color-mix(in srgb,var(--color-accent) 40%,transparent)}
+.ref-track-h{font-size:17px;font-weight:500;color:var(--color-text);margin:0 0 6px}
+.ref-track p{font-size:14px;color:var(--text2);margin:0 0 14px}
+.ref-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-accent);color:var(--color-accent);font-weight:500;text-decoration:none}
+.ref-btn:hover{background:color-mix(in srgb,var(--color-accent) 12%,transparent);text-decoration:none}
+.ref-related{padding:2px 4px}
+.ref-related a{display:block;padding:5px 0;color:var(--color-text);text-decoration:none}
+.ref-related a:hover{color:var(--color-accent)}
+h2[data-toc]{scroll-margin-top:16px}
+@media (max-width:960px){main.wrap>.ref-grid{display:block}.ref-side{display:none}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script></head>
 <body>
@@ -441,6 +465,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
   </div></header>
   <main class="wrap">
     <div class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/compounds/">Compounds</a> &rsaquo; AOD-9604</div>
+<div class="ref-grid"><div class="ref-main">
 <!--tl:c-->    <h1>AOD-9604: the version of the fragment that was actually tested in people</h1>
 
     <p class="lede">This is the one compound in this family with a completed human trial programme. It did not work on its primary endpoint, which is a more useful piece of information than most of what is written about the class.</p>
@@ -476,21 +501,21 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </dl>
     </div>
 
-    <h2>What it is, and what it is not</h2>
+    <h2 id="what-it-is-and-what-it-is-not" data-toc>What it is, and what it is not</h2>
     <p><span class="ev ev-est">Established clinical use</span> AOD-9604 is a modified analogue of the C-terminal region of human growth hormone, developed specifically as an anti-obesity drug. The design goal was to keep the lipolytic activity attributed to that region while avoiding the growth hormone receptor entirely &mdash; so no IGF-1 elevation, no effect on insulin sensitivity, and none of the growth-promoting effects that make whole growth hormone unsuitable for long-term metabolic use.</p>
     <p>It is closely related to but not identical with <a href="/compounds/hgh-fragment-176-191/">HGH fragment 176-191</a>, and the two are routinely sold under each other&rsquo;s names &mdash; the app&rsquo;s own aliases field for this entry lists the other compound&rsquo;s name, which is a fair reflection of how confused the market is. If the distinction matters to you, and it should, no vendor label resolves it.</p>
 
-    <h2>The trial result, which is the whole point of this page</h2>
+    <h2 id="the-trial-result-which-is-the-whole-point-of-this-page" data-toc>The trial result, which is the whole point of this page</h2>
     <p><span class="ev ev-est">Established clinical use</span> AOD-9604 was taken into human trials for obesity and completed phase IIb. The primary weight-loss endpoint was not met: the compound did not separate from placebo. Development for that indication did not continue, and the molecule was subsequently repositioned toward other applications, including cartilage and joint indications, which is where the app&rsquo;s second dosing row comes from.</p>
     <p>That is an unusual and valuable thing to be able to say about a research peptide. Most of the compounds on this site have no human trial in either direction &mdash; their evidence is animal work and their status is unknown rather than negative. This one was tested at scale in the intended population and did not deliver. Nothing published since has overturned it.</p>
     <p><span class="ev ev-theo">Animal-only or theoretical</span> The safety picture is the other side of that coin, and it is the genuinely favourable part: a completed phase II programme produced a tolerability database that no research peptide has, and the compound was well tolerated. It is a compound with good evidence of being safe and good evidence of not working for the thing it was designed for, which is a combination worth naming precisely.</p>
 
-    <h2>Why it is still sold, and what that means</h2>
+    <h2 id="why-it-is-still-sold-and-what-that-means" data-toc>Why it is still sold, and what that means</h2>
     <p><span class="ev ev-off">Off-label or community practice</span> The peptide market did not stop at the trial result. It is widely available and widely marketed on the mechanism &mdash; lipolysis without IGF-1 elevation &mdash; which is true as far as it goes and has not translated into measurable weight loss in the population that was studied. Marketing that quotes the mechanism and omits the endpoint is the pattern to watch for.</p>
     <p>The joint and cartilage direction is more interesting and much earlier: preclinical and early work rather than anything conclusive, and the app records a dosing row for it. Treat that as a hypothesis under investigation, not a second indication.</p>
     <p>There is no approved product anywhere, so identity and purity rest with whoever made the vial &mdash; and given how routinely this compound and the unmodified fragment are sold under each other&rsquo;s names, that uncertainty is larger here than usual. This site names no vendor and no testing service. Anything experienced while using it belongs with a clinician who knows the full picture.</p>
 
-    <h2>How long one dose lasts</h2>
+    <h2 id="how-long-one-dose-lasts" data-toc>How long one dose lasts</h2>
 
     <figure class="curve">
 <svg viewBox="0 0 720 300" role="img" aria-label="Modelled serum level after a single dose of AOD-9604: rising to a peak at 15 min and falling to half the peak roughly one half-life (30 min) after that, shown as a percentage of the peak." xmlns="http://www.w3.org/2000/svg">
@@ -513,7 +538,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       steady-state calculator</a>, which runs the same function against whatever cadence you
       type.</p>
 
-    <h2>The dosing rows the app records</h2>
+    <h2 id="the-dosing-rows-the-app-records" data-toc>The dosing rows the app records</h2>
 
     <p><span class="ev ev-theo">Animal-only or theoretical</span> Reproduced from the app&rsquo;s reference so you can
       see what it holds, not as a recommendation. Which row applies to a particular person, if
@@ -533,7 +558,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </table>
     </div>
 
-    <h2>What the app monitors alongside it</h2>
+    <h2 id="what-the-app-monitors-alongside-it" data-toc>What the app monitors alongside it</h2>
 
     <p>The panel below is the app&rsquo;s own monitoring note for AOD-9604,
       verbatim. The analytes in it that have a page here are linked; those pages cover what each one measures, which assay produced it and how to read a trend.</p>
@@ -548,7 +573,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <li><a href="/markers/hba1c-and-fasting-glucose/">HbA1c and fasting glucose</a></li>
     </ul>
 
-    <h2>Drawbacks and risks the app records</h2>
+    <h2 id="drawbacks-and-risks-the-app-records" data-toc>Drawbacks and risks the app records</h2>
 
     <p>From the app&rsquo;s own entry. Note that the first item — less potent for fat loss than growth hormone — is putting mildly what the phase IIb result showed directly.</p>
 
@@ -573,7 +598,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       weigh it against your history, your other medications and your bloodwork.</p>
     </div>
 
-    <h2>Questions people actually ask</h2>
+    <h2 id="questions-people-actually-ask" data-toc>Questions people actually ask</h2>
 
     <h3>Did it work?</h3>
     <p>Not on its primary endpoint in phase IIb for obesity, where it did not separate from placebo.
@@ -592,7 +617,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
          already using it. That is a different job from recommending it, which is why this page reports
          the endpoint rather than the mechanism.</p>
 
-    <h2>Where the load-bearing numbers come from</h2>
+    <h2 id="where-the-load-bearing-numbers-come-from" data-toc>Where the load-bearing numbers come from</h2>
 
     <p>Named rather than linked. Publisher URLs move, and a citation that resolves to a
       404 two years from now is worse than one you can search for by name &mdash; every entry
@@ -613,6 +638,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <a href="/app?utm_source=tools&amp;utm_medium=web&amp;utm_campaign=compound-aod-9604"
          id="tl-cta" data-campaign="compound-aod-9604">Save this dose to your log</a>
     </div><!--/tl:c-->
+</div><aside class="ref-side" aria-label="On this page and related"><div class="shared"><nav class="ref-box ref-toc" aria-label="On this page"><p class="ref-label">On this page</p><ul><li><a href="#what-it-is-and-what-it-is-not">What it is, and what it is not</a></li><li><a href="#the-trial-result-which-is-the-whole-point-of-this-page">The trial result, which is the whole point of this page</a></li><li><a href="#why-it-is-still-sold-and-what-that-means">Why it is still sold, and what that means</a></li><li><a href="#how-long-one-dose-lasts">How long one dose lasts</a></li><li><a href="#the-dosing-rows-the-app-records">The dosing rows the app records</a></li><li><a href="#what-the-app-monitors-alongside-it">What the app monitors alongside it</a></li><li><a href="#drawbacks-and-risks-the-app-records">Drawbacks and risks the app records</a></li><li><a href="#questions-people-actually-ask">Questions people actually ask</a></li><li><a href="#where-the-load-bearing-numbers-come-from">Where the load-bearing numbers come from</a></li></ul></nav><div class="ref-box ref-track"><p class="ref-track-h">Track it in TherapyLog</p><p>Log doses and sites, see the estimated level, and check it against your stack.</p><a class="ref-btn" href="/app">Open the app</a></div><div class="ref-related"><p class="ref-label">Related tools</p><ul><li><a href="/tools/half-life-calculator/">Half-life and steady-state calculator</a></li></ul></div></div></aside></div>
     <div class="byline">
       <p><strong>Built by Joel Gonzales, founder of TherapyLog.</strong> Not a clinician.
       Last reviewed 8 September 2026. The calculator on this page runs the same code as the app;

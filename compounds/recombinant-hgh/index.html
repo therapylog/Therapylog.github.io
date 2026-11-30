@@ -425,6 +425,30 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
 /* The share card (?og=1) in the one face. */
 .og h2{font-family:var(--font-ui);font-weight:500;font-size:58px;letter-spacing:-0.03em;line-height:1.08}
 .og-kicker{font-weight:500;letter-spacing:0.08em}
+
+/* W3: an article page's column and its sidebar. Below 960 the sidebar goes:
+   the page's own call to open the app stays in the article. */
+main.wrap>.ref-grid{max-width:none;display:grid;grid-template-columns:minmax(0,720px) minmax(260px,300px);gap:56px;align-items:start}
+.ref-main{min-width:0}
+.ref-main>*{max-width:720px}
+.ref-side{position:sticky;top:24px;display:flex;flex-direction:column;gap:14px;font-size:14.5px;line-height:1.5}
+.ref-side .shared{display:flex;flex-direction:column;gap:14px}
+.ref-box{padding:16px 18px;border-radius:var(--radius-lg);background:var(--color-surface);border:1px solid var(--color-divider)}
+.ref-label{font-size:13px;font-weight:500;color:var(--color-accent-300);margin:0 0 8px}
+.ref-toc ul,.ref-related ul{list-style:none;margin:0;padding:0}
+.ref-toc li{margin:0}
+.ref-toc a{display:block;padding:6px 0;color:var(--color-text);text-decoration:none;font-size:14px;line-height:1.4}
+.ref-toc a:hover{color:var(--color-accent)}
+.ref-track{border-color:color-mix(in srgb,var(--color-accent) 40%,transparent)}
+.ref-track-h{font-size:17px;font-weight:500;color:var(--color-text);margin:0 0 6px}
+.ref-track p{font-size:14px;color:var(--text2);margin:0 0 14px}
+.ref-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-accent);color:var(--color-accent);font-weight:500;text-decoration:none}
+.ref-btn:hover{background:color-mix(in srgb,var(--color-accent) 12%,transparent);text-decoration:none}
+.ref-related{padding:2px 4px}
+.ref-related a{display:block;padding:5px 0;color:var(--color-text);text-decoration:none}
+.ref-related a:hover{color:var(--color-accent)}
+h2[data-toc]{scroll-margin-top:16px}
+@media (max-width:960px){main.wrap>.ref-grid{display:block}.ref-side{display:none}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script></head>
 <body>
@@ -441,6 +465,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
   </div></header>
   <main class="wrap">
     <div class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/compounds/">Compounds</a> &rsaquo; Recombinant HGH</div>
+<div class="ref-grid"><div class="ref-main">
 <!--tl:c-->    <h1>Recombinant human growth hormone: a short serum half-life with long-acting effects</h1>
 
     <p class="lede">Bioidentical human growth hormone, produced recombinantly and identical to the pituitary's own 191-amino-acid protein. It leaves the blood in a few hours and its effects last far longer, which is the single fact that explains how it is dosed and measured.</p>
@@ -462,22 +487,22 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </dl>
     </div>
 
-    <h2>The hormone is a signal; IGF-1 is the effect</h2>
+    <h2 id="the-hormone-is-a-signal-igf-1-is-the-effect" data-toc>The hormone is a signal; IGF-1 is the effect</h2>
     <p><span class="ev ev-est">Established clinical use</span> Growth hormone acts directly on some tissues and indirectly on many more by stimulating hepatic production of insulin-like growth factor 1. GH itself is released in pulses, mostly at night, and is cleared from serum with a half-life the app models at under four hours. IGF-1 circulates bound to binding proteins with a half-life of many hours and is far more stable across the day. So a random GH measurement is close to uninterpretable, and IGF-1 is what gets measured instead.</p>
     <p>That is why the monitoring panel is built around IGF-1 rather than around growth hormone: it integrates the signal over time in a way a serum GH cannot. It is also why the effects of a daily injection do not track the injection's own curve. The compound is gone by morning; what it set in motion is not.</p>
     <p>The consequence for anyone reading a protocol is that titrating by feel is not available here. Body-composition change on GH takes months, the effects that appear early are mostly fluid, and the marker that tells you where you are is a blood test. The <a href="/markers/igf-1/">IGF-1 page</a> covers what the number means and why the reference range is age-dependent.</p>
 
-    <h2>Approved use, and what the off-label use borrows from it</h2>
+    <h2 id="approved-use-and-what-the-off-label-use-borrows-from-it" data-toc>Approved use, and what the off-label use borrows from it</h2>
     <p><span class="ev ev-est">Established clinical use</span> Somatropin is approved for a specific set of indications, adult growth hormone deficiency among them, and in that population the evidence for improved body composition, bone density and quality of life is solid. Diagnosing adult deficiency is not a matter of a low IGF-1: it requires provocative stimulation testing, because IGF-1 overlaps substantially between deficient and sufficient adults.</p>
     <p><span class="ev ev-off">Off-label or community practice</span> Use in adults without a deficiency diagnosis is off-label, and the evidence base is genuinely different. Meta-analyses in healthy older adults have found small changes in lean and fat mass with no demonstrated improvement in strength or function, alongside a consistent increase in oedema, arthralgia and carpal tunnel syndrome. Whatever else that is, it is not the same finding as the deficiency literature, and using the deficiency evidence to support the off-label use is the most common error in writing about this compound.</p>
     <p>The adverse effects that define the off-label experience are dose-dependent and largely reversible: fluid retention, joint aches, carpal tunnel symptoms and reduced insulin sensitivity. The insulin item is the one that shows up on a panel rather than in a symptom, which is why fasting glucose and HbA1c sit alongside IGF-1 on the app's monitoring list.</p>
 
-    <h2>Handling, and the counterfeit problem</h2>
+    <h2 id="handling-and-the-counterfeit-problem" data-toc>Handling, and the counterfeit problem</h2>
     <p>Somatropin is a protein, and proteins denature. The app flags it as fragile: it ships lyophilised or as a refrigerated solution, it does not tolerate freezing once reconstituted, and it does not survive heat or agitation. The storage rule in the fact box is the app's own, with its handling caveat attached. A vial that has been through a warm delivery is a vial of unknown potency, and there is no way to tell by looking.</p>
     <p>The grey market for this compound is large and the counterfeit rate is high &mdash; a point the app's own drawbacks list makes. This site names no vendor, no clinic and no testing service, and it will not: a page that ranks for a compound and then tells you where to buy it has stopped being information. What can be said usefully is that identity and potency are unverifiable outside a regulated supply chain, and that a product with a real prescription behind it is the only version of this where those questions have an answer.</p>
     <p>Everything above is a description of what the literature and clinical practice report. Growth hormone is a prescription drug, the diagnosis that justifies it requires testing, and the effects described here belong in front of the clinician who prescribes rather than being managed from a page.</p>
 
-    <h2>How long one dose lasts</h2>
+    <h2 id="how-long-one-dose-lasts" data-toc>How long one dose lasts</h2>
 
     <figure class="curve">
 <svg viewBox="0 0 720 300" role="img" aria-label="Modelled serum level after a single dose of Recombinant HGH: rising to a peak at 3 h and falling to half the peak roughly one half-life (3.8 h) after that, shown as a percentage of the peak." xmlns="http://www.w3.org/2000/svg">
@@ -500,7 +525,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       steady-state calculator</a>, which runs the same function against whatever cadence you
       type.</p>
 
-    <h2>The dosing rows the app records</h2>
+    <h2 id="the-dosing-rows-the-app-records" data-toc>The dosing rows the app records</h2>
 
     <p><span class="ev ev-est">Established clinical use</span> Reproduced from the app&rsquo;s reference so you can
       see what it holds, not as a recommendation. Which row applies to a particular person, if
@@ -519,7 +544,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </table>
     </div>
 
-    <h2>What the app monitors alongside it</h2>
+    <h2 id="what-the-app-monitors-alongside-it" data-toc>What the app monitors alongside it</h2>
 
     <p>The panel below is the app&rsquo;s own monitoring note for Recombinant HGH,
       verbatim. The analytes in it that have a page here are linked; those pages cover what each one measures, which assay produced it and how to read a trend.</p>
@@ -536,7 +561,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <li><a href="/markers/hba1c-and-fasting-glucose/">HbA1c and fasting glucose</a></li>
     </ul>
 
-    <h2>Drawbacks and risks the app records</h2>
+    <h2 id="drawbacks-and-risks-the-app-records" data-toc>Drawbacks and risks the app records</h2>
 
     <p>From the app's own entry. Note the split between the effects that are dose-dependent and reversible and the ones about sourcing — they call for completely different responses.</p>
 
@@ -563,7 +588,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       weigh it against your history, your other medications and your bloodwork.</p>
     </div>
 
-    <h2>Interaction rules that name Recombinant HGH</h2>
+    <h2 id="interaction-rules-that-name-recombinant-hgh" data-toc>Interaction rules that name Recombinant HGH</h2>
 
     <p>From the app&rsquo;s interaction data, filtered so no rule naming a compound this
       site does not publish appears. Not exhaustive, and not a safety clearance: a combination
@@ -585,7 +610,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </div>
     </div>
 
-    <h2>Questions people actually ask</h2>
+    <h2 id="questions-people-actually-ask" data-toc>Questions people actually ask</h2>
 
     <h3>Why is IGF-1 measured rather than growth hormone?</h3>
     <p>Because GH is pulsatile and clears in a few hours, so a single measurement mostly reports
@@ -605,7 +630,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
          mechanical agitation can destroy activity without changing the appearance of the vial.
          The app flags fragility separately from the storage temperature for that reason.</p>
 
-    <h2>Where the load-bearing numbers come from</h2>
+    <h2 id="where-the-load-bearing-numbers-come-from" data-toc>Where the load-bearing numbers come from</h2>
 
     <p>Named rather than linked. Publisher URLs move, and a citation that resolves to a
       404 two years from now is worse than one you can search for by name &mdash; every entry
@@ -626,6 +651,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <a href="/app?utm_source=tools&amp;utm_medium=web&amp;utm_campaign=compound-recombinant-hgh"
          id="tl-cta" data-campaign="compound-recombinant-hgh">Save this dose to your log</a>
     </div><!--/tl:c-->
+</div><aside class="ref-side" aria-label="On this page and related"><div class="shared"><nav class="ref-box ref-toc" aria-label="On this page"><p class="ref-label">On this page</p><ul><li><a href="#the-hormone-is-a-signal-igf-1-is-the-effect">The hormone is a signal; IGF-1 is the effect</a></li><li><a href="#approved-use-and-what-the-off-label-use-borrows-from-it">Approved use, and what the off-label use borrows from it</a></li><li><a href="#handling-and-the-counterfeit-problem">Handling, and the counterfeit problem</a></li><li><a href="#how-long-one-dose-lasts">How long one dose lasts</a></li><li><a href="#the-dosing-rows-the-app-records">The dosing rows the app records</a></li><li><a href="#what-the-app-monitors-alongside-it">What the app monitors alongside it</a></li><li><a href="#drawbacks-and-risks-the-app-records">Drawbacks and risks the app records</a></li><li><a href="#interaction-rules-that-name-recombinant-hgh">Interaction rules that name Recombinant HGH</a></li><li><a href="#questions-people-actually-ask">Questions people actually ask</a></li><li><a href="#where-the-load-bearing-numbers-come-from">Where the load-bearing numbers come from</a></li></ul></nav><div class="ref-box ref-track"><p class="ref-track-h">Track it in TherapyLog</p><p>Log doses and sites, see the estimated level, and check it against your stack.</p><a class="ref-btn" href="/app">Open the app</a></div><div class="ref-related"><p class="ref-label">Related tools</p><ul><li><a href="/tools/half-life-calculator/">Half-life and steady-state calculator</a></li><li><a href="/tools/stack-checker/">Combination checker</a></li></ul></div></div></aside></div>
     <div class="byline">
       <p><strong>Built by Joel Gonzales, founder of TherapyLog.</strong> Not a clinician.
       Last reviewed 8 September 2026. The calculator on this page runs the same code as the app;

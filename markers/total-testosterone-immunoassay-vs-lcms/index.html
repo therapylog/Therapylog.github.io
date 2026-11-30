@@ -425,6 +425,30 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
 /* The share card (?og=1) in the one face. */
 .og h2{font-family:var(--font-ui);font-weight:500;font-size:58px;letter-spacing:-0.03em;line-height:1.08}
 .og-kicker{font-weight:500;letter-spacing:0.08em}
+
+/* W3: an article page's column and its sidebar. Below 960 the sidebar goes:
+   the page's own call to open the app stays in the article. */
+main.wrap>.ref-grid{max-width:none;display:grid;grid-template-columns:minmax(0,720px) minmax(260px,300px);gap:56px;align-items:start}
+.ref-main{min-width:0}
+.ref-main>*{max-width:720px}
+.ref-side{position:sticky;top:24px;display:flex;flex-direction:column;gap:14px;font-size:14.5px;line-height:1.5}
+.ref-side .shared{display:flex;flex-direction:column;gap:14px}
+.ref-box{padding:16px 18px;border-radius:var(--radius-lg);background:var(--color-surface);border:1px solid var(--color-divider)}
+.ref-label{font-size:13px;font-weight:500;color:var(--color-accent-300);margin:0 0 8px}
+.ref-toc ul,.ref-related ul{list-style:none;margin:0;padding:0}
+.ref-toc li{margin:0}
+.ref-toc a{display:block;padding:6px 0;color:var(--color-text);text-decoration:none;font-size:14px;line-height:1.4}
+.ref-toc a:hover{color:var(--color-accent)}
+.ref-track{border-color:color-mix(in srgb,var(--color-accent) 40%,transparent)}
+.ref-track-h{font-size:17px;font-weight:500;color:var(--color-text);margin:0 0 6px}
+.ref-track p{font-size:14px;color:var(--text2);margin:0 0 14px}
+.ref-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-accent);color:var(--color-accent);font-weight:500;text-decoration:none}
+.ref-btn:hover{background:color-mix(in srgb,var(--color-accent) 12%,transparent);text-decoration:none}
+.ref-related{padding:2px 4px}
+.ref-related a{display:block;padding:5px 0;color:var(--color-text);text-decoration:none}
+.ref-related a:hover{color:var(--color-accent)}
+h2[data-toc]{scroll-margin-top:16px}
+@media (max-width:960px){main.wrap>.ref-grid{display:block}.ref-side{display:none}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script></head>
 <body>
@@ -441,31 +465,32 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
   </div></header>
   <main class="wrap">
     <div class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/markers/">Lab markers</a> &rsaquo; Total testosterone</div>
+<div class="ref-grid"><div class="ref-main">
 <!--tl:c-->    <h1>Total testosterone: immunoassay versus LC/MS-MS, and the range by age</h1>
 
     <p class="lede">Total testosterone is the most-ordered hormone test in this population and one of the easiest to over-read. The method matters, the reference range moves with age, and a single draw says less than people think.</p>
 
     <div class="updated">Last reviewed: 8 September 2026</div>
 
-    <h2>What the test measures</h2>
+    <h2 id="what-the-test-measures" data-toc>What the test measures</h2>
     <p>Total testosterone is everything in the sample: the fraction bound tightly to sex hormone-binding globulin, the fraction bound loosely to albumin, and the small free fraction. It is one number covering three populations of molecules with quite different availability to tissue, which is why it is a starting point rather than a conclusion.</p>
     <p>It is also the number that moves most over a day. Testosterone follows a diurnal rhythm that is pronounced in younger men and flatter with age, which is the reason morning draws are the convention — a result taken at four in the afternoon is not comparable to one taken at eight in the morning.</p>
 
-    <h2>Immunoassay versus mass spectrometry</h2>
+    <h2 id="immunoassay-versus-mass-spectrometry" data-toc>Immunoassay versus mass spectrometry</h2>
     <p>Most general panels run an immunoassay. It is fast and cheap and, in the middle of the adult male range, broadly adequate. Where it degrades is at the low end and in samples with unusual binding-protein or steroid profiles, and the direction of the error is not consistent.<sup class="cite"><a href="#src-1">1</a></sup></p>
     <p><span class="ev ev-est">Established clinical use</span> That the two methods diverge materially at low concentrations is established. The Journal of Clinical Endocrinology and Metabolism requires mass spectrometry for the sex steroid measurements it publishes,<sup class="cite"><a href="#src-2">2</a></sup> and comparisons of direct immunoassay against LC-MS/MS in men have found disagreement large enough to change how a result reads.<sup class="cite"><a href="#src-1">1</a></sup> The registry note the app carries puts it plainly: do not trend across methods without flagging the switch.</p>
     <p>That last point is the practical one. If your first result came from an immunoassay and your second from LC/MS-MS, the difference between them is partly the method, and reading it as a change in you is a mistake. The app keeps the method with the value for exactly this reason.</p>
 
-    <h2>The range, and why it moves with age</h2>
+    <h2 id="the-range-and-why-it-moves-with-age" data-toc>The range, and why it moves with age</h2>
     <p>Total testosterone falls gradually with age in most men, and the reference intervals below reflect that — they are the bands the app itself applies, generated by running its own range function rather than transcribed.</p>
     <p><span class="ev ev-off">Off-label or community practice</span> The optimal band is a different thing from the reference range and is <span class="nondx">non-diagnostic</span>. Reference intervals are built from a population; an "optimal" band is a convention drawn from clinical literature and community practice about where people tend to feel and function well. Neither is a diagnosis, and a number inside a range does not rule out a problem any more than a number outside one establishes one.</p>
     <p>A diagnosis of testosterone deficiency conventionally rests on symptoms plus more than one low morning measurement, not on a single draw — which is worth knowing before acting on one number in either direction.</p>
 
-    <h2>Reading a result on therapy</h2>
+    <h2 id="reading-a-result-on-therapy" data-toc>Reading a result on therapy</h2>
     <p>On testosterone therapy the number depends heavily on <em>when</em> it was drawn relative to the last injection. A trough drawn the morning of the next dose and a peak drawn two days after one are both "your level", and they can differ by a factor that dwarfs any change you might be trying to detect. Whatever you choose, keep it consistent, and record it — the app stores the draw timing alongside the value.</p>
     <p><span class="ev ev-off">Off-label or community practice</span> Community practice and most clinics settle on trough draws for monitoring, because a trough is reproducible in a way a peak is not: it is pinned to the injection schedule rather than to how fast a given ester released on a given week. Whether your protocol is right for you is a conversation for the clinician prescribing it, with a consistent draw time and a named assay in front of you.</p>
 
-    <h2>What the app records for this marker</h2>
+    <h2 id="what-the-app-records-for-this-marker" data-toc>What the app records for this marker</h2>
 
     <div class="facts">
       <dl>
@@ -516,7 +541,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
     </div>
 
     <div class="shared">
-    <h2>Your lab's range wins</h2>
+    <h2 id="your-lab-s-range-wins" data-toc>Your lab's range wins</h2>
     <p>The reference interval printed on your own report is the one that counts, and it is the
     one TherapyLog flags against when your report carries it. That is not deference for its own
     sake: a reference interval belongs to the assay, the instrument and the population the lab
@@ -530,7 +555,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
     chart.</p>
     </div>
 
-    <h2>Compounds whose monitoring panel includes this marker</h2>
+    <h2 id="compounds-whose-monitoring-panel-includes-this-marker" data-toc>Compounds whose monitoring panel includes this marker</h2>
 
     <p>Generated by matching this marker's own aliases against the monitoring note on every
       compound in the app's reference, so the list is the app's, not an author's.</p>
@@ -551,7 +576,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <li>Testosterone Pellets <span class="src">Total T, Free T, E2, Hematocrit at 4 weeks post-insertion and at trough (just before next insertion). PSA annually. Insertion site monitoring for infection or extrusion.</span></li>
     </ul>
 
-    <h2>Questions people actually ask</h2>
+    <h2 id="questions-people-actually-ask" data-toc>Questions people actually ask</h2>
 
     <h3>My level is &quot;normal&quot; but I feel terrible. What does that mean?</h3>
     <p>It means a population reference interval did not answer your question, which is a limit of
@@ -570,7 +595,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
           non-US reports print nmol/L, and mixing the two units is one of the more common reasons a
           result looks wildly out of range when it is not.</p>
 
-    <h2>Sources</h2>
+    <h2 id="sources" data-toc>Sources</h2>
 
     <p>Every claim above that is not a definition is either labelled by evidence tier or
     carries a numbered reference to one of these.</p>
@@ -595,6 +620,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <a href="/app?utm_source=tools&amp;utm_medium=web&amp;utm_campaign=total-testosterone-immunoassay-vs-lcms"
          id="tl-cta" data-campaign="total-testosterone-immunoassay-vs-lcms">Log your bloodwork</a>
     </div><!--/tl:c-->
+</div><aside class="ref-side" aria-label="On this page and related"><div class="shared"><nav class="ref-box ref-toc" aria-label="On this page"><p class="ref-label">On this page</p><ul><li><a href="#what-the-test-measures">What the test measures</a></li><li><a href="#immunoassay-versus-mass-spectrometry">Immunoassay versus mass spectrometry</a></li><li><a href="#the-range-and-why-it-moves-with-age">The range, and why it moves with age</a></li><li><a href="#reading-a-result-on-therapy">Reading a result on therapy</a></li><li><a href="#what-the-app-records-for-this-marker">What the app records for this marker</a></li><li><a href="#your-lab-s-range-wins">Your lab's range wins</a></li><li><a href="#compounds-whose-monitoring-panel-includes-this-marker">Compounds whose monitoring panel includes this marker</a></li><li><a href="#questions-people-actually-ask">Questions people actually ask</a></li><li><a href="#sources">Sources</a></li></ul></nav><div class="ref-box ref-track"><p class="ref-track-h">Track it in TherapyLog</p><p>Log your panels and see this marker on its reference band, panel after panel.</p><a class="ref-btn" href="/app">Open the app</a></div><div class="ref-related"><p class="ref-label">Related tools</p><ul><li><a href="/tools/half-life/testosterone-cypionate/">Testosterone Cypionate</a></li><li><a href="/tools/half-life/anastrozole/">Anastrozole</a></li><li><a href="/tools/half-life/hcg/">HCG</a></li></ul></div></div></aside></div>
     <div class="byline">
       <p><strong>Built by Joel Gonzales, founder of TherapyLog.</strong> Not a clinician.
       Last reviewed 8 September 2026. The calculator on this page runs the same code as the app;

@@ -425,6 +425,30 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
 /* The share card (?og=1) in the one face. */
 .og h2{font-family:var(--font-ui);font-weight:500;font-size:58px;letter-spacing:-0.03em;line-height:1.08}
 .og-kicker{font-weight:500;letter-spacing:0.08em}
+
+/* W3: an article page's column and its sidebar. Below 960 the sidebar goes:
+   the page's own call to open the app stays in the article. */
+main.wrap>.ref-grid{max-width:none;display:grid;grid-template-columns:minmax(0,720px) minmax(260px,300px);gap:56px;align-items:start}
+.ref-main{min-width:0}
+.ref-main>*{max-width:720px}
+.ref-side{position:sticky;top:24px;display:flex;flex-direction:column;gap:14px;font-size:14.5px;line-height:1.5}
+.ref-side .shared{display:flex;flex-direction:column;gap:14px}
+.ref-box{padding:16px 18px;border-radius:var(--radius-lg);background:var(--color-surface);border:1px solid var(--color-divider)}
+.ref-label{font-size:13px;font-weight:500;color:var(--color-accent-300);margin:0 0 8px}
+.ref-toc ul,.ref-related ul{list-style:none;margin:0;padding:0}
+.ref-toc li{margin:0}
+.ref-toc a{display:block;padding:6px 0;color:var(--color-text);text-decoration:none;font-size:14px;line-height:1.4}
+.ref-toc a:hover{color:var(--color-accent)}
+.ref-track{border-color:color-mix(in srgb,var(--color-accent) 40%,transparent)}
+.ref-track-h{font-size:17px;font-weight:500;color:var(--color-text);margin:0 0 6px}
+.ref-track p{font-size:14px;color:var(--text2);margin:0 0 14px}
+.ref-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-accent);color:var(--color-accent);font-weight:500;text-decoration:none}
+.ref-btn:hover{background:color-mix(in srgb,var(--color-accent) 12%,transparent);text-decoration:none}
+.ref-related{padding:2px 4px}
+.ref-related a{display:block;padding:5px 0;color:var(--color-text);text-decoration:none}
+.ref-related a:hover{color:var(--color-accent)}
+h2[data-toc]{scroll-margin-top:16px}
+@media (max-width:960px){main.wrap>.ref-grid{display:block}.ref-side{display:none}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script></head>
 <body>
@@ -441,6 +465,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
   </div></header>
   <main class="wrap">
     <div class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/compounds/">Compounds</a> &rsaquo; VIP</div>
+<div class="ref-grid"><div class="ref-main">
 <!--tl:c-->    <h1>VIP: a real neuropeptide, attached to a protocol that is not consensus medicine</h1>
 
     <p class="lede">Two separate things share this page. VIP is a real, well-studied endogenous neuropeptide. The reason most people encounter it is a specific practitioner protocol for a diagnosis that mainstream medicine does not recognise, and those deserve to be separated.</p>
@@ -473,21 +498,21 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </dl>
     </div>
 
-    <h2>The physiology is not in doubt</h2>
+    <h2 id="the-physiology-is-not-in-doubt" data-toc>The physiology is not in doubt</h2>
     <p><span class="ev ev-est">Established clinical use</span> Vasoactive intestinal peptide is a 28-amino-acid neuropeptide found throughout the nervous system, the gut and the immune system. It is a potent vasodilator, a bronchodilator, a regulator of intestinal secretion, and one of the more powerful endogenous anti-inflammatory signals known &mdash; it shifts immune responses away from inflammatory patterns and promotes regulatory T-cell activity. It is also the principal neurotransmitter of the suprachiasmatic nucleus, which is the body clock.</p>
     <p>That is textbook physiology rather than a claim, and it is why VIP has been of pharmaceutical interest for conditions including pulmonary arterial hypertension and sarcoidosis. Its problem as a drug is delivery: it is cleared in minutes, which is why the routes described are intranasal or inhaled rather than anything systemic and lasting. The app records no half-life for the preparations in use, which is why the fact box carries no pharmacokinetic rows.</p>
 
-    <h2>The protocol, described accurately</h2>
+    <h2 id="the-protocol-described-accurately" data-toc>The protocol, described accurately</h2>
     <p><span class="ev ev-off">Off-label or community practice</span> In this space VIP is known almost entirely through one framework: a practitioner-developed protocol for chronic inflammatory response syndrome, attributed to water-damaged buildings and biotoxin exposure, in which VIP is the final step after other interventions. The app&rsquo;s own dosing rows name it.</p>
     <p>Being precise about its status matters. CIRS as defined by that protocol is not a diagnosis recognised by mainstream medical bodies, its proposed biomarker panel &mdash; TGF-beta1, C4a, MMP-9, MSH &mdash; is not validated for that purpose, and the protocol as a whole has not been through controlled trials. That is not an accusation that the people using it are unwell in no way; chronic fatigue, cognitive difficulty and multi-system symptoms are real, and patients arriving at this protocol have usually been failed elsewhere. It is a statement about what has been demonstrated.</p>
     <p>The honest reading is that a genuinely anti-inflammatory endogenous peptide has been attached to an unvalidated diagnostic framework, and the strength of the first does not transfer to the second. Anyone considering it should know which part rests on textbook physiology and which part does not.</p>
 
-    <h2>Practical considerations</h2>
+    <h2 id="practical-considerations" data-toc>Practical considerations</h2>
     <p>There is no approved product. What is used is compounded, typically as an intranasal preparation, and identity, concentration and sterility rest with the compounder. This site names no pharmacy, clinic or testing service. It is also expensive relative to almost everything else in this reference.</p>
     <p><span class="ev ev-est">Established clinical use</span> The predictable effects follow from the pharmacology: flushing and hypotension, because it is a potent vasodilator. That is a real consideration for anyone already on blood-pressure medication or prone to orthostatic symptoms, and it is why the app puts blood pressure on the monitoring list.</p>
     <p>The markers the protocol calls for are specialty tests with their own interpretive problems, and a result on an unvalidated panel is not a finding. Anyone with persistent multi-system symptoms deserves a diagnostic workup that excludes the things that are treatable and well characterised first, and that is the conversation to have with a clinician before this one.</p>
 
-    <h2>The dosing rows the app records</h2>
+    <h2 id="the-dosing-rows-the-app-records" data-toc>The dosing rows the app records</h2>
 
     <p><span class="ev ev-off">Off-label or community practice</span> Reproduced from the app&rsquo;s reference so you can
       see what it holds, not as a recommendation. Which row applies to a particular person, if
@@ -506,7 +531,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </table>
     </div>
 
-    <h2>What the app monitors alongside it</h2>
+    <h2 id="what-the-app-monitors-alongside-it" data-toc>What the app monitors alongside it</h2>
 
     <p>The panel below is the app&rsquo;s own monitoring note for VIP,
       verbatim. None of the analytes it names has a page here yet.</p>
@@ -517,7 +542,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </dl>
     </div>
 
-    <h2>Drawbacks and risks the app records</h2>
+    <h2 id="drawbacks-and-risks-the-app-records" data-toc>Drawbacks and risks the app records</h2>
 
     <p>From the app&rsquo;s own entry, and the physician-guidance item is the one that matters most here — less because of the peptide than because of what it is being used to treat.</p>
 
@@ -537,7 +562,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       weigh it against your history, your other medications and your bloodwork.</p>
     </div>
 
-    <h2>Interaction rules that name VIP</h2>
+    <h2 id="interaction-rules-that-name-vip" data-toc>Interaction rules that name VIP</h2>
 
     <p>From the app&rsquo;s interaction data, filtered so no rule naming a compound this
       site does not publish appears. Not exhaustive, and not a safety clearance: a combination
@@ -553,7 +578,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </div>
     </div>
 
-    <h2>Questions people actually ask</h2>
+    <h2 id="questions-people-actually-ask" data-toc>Questions people actually ask</h2>
 
     <h3>Is CIRS a recognised diagnosis?</h3>
     <p>Not by mainstream medical bodies, and the biomarker panel associated with it is not validated
@@ -571,7 +596,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
          for anyone on antihypertensives or prone to orthostatic symptoms, and it is why blood pressure is
          on the monitoring list.</p>
 
-    <h2>Where the load-bearing numbers come from</h2>
+    <h2 id="where-the-load-bearing-numbers-come-from" data-toc>Where the load-bearing numbers come from</h2>
 
     <p>Named rather than linked. Publisher URLs move, and a citation that resolves to a
       404 two years from now is worse than one you can search for by name &mdash; every entry
@@ -592,6 +617,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <a href="/app?utm_source=tools&amp;utm_medium=web&amp;utm_campaign=compound-vip"
          id="tl-cta" data-campaign="compound-vip">Save this dose to your log</a>
     </div><!--/tl:c-->
+</div><aside class="ref-side" aria-label="On this page and related"><div class="shared"><nav class="ref-box ref-toc" aria-label="On this page"><p class="ref-label">On this page</p><ul><li><a href="#the-physiology-is-not-in-doubt">The physiology is not in doubt</a></li><li><a href="#the-protocol-described-accurately">The protocol, described accurately</a></li><li><a href="#practical-considerations">Practical considerations</a></li><li><a href="#the-dosing-rows-the-app-records">The dosing rows the app records</a></li><li><a href="#what-the-app-monitors-alongside-it">What the app monitors alongside it</a></li><li><a href="#drawbacks-and-risks-the-app-records">Drawbacks and risks the app records</a></li><li><a href="#interaction-rules-that-name-vip">Interaction rules that name VIP</a></li><li><a href="#questions-people-actually-ask">Questions people actually ask</a></li><li><a href="#where-the-load-bearing-numbers-come-from">Where the load-bearing numbers come from</a></li></ul></nav><div class="ref-box ref-track"><p class="ref-track-h">Track it in TherapyLog</p><p>Log doses and sites, see the estimated level, and check it against your stack.</p><a class="ref-btn" href="/app">Open the app</a></div><div class="ref-related"><p class="ref-label">Related tools</p><ul><li><a href="/tools/stack-checker/">Combination checker</a></li></ul></div></div></aside></div>
     <div class="byline">
       <p><strong>Built by Joel Gonzales, founder of TherapyLog.</strong> Not a clinician.
       Last reviewed 8 September 2026. The calculator on this page runs the same code as the app;

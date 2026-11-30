@@ -425,6 +425,30 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
 /* The share card (?og=1) in the one face. */
 .og h2{font-family:var(--font-ui);font-weight:500;font-size:58px;letter-spacing:-0.03em;line-height:1.08}
 .og-kicker{font-weight:500;letter-spacing:0.08em}
+
+/* W3: an article page's column and its sidebar. Below 960 the sidebar goes:
+   the page's own call to open the app stays in the article. */
+main.wrap>.ref-grid{max-width:none;display:grid;grid-template-columns:minmax(0,720px) minmax(260px,300px);gap:56px;align-items:start}
+.ref-main{min-width:0}
+.ref-main>*{max-width:720px}
+.ref-side{position:sticky;top:24px;display:flex;flex-direction:column;gap:14px;font-size:14.5px;line-height:1.5}
+.ref-side .shared{display:flex;flex-direction:column;gap:14px}
+.ref-box{padding:16px 18px;border-radius:var(--radius-lg);background:var(--color-surface);border:1px solid var(--color-divider)}
+.ref-label{font-size:13px;font-weight:500;color:var(--color-accent-300);margin:0 0 8px}
+.ref-toc ul,.ref-related ul{list-style:none;margin:0;padding:0}
+.ref-toc li{margin:0}
+.ref-toc a{display:block;padding:6px 0;color:var(--color-text);text-decoration:none;font-size:14px;line-height:1.4}
+.ref-toc a:hover{color:var(--color-accent)}
+.ref-track{border-color:color-mix(in srgb,var(--color-accent) 40%,transparent)}
+.ref-track-h{font-size:17px;font-weight:500;color:var(--color-text);margin:0 0 6px}
+.ref-track p{font-size:14px;color:var(--text2);margin:0 0 14px}
+.ref-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-accent);color:var(--color-accent);font-weight:500;text-decoration:none}
+.ref-btn:hover{background:color-mix(in srgb,var(--color-accent) 12%,transparent);text-decoration:none}
+.ref-related{padding:2px 4px}
+.ref-related a{display:block;padding:5px 0;color:var(--color-text);text-decoration:none}
+.ref-related a:hover{color:var(--color-accent)}
+h2[data-toc]{scroll-margin-top:16px}
+@media (max-width:960px){main.wrap>.ref-grid{display:block}.ref-side{display:none}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script></head>
 <body>
@@ -441,6 +465,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
   </div></header>
   <main class="wrap">
     <div class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/compounds/">Compounds</a> &rsaquo; Oxytocin</div>
+<div class="ref-grid"><div class="ref-main">
 <!--tl:c-->    <h1>Oxytocin: a hormone with an approval for labour and a research literature about everything else</h1>
 
     <p class="lede">An approved obstetric drug, a research tool in hundreds of psychology studies, and a wellness product. The gap between those three is wider than almost anything else in this reference, and the replication problem is the interesting part.</p>
@@ -459,22 +484,22 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </dl>
     </div>
 
-    <h2>What is established, and what the nose has to do with it</h2>
+    <h2 id="what-is-established-and-what-the-nose-has-to-do-with-it" data-toc>What is established, and what the nose has to do with it</h2>
     <p><span class="ev ev-est">Established clinical use</span> Oxytocin is a nine-amino-acid peptide made in the hypothalamus. Its approved use is intravenous, for labour induction and postpartum haemorrhage, and that pharmacology is not in question. What is in question is everything downstream of the claim that spraying it up the nose produces central effects.</p>
     <p>The problem is delivery. Oxytocin is a peptide, cleared from blood in minutes, and it does not meaningfully cross the blood-brain barrier. The intranasal route is proposed to bypass that via the olfactory and trigeminal pathways, and there is evidence that some reaches cerebrospinal fluid &mdash; but the fraction is small, the dose-response is not established, and how much of any observed effect comes from central versus peripheral action is genuinely unresolved.</p>
     <p><span class="ev ev-theo">Animal-only or theoretical</span> That matters because the intranasal literature is enormous and its replication record is poor. Early findings on trust, generosity and social cognition were striking and have replicated inconsistently; the field is now a standard example in discussions of underpowered studies and publication bias. This is not a compound with little evidence &mdash; it is a compound with a great deal of evidence pointing in several directions.</p>
 
-    <h2>The effect people actually report</h2>
+    <h2 id="the-effect-people-actually-report" data-toc>The effect people actually report</h2>
     <p><span class="ev ev-off">Off-label or community practice</span> Setting the research aside, the reported subjective effects are consistent: a short window of warmth, social ease and heightened emotional responsiveness, sometimes with an effect on arousal, lasting under an hour. The app&rsquo;s dosing rows describe as-needed use before an event, which follows from a half-life measured in minutes.</p>
     <p>The app&rsquo;s drawbacks list contains one item worth taking seriously: it is emotionally sensitising rather than uniformly positive. The same amplification that makes a good interaction better makes a difficult one worse, and the research on this is more consistent than the research on the benefits &mdash; effects appear to depend heavily on context and on the person. Anyone expecting a reliable mood lift is expecting the wrong thing.</p>
     <p>Tolerance is the other reported constraint, and it is why the app frames this as intermittent rather than daily. Receptor downregulation under repeated stimulation is plausible for any peptide hormone and is not specifically demonstrated here.</p>
 
-    <h2>Practical points</h2>
+    <h2 id="practical-points" data-toc>Practical points</h2>
     <p>The approved product is intravenous and for a completely different purpose. Intranasal preparations are compounded, so concentration and sterility rest with the compounder, and this site names no pharmacy. Nothing on a routine panel tracks it; the app records mood self-assessment and cortisol only where stress is a separate concern, which is honest.</p>
     <p>The muscle and recovery claims in circulation come from animal work on satellite cell activation and are a long way from a human outcome. Treating them as established is the kind of extrapolation this site keeps flagging.</p>
     <p>Anyone taking psychiatric medication, or using this to manage a mood or relationship difficulty, should be having that conversation with a clinician rather than a page &mdash; a compound that amplifies emotional response is not a neutral addition to either situation.</p>
 
-    <h2>The dosing rows the app records</h2>
+    <h2 id="the-dosing-rows-the-app-records" data-toc>The dosing rows the app records</h2>
 
     <p><span class="ev ev-est">Established clinical use</span> Reproduced from the app&rsquo;s reference so you can
       see what it holds, not as a recommendation. Which row applies to a particular person, if
@@ -492,7 +517,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </table>
     </div>
 
-    <h2>What the app monitors alongside it</h2>
+    <h2 id="what-the-app-monitors-alongside-it" data-toc>What the app monitors alongside it</h2>
 
     <p>The panel below is the app&rsquo;s own monitoring note for Oxytocin,
       verbatim. None of the analytes it names has a page here yet.</p>
@@ -503,7 +528,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </dl>
     </div>
 
-    <h2>Drawbacks and risks the app records</h2>
+    <h2 id="drawbacks-and-risks-the-app-records" data-toc>Drawbacks and risks the app records</h2>
 
     <p>From the app&rsquo;s own entry, and the last item is the most useful thing on it: this amplifies whatever is there rather than reliably improving it.</p>
 
@@ -523,7 +548,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       weigh it against your history, your other medications and your bloodwork.</p>
     </div>
 
-    <h2>Questions people actually ask</h2>
+    <h2 id="questions-people-actually-ask" data-toc>Questions people actually ask</h2>
 
     <h3>Does intranasal oxytocin reach the brain?</h3>
     <p>Some appears to, via olfactory and trigeminal routes, and the fraction is small and the
@@ -540,7 +565,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
     <p>The claims come from animal work on satellite cell activation. No human outcome supports it, and
          treating that as established is a long extrapolation.</p>
 
-    <h2>Where the load-bearing numbers come from</h2>
+    <h2 id="where-the-load-bearing-numbers-come-from" data-toc>Where the load-bearing numbers come from</h2>
 
     <p>Named rather than linked. Publisher URLs move, and a citation that resolves to a
       404 two years from now is worse than one you can search for by name &mdash; every entry
@@ -561,6 +586,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <a href="/app?utm_source=tools&amp;utm_medium=web&amp;utm_campaign=compound-oxytocin"
          id="tl-cta" data-campaign="compound-oxytocin">Save this dose to your log</a>
     </div><!--/tl:c-->
+</div><aside class="ref-side" aria-label="On this page and related"><div class="shared"><nav class="ref-box ref-toc" aria-label="On this page"><p class="ref-label">On this page</p><ul><li><a href="#what-is-established-and-what-the-nose-has-to-do-with-it">What is established, and what the nose has to do with it</a></li><li><a href="#the-effect-people-actually-report">The effect people actually report</a></li><li><a href="#practical-points">Practical points</a></li><li><a href="#the-dosing-rows-the-app-records">The dosing rows the app records</a></li><li><a href="#what-the-app-monitors-alongside-it">What the app monitors alongside it</a></li><li><a href="#drawbacks-and-risks-the-app-records">Drawbacks and risks the app records</a></li><li><a href="#questions-people-actually-ask">Questions people actually ask</a></li><li><a href="#where-the-load-bearing-numbers-come-from">Where the load-bearing numbers come from</a></li></ul></nav><div class="ref-box ref-track"><p class="ref-track-h">Track it in TherapyLog</p><p>Log doses and sites, see the estimated level, and check it against your stack.</p><a class="ref-btn" href="/app">Open the app</a></div></div></aside></div>
     <div class="byline">
       <p><strong>Built by Joel Gonzales, founder of TherapyLog.</strong> Not a clinician.
       Last reviewed 8 September 2026. The calculator on this page runs the same code as the app;

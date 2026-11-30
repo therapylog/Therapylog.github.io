@@ -425,6 +425,30 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
 /* The share card (?og=1) in the one face. */
 .og h2{font-family:var(--font-ui);font-weight:500;font-size:58px;letter-spacing:-0.03em;line-height:1.08}
 .og-kicker{font-weight:500;letter-spacing:0.08em}
+
+/* W3: an article page's column and its sidebar. Below 960 the sidebar goes:
+   the page's own call to open the app stays in the article. */
+main.wrap>.ref-grid{max-width:none;display:grid;grid-template-columns:minmax(0,720px) minmax(260px,300px);gap:56px;align-items:start}
+.ref-main{min-width:0}
+.ref-main>*{max-width:720px}
+.ref-side{position:sticky;top:24px;display:flex;flex-direction:column;gap:14px;font-size:14.5px;line-height:1.5}
+.ref-side .shared{display:flex;flex-direction:column;gap:14px}
+.ref-box{padding:16px 18px;border-radius:var(--radius-lg);background:var(--color-surface);border:1px solid var(--color-divider)}
+.ref-label{font-size:13px;font-weight:500;color:var(--color-accent-300);margin:0 0 8px}
+.ref-toc ul,.ref-related ul{list-style:none;margin:0;padding:0}
+.ref-toc li{margin:0}
+.ref-toc a{display:block;padding:6px 0;color:var(--color-text);text-decoration:none;font-size:14px;line-height:1.4}
+.ref-toc a:hover{color:var(--color-accent)}
+.ref-track{border-color:color-mix(in srgb,var(--color-accent) 40%,transparent)}
+.ref-track-h{font-size:17px;font-weight:500;color:var(--color-text);margin:0 0 6px}
+.ref-track p{font-size:14px;color:var(--text2);margin:0 0 14px}
+.ref-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-accent);color:var(--color-accent);font-weight:500;text-decoration:none}
+.ref-btn:hover{background:color-mix(in srgb,var(--color-accent) 12%,transparent);text-decoration:none}
+.ref-related{padding:2px 4px}
+.ref-related a{display:block;padding:5px 0;color:var(--color-text);text-decoration:none}
+.ref-related a:hover{color:var(--color-accent)}
+h2[data-toc]{scroll-margin-top:16px}
+@media (max-width:960px){main.wrap>.ref-grid{display:block}.ref-side{display:none}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script></head>
 <body>
@@ -441,6 +465,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
   </div></header>
   <main class="wrap">
     <div class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/compounds/">Compounds</a> &rsaquo; Gonadorelin</div>
+<div class="ref-grid"><div class="ref-main">
 <!--tl:c-->    <h1>Gonadorelin: real GnRH, and why the interval between doses is the whole protocol</h1>
 
     <p class="lede">The hormone one step above luteinising hormone, used off-label to keep the testis working during testosterone therapy. It has the same knife-edge property kisspeptin does: pulses stimulate, continuous exposure shuts the axis down.</p>
@@ -462,22 +487,22 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </dl>
     </div>
 
-    <h2>Where it acts, and how that differs from hCG</h2>
+    <h2 id="where-it-acts-and-how-that-differs-from-hcg" data-toc>Where it acts, and how that differs from hCG</h2>
     <p><span class="ev ev-est">Established clinical use</span> Gonadotropin-releasing hormone is released by the hypothalamus in pulses roughly every ninety minutes and instructs the pituitary to secrete luteinising hormone and FSH. Gonadorelin is that decapeptide, synthesised. Given properly it raises your own LH, which then acts on the testis.</p>
     <p>That is a different intervention from <a href="/compounds/hcg/">hCG</a>, which skips the pituitary entirely and binds the LH receptor on the testis directly. Two consequences follow. Gonadorelin keeps the pituitary in the loop, so LH and FSH actually move and can be measured &mdash; the <a href="/markers/lh-fsh/">LH and FSH page</a> covers what that looks like. And it needs a pituitary able to respond, where hCG does not.</p>
     <p>The app models a half-life of about twenty minutes, which is the shortest of anything in this reference apart from sermorelin. That is not a flaw: native GnRH is cleared in minutes too, and the brevity is what makes a pulse a pulse.</p>
 
-    <h2>Continuous exposure does the opposite</h2>
+    <h2 id="continuous-exposure-does-the-opposite" data-toc>Continuous exposure does the opposite</h2>
     <p><span class="ev ev-est">Established clinical use</span> The pituitary gonadotroph responds to intermittent GnRH and desensitises under constant stimulation. This is not a subtlety &mdash; it is the basis of an entire drug class. Continuous GnRH agonists are used to suppress testosterone in prostate cancer and in precocious puberty, and they work precisely by overwhelming the receptor they stimulate.</p>
     <p>So the schedule is the drug. Properly spaced administration maintains testicular function; administration that is too frequent, or a preparation that releases slowly, produces chemical castration. The app&rsquo;s own drawbacks list says this in capitals and it is right to. It is also why the approved product is a pump that delivers a dose every ninety minutes, and why the subcutaneous schedules used in clinics are an approximation of that rather than the thing itself.</p>
     <p><span class="ev ev-off">Off-label or community practice</span> How good an approximation twice-daily injection is, against a pump running sixteen pulses a day, has not been established in trials. That is the honest gap in this protocol: the mechanism is textbook, the approved delivery is a pump, and the way it is actually used is neither.</p>
 
-    <h2>What to measure</h2>
+    <h2 id="what-to-measure" data-toc>What to measure</h2>
     <p>The app&rsquo;s panel is well matched to the mechanism. LH and FSH will show activity here, unlike on hCG where they stay suppressed, and an LH rise thirty to sixty minutes after a dose is a direct test that the pituitary responded. Total testosterone and estradiol follow, and testicular volume is the clinical endpoint the protocol exists for.</p>
     <p><span class="ev ev-off">Off-label or community practice</span> The approval is for diagnostic use and for a pump in hypogonadotropic hypogonadism. Subcutaneous use alongside testosterone therapy is off-label, and the preparations used are compounded. This site names no pharmacy or clinic.</p>
     <p>Anyone weighing this against hCG should know the comparison is not settled: hCG has far more use behind it for this purpose, gonadorelin has the more physiological mechanism, and no trial has compared them for testicular maintenance during testosterone therapy. That is a prescribing conversation, and anything on the drawbacks list below belongs in it.</p>
 
-    <h2>How long one dose lasts</h2>
+    <h2 id="how-long-one-dose-lasts" data-toc>How long one dose lasts</h2>
 
     <figure class="curve">
 <svg viewBox="0 0 720 300" role="img" aria-label="Modelled serum level after a single dose of Gonadorelin: rising to a peak at 9 min and falling to half the peak roughly one half-life (18 min) after that, shown as a percentage of the peak." xmlns="http://www.w3.org/2000/svg">
@@ -500,7 +525,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       steady-state calculator</a>, which runs the same function against whatever cadence you
       type.</p>
 
-    <h2>The dosing rows the app records</h2>
+    <h2 id="the-dosing-rows-the-app-records" data-toc>The dosing rows the app records</h2>
 
     <p><span class="ev ev-est">Established clinical use</span> Reproduced from the app&rsquo;s reference so you can
       see what it holds, not as a recommendation. Which row applies to a particular person, if
@@ -518,7 +543,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </table>
     </div>
 
-    <h2>What the app monitors alongside it</h2>
+    <h2 id="what-the-app-monitors-alongside-it" data-toc>What the app monitors alongside it</h2>
 
     <p>The panel below is the app&rsquo;s own monitoring note for Gonadorelin,
       verbatim. The analytes in it that have a page here are linked; those pages cover what each one measures, which assay produced it and how to read a trend.</p>
@@ -535,7 +560,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <li><a href="/markers/lh-fsh/">LH and FSH</a></li>
     </ul>
 
-    <h2>Drawbacks and risks the app records</h2>
+    <h2 id="drawbacks-and-risks-the-app-records" data-toc>Drawbacks and risks the app records</h2>
 
     <p>From the app&rsquo;s own entry, and the first item is not a side effect — it is the protocol failing in the exact opposite direction from the one intended.</p>
 
@@ -555,7 +580,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       weigh it against your history, your other medications and your bloodwork.</p>
     </div>
 
-    <h2>Interaction rules that name Gonadorelin</h2>
+    <h2 id="interaction-rules-that-name-gonadorelin" data-toc>Interaction rules that name Gonadorelin</h2>
 
     <p>From the app&rsquo;s interaction data, filtered so no rule naming a compound this
       site does not publish appears. Not exhaustive, and not a safety clearance: a combination
@@ -583,7 +608,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </div>
     </div>
 
-    <h2>Questions people actually ask</h2>
+    <h2 id="questions-people-actually-ask" data-toc>Questions people actually ask</h2>
 
     <h3>How is it different from hCG?</h3>
     <p>hCG binds the LH receptor on the testis directly and bypasses the pituitary; gonadorelin acts
@@ -600,7 +625,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
     <p>Nobody has established that. The approved delivery is a pump giving a dose roughly every ninety
          minutes; twice daily is a practical approximation with no trial behind it.</p>
 
-    <h2>Where the load-bearing numbers come from</h2>
+    <h2 id="where-the-load-bearing-numbers-come-from" data-toc>Where the load-bearing numbers come from</h2>
 
     <p>Named rather than linked. Publisher URLs move, and a citation that resolves to a
       404 two years from now is worse than one you can search for by name &mdash; every entry
@@ -621,6 +646,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <a href="/app?utm_source=tools&amp;utm_medium=web&amp;utm_campaign=compound-gonadorelin"
          id="tl-cta" data-campaign="compound-gonadorelin">Save this dose to your log</a>
     </div><!--/tl:c-->
+</div><aside class="ref-side" aria-label="On this page and related"><div class="shared"><nav class="ref-box ref-toc" aria-label="On this page"><p class="ref-label">On this page</p><ul><li><a href="#where-it-acts-and-how-that-differs-from-hcg">Where it acts, and how that differs from hCG</a></li><li><a href="#continuous-exposure-does-the-opposite">Continuous exposure does the opposite</a></li><li><a href="#what-to-measure">What to measure</a></li><li><a href="#how-long-one-dose-lasts">How long one dose lasts</a></li><li><a href="#the-dosing-rows-the-app-records">The dosing rows the app records</a></li><li><a href="#what-the-app-monitors-alongside-it">What the app monitors alongside it</a></li><li><a href="#drawbacks-and-risks-the-app-records">Drawbacks and risks the app records</a></li><li><a href="#interaction-rules-that-name-gonadorelin">Interaction rules that name Gonadorelin</a></li><li><a href="#questions-people-actually-ask">Questions people actually ask</a></li><li><a href="#where-the-load-bearing-numbers-come-from">Where the load-bearing numbers come from</a></li></ul></nav><div class="ref-box ref-track"><p class="ref-track-h">Track it in TherapyLog</p><p>Log doses and sites, see the estimated level, and check it against your stack.</p><a class="ref-btn" href="/app">Open the app</a></div><div class="ref-related"><p class="ref-label">Related tools</p><ul><li><a href="/tools/half-life-calculator/">Half-life and steady-state calculator</a></li><li><a href="/tools/stack-checker/">Combination checker</a></li></ul></div></div></aside></div>
     <div class="byline">
       <p><strong>Built by Joel Gonzales, founder of TherapyLog.</strong> Not a clinician.
       Last reviewed 8 September 2026. The calculator on this page runs the same code as the app;

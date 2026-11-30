@@ -425,6 +425,30 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
 /* The share card (?og=1) in the one face. */
 .og h2{font-family:var(--font-ui);font-weight:500;font-size:58px;letter-spacing:-0.03em;line-height:1.08}
 .og-kicker{font-weight:500;letter-spacing:0.08em}
+
+/* W3: an article page's column and its sidebar. Below 960 the sidebar goes:
+   the page's own call to open the app stays in the article. */
+main.wrap>.ref-grid{max-width:none;display:grid;grid-template-columns:minmax(0,720px) minmax(260px,300px);gap:56px;align-items:start}
+.ref-main{min-width:0}
+.ref-main>*{max-width:720px}
+.ref-side{position:sticky;top:24px;display:flex;flex-direction:column;gap:14px;font-size:14.5px;line-height:1.5}
+.ref-side .shared{display:flex;flex-direction:column;gap:14px}
+.ref-box{padding:16px 18px;border-radius:var(--radius-lg);background:var(--color-surface);border:1px solid var(--color-divider)}
+.ref-label{font-size:13px;font-weight:500;color:var(--color-accent-300);margin:0 0 8px}
+.ref-toc ul,.ref-related ul{list-style:none;margin:0;padding:0}
+.ref-toc li{margin:0}
+.ref-toc a{display:block;padding:6px 0;color:var(--color-text);text-decoration:none;font-size:14px;line-height:1.4}
+.ref-toc a:hover{color:var(--color-accent)}
+.ref-track{border-color:color-mix(in srgb,var(--color-accent) 40%,transparent)}
+.ref-track-h{font-size:17px;font-weight:500;color:var(--color-text);margin:0 0 6px}
+.ref-track p{font-size:14px;color:var(--text2);margin:0 0 14px}
+.ref-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-accent);color:var(--color-accent);font-weight:500;text-decoration:none}
+.ref-btn:hover{background:color-mix(in srgb,var(--color-accent) 12%,transparent);text-decoration:none}
+.ref-related{padding:2px 4px}
+.ref-related a{display:block;padding:5px 0;color:var(--color-text);text-decoration:none}
+.ref-related a:hover{color:var(--color-accent)}
+h2[data-toc]{scroll-margin-top:16px}
+@media (max-width:960px){main.wrap>.ref-grid{display:block}.ref-side{display:none}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script></head>
 <body>
@@ -441,6 +465,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
   </div></header>
   <main class="wrap">
     <div class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/compounds/">Compounds</a> &rsaquo; Testosterone Pellets</div>
+<div class="ref-grid"><div class="ref-main">
 <!--tl:c-->    <h1>Testosterone pellets: steady levels, and no way to take them back</h1>
 
     <p class="lede">The flattest testosterone curve available, bought with the one property no other route has: once the pellets are in, the dose is fixed until they dissolve. Everything worth knowing about this route follows from that single fact.</p>
@@ -455,22 +480,22 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </dl>
     </div>
 
-    <h2>How the release works</h2>
+    <h2 id="how-the-release-works" data-toc>How the release works</h2>
     <p><span class="ev ev-est">Established clinical use</span> Pellets are small crystalline cylinders of testosterone, typically 75 mg each, placed in subcutaneous fat through a trocar under local anaesthetic, usually in the upper outer buttock. They have no ester and no carrier oil: release is governed by surface dissolution of the crystal itself, which is why the curve is so flat and why it stretches over months rather than days.</p>
     <p>That also means there is no half-life to model in the usual sense, which is why the fact box above carries no pharmacokinetic rows &mdash; the app holds none for this entry. The release profile is a slow decline over three to six months rather than a repeating peak and trough, and the level people describe as a trough is the tail end before the next insertion.</p>
     <p>The flatness is the genuine advantage. Someone whose symptoms track the injection cycle &mdash; good for four days, flat for three &mdash; is describing a problem this route does not have. Adherence is the other: two or three appointments a year replaces a weekly task.</p>
 
-    <h2>The irreversibility is the whole risk</h2>
+    <h2 id="the-irreversibility-is-the-whole-risk" data-toc>The irreversibility is the whole risk</h2>
     <p>Every other testosterone route can be stopped. A gel is washed off, an injection is not repeated, a tablet is not taken. A pellet keeps releasing for months regardless of what anyone learns in the meantime. <span class="ev ev-off">Off-label or community practice</span> If the amount turns out to be too high &mdash; haematocrit climbing, estradiol symptomatic, mood worsening &mdash; the options are to manage around it or to have the pellets surgically removed, and removal is not always straightforward once they have partly dissolved.</p>
     <p>That is why the first insertion is the one that deserves the most conservatism, and why people already established on injections have more information to size it with than someone starting from scratch. It is also why the app puts haematocrit at four weeks post-insertion on the monitoring list rather than at the usual interval: the point is to catch a problem while there is still time to plan around it.</p>
     <p>Extrusion &mdash; a pellet working its way back out through the insertion site &mdash; happens in a small percentage of procedures, and site infection is uncommon but real. Both are procedural risks that the other routes do not have at all, and both are reasons the insertion site is on the monitoring list.</p>
 
-    <h2>Approved product, and the compounded parallel</h2>
+    <h2 id="approved-product-and-the-compounded-parallel" data-toc>Approved product, and the compounded parallel</h2>
     <p><span class="ev ev-est">Established clinical use</span> There is an FDA-approved pellet product, which is unusual in this reference and means a real manufacturing standard and a real label. There is also a large parallel market in compounded pellets used in hormone-therapy practices, and those are not the same thing: a compounded pellet has not been through the approval process, its dose consistency depends on the compounder, and pellets in particular are a formulation where crystal size and packing affect the release rate.</p>
     <p>That distinction is worth asking about directly, because both are described with the same word. This site names no clinic and no pharmacy.</p>
     <p>Monitoring is drawn at two points for a reason: about four weeks after insertion, near the peak of the release, and again just before the next insertion, at the trough. Two numbers three months apart describe the curve; one number does not tell you which part of it you measured. Everything about whether this route suits a particular person is a prescribing conversation, and it is one to have before the first insertion rather than after.</p>
 
-    <h2>The dosing rows the app records</h2>
+    <h2 id="the-dosing-rows-the-app-records" data-toc>The dosing rows the app records</h2>
 
     <p><span class="ev ev-est">Established clinical use</span> Reproduced from the app&rsquo;s reference so you can
       see what it holds, not as a recommendation. Which row applies to a particular person, if
@@ -488,7 +513,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </table>
     </div>
 
-    <h2>What the app monitors alongside it</h2>
+    <h2 id="what-the-app-monitors-alongside-it" data-toc>What the app monitors alongside it</h2>
 
     <p>The panel below is the app&rsquo;s own monitoring note for Testosterone Pellets,
       verbatim. The analytes in it that have a page here are linked; those pages cover what each one measures, which assay produced it and how to read a trend.</p>
@@ -506,7 +531,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <li><a href="/markers/hematocrit-on-trt/">Hematocrit on testosterone therapy</a></li>
     </ul>
 
-    <h2>Drawbacks and risks the app records</h2>
+    <h2 id="drawbacks-and-risks-the-app-records" data-toc>Drawbacks and risks the app records</h2>
 
     <p>From the app&rsquo;s own entry, and the first and last items are the same problem stated twice — which is a fair reflection of how much it dominates this route.</p>
 
@@ -526,7 +551,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       weigh it against your history, your other medications and your bloodwork.</p>
     </div>
 
-    <h2>Questions people actually ask</h2>
+    <h2 id="questions-people-actually-ask" data-toc>Questions people actually ask</h2>
 
     <h3>Can pellets be removed if something goes wrong?</h3>
     <p>Surgically, yes, and it is not always simple once they have begun dissolving. That is the
@@ -544,7 +569,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
          clearance of a depot. The profile is a months-long decline, not a repeating curve, so a
          half-life would not describe it.</p>
 
-    <h2>Where the load-bearing numbers come from</h2>
+    <h2 id="where-the-load-bearing-numbers-come-from" data-toc>Where the load-bearing numbers come from</h2>
 
     <p>Named rather than linked. Publisher URLs move, and a citation that resolves to a
       404 two years from now is worse than one you can search for by name &mdash; every entry
@@ -565,6 +590,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <a href="/app?utm_source=tools&amp;utm_medium=web&amp;utm_campaign=compound-testosterone-pellets"
          id="tl-cta" data-campaign="compound-testosterone-pellets">Save this dose to your log</a>
     </div><!--/tl:c-->
+</div><aside class="ref-side" aria-label="On this page and related"><div class="shared"><nav class="ref-box ref-toc" aria-label="On this page"><p class="ref-label">On this page</p><ul><li><a href="#how-the-release-works">How the release works</a></li><li><a href="#the-irreversibility-is-the-whole-risk">The irreversibility is the whole risk</a></li><li><a href="#approved-product-and-the-compounded-parallel">Approved product, and the compounded parallel</a></li><li><a href="#the-dosing-rows-the-app-records">The dosing rows the app records</a></li><li><a href="#what-the-app-monitors-alongside-it">What the app monitors alongside it</a></li><li><a href="#drawbacks-and-risks-the-app-records">Drawbacks and risks the app records</a></li><li><a href="#questions-people-actually-ask">Questions people actually ask</a></li><li><a href="#where-the-load-bearing-numbers-come-from">Where the load-bearing numbers come from</a></li></ul></nav><div class="ref-box ref-track"><p class="ref-track-h">Track it in TherapyLog</p><p>Log doses and sites, see the estimated level, and check it against your stack.</p><a class="ref-btn" href="/app">Open the app</a></div></div></aside></div>
     <div class="byline">
       <p><strong>Built by Joel Gonzales, founder of TherapyLog.</strong> Not a clinician.
       Last reviewed 8 September 2026. The calculator on this page runs the same code as the app;

@@ -386,7 +386,9 @@ function contentOf(html) {
       at = j + m[1].length;
     }
   });
-  return parts.join('\n\u0000\n');
+  /* The template's own heading anchors (W3's "On this page") are not
+     content: adding them must not re-date a page. */
+  return parts.join('\n\u0000\n').replace(/ id="[^"]*" data-toc/g, '');
 }
 
 /* The page as it was before the markers, for dates stored under a
@@ -396,14 +398,64 @@ function withoutMarks(html) {
 }
 
 /* Assemble. `body` is the page's own markup; everything else is chrome. */
+/* ---- W3: the reference sidebar ----------------------------------------- */
+/* An article page (compound, marker, tool: three levels deep) gets the
+   design's sidebar: "On this page" from its own headings, "Track it in
+   TherapyLog", and up to three related tools taken from the tool links the
+   page already makes. The headings get anchors to link to, marked data-toc
+   so contentOf ignores them. The sidebar is marked "shared": it is the same
+   on every page of a type, so it is not authored prose
+   (validate-public-pages strips it before counting words). */
+const TRACK = {
+  compounds: 'Log doses and sites, see the estimated level, and check it against your stack.',
+  markers: 'Log your panels and see this marker on its reference band, panel after panel.',
+  tools: 'The same maths sits in the app, next to your log and your protocol.'
+};
+const plain = (h) => h.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+const slugOf = (t) => t.toLowerCase().replace(/&[a-z]+;|&#\d+;/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
+function withAnchors(body) {
+  const seen = {};
+  const heads = [];
+  const out = body.replace(/<h2>([\s\S]*?)<\/h2>/g, (m, inner) => {
+    let id = slugOf(plain(inner)) || 'section';
+    if (seen[id]) id += '-' + (++seen[id]); else seen[id] = 1;
+    heads.push({ id, text: plain(inner) });
+    return `<h2 id="${id}" data-toc>${inner}</h2>`;
+  });
+  return { body: out, heads };
+}
+function sidebar(o, heads, body) {
+  const section = (String(o.canonical || '').replace(SITE, '').split('/')[1]) || '';
+  const self = String(o.canonical || '').replace(SITE, '');
+  const tools = [];
+  for (const m of body.matchAll(/<a href="(\/tools\/[a-z0-9-]+\/(?:[a-z0-9-]+\/)?)"[^>]*>([\s\S]*?)<\/a>/g)) {
+    const href = m[1], text = plain(m[2]);
+    if (href === self || !text || text.length > 70 || tools.some((x) => x.href === href)) continue;
+    tools.push({ href, text: text.charAt(0).toUpperCase() + text.slice(1) });
+    if (tools.length === 3) break;
+  }
+  return [
+    '<aside class="ref-side" aria-label="On this page and related"><div class="shared">',
+    heads.length > 2 ? `<nav class="ref-box ref-toc" aria-label="On this page"><p class="ref-label">On this page</p><ul>${heads.map((h) => `<li><a href="#${h.id}">${h.text}</a></li>`).join('')}</ul></nav>` : '',
+    `<div class="ref-box ref-track"><p class="ref-track-h">Track it in TherapyLog</p><p>${TRACK[section] || TRACK.tools}</p><a class="ref-btn" href="/app">Open the app</a></div>`,
+    tools.length ? `<div class="ref-related"><p class="ref-label">Related tools</p><ul>${tools.map((x) => `<li><a href="${x.href}">${esc(x.text)}</a></li>`).join('')}</ul></div>` : '',
+    '</div></aside>'
+  ].filter(Boolean).join('');
+}
+
 function page(o) {
+  const article = o.trail && o.trail.length >= 3;
+  const a = article ? withAnchors(o.body.replace(/\s+$/, '')) : null;
+  const bodyHtml = article
+    ? '<div class="ref-grid"><div class="ref-main">\n' + mark(a.body) + '\n</div>' + sidebar(o, a.heads, a.body) + '</div>'
+    : mark(o.body.replace(/\s+$/, ''));
   return [
     head(o),
     '<body>',
     siteHeader(o.canonical),
     '  <main class="wrap">',
     crumbs(o.trail && o.trail.length > 1 ? o.trail : null).replace(/\n$/, ''),
-    mark(o.body.replace(/\s+$/, '')),
+    bodyHtml,
     byline(o.dateModified === undefined ? '' : o.reviewed),
     disclaimer(o.calcDisclaimer !== false),
     '  </main>',

@@ -425,6 +425,30 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
 /* The share card (?og=1) in the one face. */
 .og h2{font-family:var(--font-ui);font-weight:500;font-size:58px;letter-spacing:-0.03em;line-height:1.08}
 .og-kicker{font-weight:500;letter-spacing:0.08em}
+
+/* W3: an article page's column and its sidebar. Below 960 the sidebar goes:
+   the page's own call to open the app stays in the article. */
+main.wrap>.ref-grid{max-width:none;display:grid;grid-template-columns:minmax(0,720px) minmax(260px,300px);gap:56px;align-items:start}
+.ref-main{min-width:0}
+.ref-main>*{max-width:720px}
+.ref-side{position:sticky;top:24px;display:flex;flex-direction:column;gap:14px;font-size:14.5px;line-height:1.5}
+.ref-side .shared{display:flex;flex-direction:column;gap:14px}
+.ref-box{padding:16px 18px;border-radius:var(--radius-lg);background:var(--color-surface);border:1px solid var(--color-divider)}
+.ref-label{font-size:13px;font-weight:500;color:var(--color-accent-300);margin:0 0 8px}
+.ref-toc ul,.ref-related ul{list-style:none;margin:0;padding:0}
+.ref-toc li{margin:0}
+.ref-toc a{display:block;padding:6px 0;color:var(--color-text);text-decoration:none;font-size:14px;line-height:1.4}
+.ref-toc a:hover{color:var(--color-accent)}
+.ref-track{border-color:color-mix(in srgb,var(--color-accent) 40%,transparent)}
+.ref-track-h{font-size:17px;font-weight:500;color:var(--color-text);margin:0 0 6px}
+.ref-track p{font-size:14px;color:var(--text2);margin:0 0 14px}
+.ref-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-accent);color:var(--color-accent);font-weight:500;text-decoration:none}
+.ref-btn:hover{background:color-mix(in srgb,var(--color-accent) 12%,transparent);text-decoration:none}
+.ref-related{padding:2px 4px}
+.ref-related a{display:block;padding:5px 0;color:var(--color-text);text-decoration:none}
+.ref-related a:hover{color:var(--color-accent)}
+h2[data-toc]{scroll-margin-top:16px}
+@media (max-width:960px){main.wrap>.ref-grid{display:block}.ref-side{display:none}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script></head>
 <body>
@@ -441,33 +465,34 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
   </div></header>
   <main class="wrap">
     <div class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/markers/">Lab markers</a> &rsaquo; DHT (dihydrotestosterone)</div>
+<div class="ref-grid"><div class="ref-main">
 <!--tl:c-->    <h1>DHT (dihydrotestosterone): what the result means, and what lowering it costs</h1>
 
     <p class="lede">Almost every page about DHT treats it as a number to get rid of. The more useful questions are what a serum DHT result can actually tell you — which is less than you would hope — and what you give up if you decide to suppress it.</p>
 
     <div class="updated">Last reviewed: 8 September 2026</div>
 
-    <h2>DHT is not a stronger testosterone. It is a different compartment.</h2>
+    <h2 id="dht-is-not-a-stronger-testosterone-it-is-a-different-compart" data-toc>DHT is not a stronger testosterone. It is a different compartment.</h2>
     <p>Dihydrotestosterone is testosterone with a single double bond reduced away. The enzyme that does it, 5-alpha-reductase, comes in two main isoforms with different homes: type 1 in skin, sebaceous glands and liver, type 2 in the prostate, genital skin and the hair follicle. The reaction runs one way. DHT cannot be converted back to testosterone, and it is not a substrate for aromatase, so unlike testosterone it never becomes estradiol.</p>
     <p><span class="ev ev-est">Established clinical use</span> At the androgen receptor DHT is the stronger ligand. In classical binding work on the human androgen receptor, DHT bound with roughly twice the affinity of testosterone, and testosterone came off the receptor about five times faster <sup class="cite"><a href="#src-1">1</a></sup>. That is where the folk version comes from — <em>DHT is the real androgen, testosterone is just the precursor</em>. The same experiments undercut it: at high enough concentrations, testosterone occupied and activated the receptor much as DHT did <sup class="cite"><a href="#src-1">1</a></sup>. Greater potency is not exclusivity.</p>
     <p><span class="ev ev-est">Established clinical use</span> The second point is the one most pages skip. Blood is not where DHT does its work. Circulating DHT sits at roughly a tenth of circulating testosterone, because most DHT is made inside target tissue from testosterone that arrived there, used locally, and only then leaked out — and intracellular androgen concentrations in androgen-sensitive tissue are substantially independent of circulating concentrations <sup class="cite"><a href="#src-2">2</a></sup>. A serum DHT is a spillover reading from a process happening somewhere you are not sampling. It is a real measurement. It is a weak proxy for what your scalp or prostate is seeing.</p>
 
-    <h2>Three units and an assay that changes the answer</h2>
+    <h2 id="three-units-and-an-assay-that-changes-the-answer" data-toc>Three units and an assay that changes the answer</h2>
     <p>DHT is reported in at least three units, and the spread between them is wide enough to cause real errors. The canonical unit here is ng/dL. A pg/mL figure is ten times the ng/dL figure, so 450 pg/mL and 45 ng/dL are the same blood. A nmol/L figure is the ng/dL figure divided by 29.04, so a generic 30–85 ng/dL band is 300–850 pg/mL, or 1.03–2.93 nmol/L. The predictable failure is seeing 450 on a report written in pg/mL, comparing it against a range written in ng/dL, and concluding you are five times over the top when you are sitting mid-band. Check the unit before you interpret the number, and use the interval your own laboratory printed rather than any generic band, including the one on this page.</p>
     <p><span class="ev ev-est">Established clinical use</span> Method matters more for DHT than for almost any other androgen, for the same reason it matters for estradiol in men: the analyte sits near the bottom of what an immunoassay resolves, and the compound it most resembles chemically is present at ten times the concentration. When a validated LC-MS/MS method was compared with established immunoassay methods, serum DHT read consistently lower by mass spectrometry, and chromatographic clean-up before the immunoassay narrowed the gap — the signature of interfering substances rather than of genuinely higher DHT <sup class="cite"><a href="#src-3">3</a></sup>. The same work found even the collection tube could shift results, with fluoride tubes giving DHT around 15% lower than plain tubes <sup class="cite"><a href="#src-3">3</a></sup>. The parallel argument for estradiol is laid out <a href="/markers/estradiol-sensitive-vs-standard/">here</a>.</p>
     <p>The practical consequence is dull and important. Record the method beside every DHT you log. An immunoassay DHT and an LC-MS/MS DHT drawn a month apart are not two points on a trend; they are two different measurements sharing a name. If a DHT looks high and the report does not say how it was produced, the first question is not what to do about the level.</p>
 
-    <h2>Why DHT climbs on testosterone therapy, and why gels climb hardest</h2>
+    <h2 id="why-dht-climbs-on-testosterone-therapy-and-why-gels-climb-ha" data-toc>Why DHT climbs on testosterone therapy, and why gels climb hardest</h2>
     <p><span class="ev ev-est">Established clinical use</span> DHT rises when testosterone rises, roughly in proportion, because testosterone is the substrate. Less widely known is that the route changes the ratio and not only the level. A steady-state comparison of a transdermal testosterone patch against a transdermal gel in hypogonadal men found DHT concentrations and DHT/testosterone ratios two- to three-fold higher on the gel <sup class="cite"><a href="#src-4">4</a></sup>. Manufacturer labelling for a testosterone gel reports DHT rising in parallel with testosterone throughout treatment, with steady-state DHT/testosterone ratios of roughly 0.23 to 0.33 depending on how much was applied <sup class="cite"><a href="#src-5">5</a></sup>.</p>
     <p>The mechanism is not mysterious. Skin is rich in 5-alpha-reductase and a gel is spread across a large area of it, so a meaningful fraction of the dose is reduced on the way in. An injection largely bypasses that. This is worth knowing before you reach for a pathological explanation: a raised DHT and a raised DHT/testosterone ratio on a transdermal preparation is the expected pharmacology of that route. The same absolute number would mean something different on an injectable.</p>
     <p><span class="ev ev-est">Established clinical use</span> Whether the elevation causes harm is a separate question, and the honest answer is that the evidence is thinner than either camp claims. The most thorough review of the subject concluded that available data are limited by the absence of large, long, well-controlled trials, and that on balance modest elevations of circulating DHT during testosterone replacement do not appear to have adverse effects <sup class="cite"><a href="#src-2">2</a></sup>. That is a cautious conclusion, not a clean bill of health. It sits alongside practice: the Endocrine Society guideline builds monitoring around symptoms, serum testosterone, haematocrit and prostate assessment, and does not make DHT a routine monitoring target <sup class="cite"><a href="#src-6">6</a></sup>. If a high DHT on a gel is bothering you, the lever that moves it is the route, and route is a prescription decision — take the result, with its method and its units, to the clinician who prescribes for you.</p>
 
-    <h2>Hair loss is a sensitivity, not a level</h2>
+    <h2 id="hair-loss-is-a-sensitivity-not-a-level" data-toc>Hair loss is a sensitivity, not a level</h2>
     <p><span class="ev ev-est">Established clinical use</span> Hair is the most common reason people order a DHT, and it is the question the test is least able to answer. When serum DHT was measured in people with androgenetic alopecia and compared with controls, mean DHT did not differ significantly between the groups, and higher DHT did not track with more advanced alopecia; raised concentrations turned up in the control group as well <sup class="cite"><a href="#src-7">7</a></sup>. The authors' own conclusion was that the decisive variable is the genetically determined sensitivity of the follicle, not the amount of DHT available to it <sup class="cite"><a href="#src-7">7</a></sup>.</p>
     <p><span class="ev ev-theo">Animal-only or theoretical</span> That fits the compartment argument above. Balding and non-balding scalp differ in local 5-alpha-reductase activity and androgen receptor density, so the exposure that matters is generated and read inside the follicle, largely uncoupled from what is circulating <sup class="cite"><a href="#src-2">2</a></sup>. This is mechanism and extrapolation rather than a demonstrated causal chain in individual people, and it should be held loosely — but it explains the observation cleanly. Two men with identical serum DHT can have entirely different scalps.</p>
     <p>So here is what a DHT result cannot do. It cannot tell you whether you will lose hair. It cannot tell you that you have too much DHT for your follicles, because there is no threshold to compare against. A DHT inside 30–85 ng/dL does not protect you, and one above 85 ng/dL is not a diagnosis. Being outside a generic band is not a finding. If your hair is receding, the informative examination is of your scalp and your family history, not of your serum.</p>
 
-    <h2>What suppression actually costs</h2>
+    <h2 id="what-suppression-actually-costs" data-toc>What suppression actually costs</h2>
     <p><span class="ev ev-est">Established clinical use</span> 5-alpha-reductase inhibitors work, in the narrow sense that they do what they promise to the number. In a year-long randomised placebo-controlled trial, dutasteride suppressed serum DHT by about 94% and finasteride by about 73% at the doses studied, while serum testosterone rose transiently <sup class="cite"><a href="#src-8">8</a></sup>. Dutasteride inhibits both isoforms; finasteride is selective for type 2, which is why one suppresses more deeply than the other. If your only objective is a lower DHT on a report, these drugs deliver it comprehensively.</p>
     <p><span class="ev ev-off">Off-label or community practice</span> Adding a 5-alpha-reductase inhibitor to testosterone therapy specifically to blunt the DHT rise is common in this community and among some clinicians who prescribe testosterone, but it is not an approved indication — the licensed indications are male pattern hair loss and benign prostatic hyperplasia. What the trial evidence says about the cost is genuinely mixed. A meta-analysis of randomised controlled trials found these drugs associated with increased sexual dysfunction overall, with pooled relative risks above one for erectile dysfunction and for reduced libido in men treated for prostate enlargement, while the same association in the hair-loss trials was smaller and did not reach statistical significance <sup class="cite"><a href="#src-9">9</a></sup>.</p>
     <p>That inconsistency deserves stating rather than smoothing. A review of the same drug class from a urological perspective reached close to the opposite conclusion: that 5-alpha-reductase inhibitors do not cause erectile dysfunction to a clinically significant degree, and that DHT is less relevant than testosterone to erectile function in the first place <sup class="cite"><a href="#src-10">10</a></sup>. Both readings are defensible from the published data. What they share is that the effect, where it exists, is a minority effect. The community claim that these drugs reliably destroy libido is not supported by the trials. Neither is the counter-claim that the risk is zero.</p>
@@ -484,7 +509,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
     </div>
     <p>The shape of the decision is therefore this: a drug that reliably removes most of your circulating DHT, in exchange for a modest and contested increase in sexual and mood adverse effects, plus a rare, unresolved and severe tail the literature has not settled. That is a real trade with real numbers on both sides — not a free win, and not a catastrophe. It is also not a trade to make from a lab result, because the lab result cannot tell you how likely you are to lose hair in the first place. Take the question, the DHT value, its assay method and your actual scalp to the clinician who would write the prescription, monitor it and stop it. That is the person who has to hold both halves of the trade.</p>
 
-    <h2>What the app records for this marker</h2>
+    <h2 id="what-the-app-records-for-this-marker" data-toc>What the app records for this marker</h2>
 
     <div class="facts">
       <dl>
@@ -528,7 +553,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
     </div>
 
     <div class="shared">
-    <h2>Your lab's range wins</h2>
+    <h2 id="your-lab-s-range-wins" data-toc>Your lab's range wins</h2>
     <p>The reference interval printed on your own report is the one that counts, and it is the
     one TherapyLog flags against when your report carries it. That is not deference for its own
     sake: a reference interval belongs to the assay, the instrument and the population the lab
@@ -542,7 +567,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
     chart.</p>
     </div>
 
-    <h2>Compounds whose monitoring panel includes this marker</h2>
+    <h2 id="compounds-whose-monitoring-panel-includes-this-marker" data-toc>Compounds whose monitoring panel includes this marker</h2>
 
     <p>Generated by matching this marker's own aliases against the monitoring note on every
       compound in the app's reference, so the list is the app's, not an author's.</p>
@@ -552,7 +577,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <li>Proviron <span class="src">Free Testosterone; SHBG; Estradiol (E2); Lipid panel; DHT</span></li>
     </ul>
 
-    <h2>Questions people actually ask</h2>
+    <h2 id="questions-people-actually-ask" data-toc>Questions people actually ask</h2>
 
     <h3>What is a normal DHT level?</h3>
     <p>A commonly quoted adult male range is 30 to 85 ng/dL, which is 300 to 850 pg/mL or 1.03 to
@@ -607,7 +632,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
            looks ten times larger than the range it is being compared against. Check the unit printed
            on the report before drawing any conclusion from the value.</p>
 
-    <h2>Sources</h2>
+    <h2 id="sources" data-toc>Sources</h2>
 
     <p>Every claim above that is not a definition is either labelled by evidence tier or
     carries a numbered reference to one of these.</p>
@@ -672,6 +697,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <a href="/app?utm_source=tools&amp;utm_medium=web&amp;utm_campaign=dht"
          id="tl-cta" data-campaign="dht">Log your bloodwork</a>
     </div><!--/tl:c-->
+</div><aside class="ref-side" aria-label="On this page and related"><div class="shared"><nav class="ref-box ref-toc" aria-label="On this page"><p class="ref-label">On this page</p><ul><li><a href="#dht-is-not-a-stronger-testosterone-it-is-a-different-compart">DHT is not a stronger testosterone. It is a different compartment.</a></li><li><a href="#three-units-and-an-assay-that-changes-the-answer">Three units and an assay that changes the answer</a></li><li><a href="#why-dht-climbs-on-testosterone-therapy-and-why-gels-climb-ha">Why DHT climbs on testosterone therapy, and why gels climb hardest</a></li><li><a href="#hair-loss-is-a-sensitivity-not-a-level">Hair loss is a sensitivity, not a level</a></li><li><a href="#what-suppression-actually-costs">What suppression actually costs</a></li><li><a href="#what-the-app-records-for-this-marker">What the app records for this marker</a></li><li><a href="#your-lab-s-range-wins">Your lab's range wins</a></li><li><a href="#compounds-whose-monitoring-panel-includes-this-marker">Compounds whose monitoring panel includes this marker</a></li><li><a href="#questions-people-actually-ask">Questions people actually ask</a></li><li><a href="#sources">Sources</a></li></ul></nav><div class="ref-box ref-track"><p class="ref-track-h">Track it in TherapyLog</p><p>Log your panels and see this marker on its reference band, panel after panel.</p><a class="ref-btn" href="/app">Open the app</a></div></div></aside></div>
     <div class="byline">
       <p><strong>Built by Joel Gonzales, founder of TherapyLog.</strong> Not a clinician.
       Last reviewed 8 September 2026. The calculator on this page runs the same code as the app;

@@ -425,6 +425,30 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
 /* The share card (?og=1) in the one face. */
 .og h2{font-family:var(--font-ui);font-weight:500;font-size:58px;letter-spacing:-0.03em;line-height:1.08}
 .og-kicker{font-weight:500;letter-spacing:0.08em}
+
+/* W3: an article page's column and its sidebar. Below 960 the sidebar goes:
+   the page's own call to open the app stays in the article. */
+main.wrap>.ref-grid{max-width:none;display:grid;grid-template-columns:minmax(0,720px) minmax(260px,300px);gap:56px;align-items:start}
+.ref-main{min-width:0}
+.ref-main>*{max-width:720px}
+.ref-side{position:sticky;top:24px;display:flex;flex-direction:column;gap:14px;font-size:14.5px;line-height:1.5}
+.ref-side .shared{display:flex;flex-direction:column;gap:14px}
+.ref-box{padding:16px 18px;border-radius:var(--radius-lg);background:var(--color-surface);border:1px solid var(--color-divider)}
+.ref-label{font-size:13px;font-weight:500;color:var(--color-accent-300);margin:0 0 8px}
+.ref-toc ul,.ref-related ul{list-style:none;margin:0;padding:0}
+.ref-toc li{margin:0}
+.ref-toc a{display:block;padding:6px 0;color:var(--color-text);text-decoration:none;font-size:14px;line-height:1.4}
+.ref-toc a:hover{color:var(--color-accent)}
+.ref-track{border-color:color-mix(in srgb,var(--color-accent) 40%,transparent)}
+.ref-track-h{font-size:17px;font-weight:500;color:var(--color-text);margin:0 0 6px}
+.ref-track p{font-size:14px;color:var(--text2);margin:0 0 14px}
+.ref-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-accent);color:var(--color-accent);font-weight:500;text-decoration:none}
+.ref-btn:hover{background:color-mix(in srgb,var(--color-accent) 12%,transparent);text-decoration:none}
+.ref-related{padding:2px 4px}
+.ref-related a{display:block;padding:5px 0;color:var(--color-text);text-decoration:none}
+.ref-related a:hover{color:var(--color-accent)}
+h2[data-toc]{scroll-margin-top:16px}
+@media (max-width:960px){main.wrap>.ref-grid{display:block}.ref-side{display:none}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script></head>
 <body>
@@ -441,6 +465,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
   </div></header>
   <main class="wrap">
     <div class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/compounds/">Compounds</a> &rsaquo; SLU-PP-332</div>
+<div class="ref-grid"><div class="ref-main">
 <!--tl:c-->    <h1>SLU-PP-332: an exercise mimetic with no human data whatsoever</h1>
 
     <p class="lede">This page exists to describe a compound accurately rather than to help anyone use it. Every published result comes from rodents, no human has been dosed in a study, and there is no dose to report. That is the whole picture, and it is worth understanding as an example of how early a compound can be while still circulating.</p>
@@ -473,22 +498,22 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </dl>
     </div>
 
-    <h2>What a pan-ERR agonist does</h2>
+    <h2 id="what-a-pan-err-agonist-does" data-toc>What a pan-ERR agonist does</h2>
     <p><span class="ev ev-est">Established clinical use</span> The estrogen-related receptors &mdash; ERR&alpha;, ERR&beta; and ERR&gamma; &mdash; are nuclear receptors that, despite the name, are not activated by oestrogen. They regulate mitochondrial biogenesis, oxidative metabolism and the expression programme that endurance training switches on in skeletal muscle. That biology is well established and independent of any particular drug.</p>
     <p>SLU-PP-332 is a synthetic agonist at all three. The reasoning behind it is direct: if endurance exercise produces its metabolic adaptations partly through this pathway, an agonist might reproduce some of them. The term &ldquo;exercise mimetic&rdquo; describes that intent, and it is an intent rather than a demonstrated result.</p>
     <p><span class="ev ev-theo">Animal-only or theoretical</span> In published mouse work the compound increased fatty-acid oxidation, extended running capacity on a treadmill and reduced fat mass without a change in food intake or in voluntary activity. Those are real, reported findings in mice. Half-life in the rodent data is short, on the order of a couple of hours, which is one of several reasons a human schedule cannot be inferred from them.</p>
 
-    <h2>Why there is no dose on this page</h2>
+    <h2 id="why-there-is-no-dose-on-this-page" data-toc>Why there is no dose on this page</h2>
     <p><span class="ev ev-theo">Animal-only or theoretical</span> The app&rsquo;s own entry records no established human dose, and this page does not invent one. No phase I study has been published, so nothing is known about human pharmacokinetics, tolerated exposure, or which of the rodent effects translate. Interspecies scaling from a mouse dose is a method for designing a first-in-human study, not for choosing what to take.</p>
     <p>The gap matters more here than it would for a compound with a long clinical history in a different indication. Nuclear receptor agonists act by changing gene expression across many tissues, and the receptors here are expressed in heart, kidney and liver as well as in skeletal muscle. A compound that shifts the oxidative programme everywhere is not obviously benign because the muscle result looked good, and cardiac effects in particular are the sort of thing a phase I study exists to detect.</p>
     <p>It is also worth naming what a research chemical is. Material sold under this name has not been through any pharmaceutical quality process, identity and purity rest on the seller&rsquo;s own certificate, and there is no regulator between that certificate and the buyer. This site names no vendor.</p>
 
-    <h2>The comparison that actually matters</h2>
+    <h2 id="the-comparison-that-actually-matters" data-toc>The comparison that actually matters</h2>
     <p>Endurance exercise is the intervention this compound is named after, and it has outcome data no drug in this class approaches: reduced cardiovascular and all-cause mortality across large cohorts and randomised trials of structured training. Whatever an exercise mimetic eventually turns out to do, it starts from a long way behind that.</p>
     <p><span class="ev ev-off">Off-label or community practice</span> For fat loss specifically, there are compounds with human trial evidence and approvals &mdash; the <a href="/compounds/semaglutide/">GLP-1 receptor agonists</a> are the obvious point of contrast, with cardiovascular outcome data behind them. Someone reaching for a preclinical research compound for body composition is choosing the option with the least evidence available for that goal.</p>
     <p>There is no monitoring protocol to offer, because nobody has established what to monitor or what a concerning value would be. The app records exactly that, and it is the correct entry. Anyone weighing a compound at this stage should be having that conversation with a doctor who can see the rest of their picture.</p>
 
-    <h2>The dosing rows the app records</h2>
+    <h2 id="the-dosing-rows-the-app-records" data-toc>The dosing rows the app records</h2>
 
     <p><span class="ev ev-off">Off-label or community practice</span> Reproduced from the app&rsquo;s reference so you can
       see what it holds, not as a recommendation. Which row applies to a particular person, if
@@ -505,7 +530,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </table>
     </div>
 
-    <h2>What the app monitors alongside it</h2>
+    <h2 id="what-the-app-monitors-alongside-it" data-toc>What the app monitors alongside it</h2>
 
     <p>The panel below is the app&rsquo;s own monitoring note for SLU-PP-332,
       verbatim. None of the analytes it names has a page here yet.</p>
@@ -516,7 +541,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </dl>
     </div>
 
-    <h2>Drawbacks and risks the app records</h2>
+    <h2 id="drawbacks-and-risks-the-app-records" data-toc>Drawbacks and risks the app records</h2>
 
     <p>From the app&rsquo;s own entry. Read the last item as the summary rather than an afterthought.</p>
 
@@ -536,7 +561,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       weigh it against your history, your other medications and your bloodwork.</p>
     </div>
 
-    <h2>Questions people actually ask</h2>
+    <h2 id="questions-people-actually-ask" data-toc>Questions people actually ask</h2>
 
     <h3>Has any person taken this in a study?</h3>
     <p>No published human study exists. Everything reported comes from rodent work, and no phase I
@@ -552,7 +577,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
     <p>Nothing has been established, which is itself the answer. There are no reference values, no known
          signal to watch, and no way to tell an expected effect from an adverse one.</p>
 
-    <h2>Where the load-bearing numbers come from</h2>
+    <h2 id="where-the-load-bearing-numbers-come-from" data-toc>Where the load-bearing numbers come from</h2>
 
     <p>Named rather than linked. Publisher URLs move, and a citation that resolves to a
       404 two years from now is worse than one you can search for by name &mdash; every entry
@@ -574,6 +599,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <a href="/app?utm_source=tools&amp;utm_medium=web&amp;utm_campaign=compound-slu-pp-332"
          id="tl-cta" data-campaign="compound-slu-pp-332">Save this dose to your log</a>
     </div><!--/tl:c-->
+</div><aside class="ref-side" aria-label="On this page and related"><div class="shared"><nav class="ref-box ref-toc" aria-label="On this page"><p class="ref-label">On this page</p><ul><li><a href="#what-a-pan-err-agonist-does">What a pan-ERR agonist does</a></li><li><a href="#why-there-is-no-dose-on-this-page">Why there is no dose on this page</a></li><li><a href="#the-comparison-that-actually-matters">The comparison that actually matters</a></li><li><a href="#the-dosing-rows-the-app-records">The dosing rows the app records</a></li><li><a href="#what-the-app-monitors-alongside-it">What the app monitors alongside it</a></li><li><a href="#drawbacks-and-risks-the-app-records">Drawbacks and risks the app records</a></li><li><a href="#questions-people-actually-ask">Questions people actually ask</a></li><li><a href="#where-the-load-bearing-numbers-come-from">Where the load-bearing numbers come from</a></li></ul></nav><div class="ref-box ref-track"><p class="ref-track-h">Track it in TherapyLog</p><p>Log doses and sites, see the estimated level, and check it against your stack.</p><a class="ref-btn" href="/app">Open the app</a></div></div></aside></div>
     <div class="byline">
       <p><strong>Built by Joel Gonzales, founder of TherapyLog.</strong> Not a clinician.
       Last reviewed 8 September 2026. The calculator on this page runs the same code as the app;

@@ -425,6 +425,30 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
 /* The share card (?og=1) in the one face. */
 .og h2{font-family:var(--font-ui);font-weight:500;font-size:58px;letter-spacing:-0.03em;line-height:1.08}
 .og-kicker{font-weight:500;letter-spacing:0.08em}
+
+/* W3: an article page's column and its sidebar. Below 960 the sidebar goes:
+   the page's own call to open the app stays in the article. */
+main.wrap>.ref-grid{max-width:none;display:grid;grid-template-columns:minmax(0,720px) minmax(260px,300px);gap:56px;align-items:start}
+.ref-main{min-width:0}
+.ref-main>*{max-width:720px}
+.ref-side{position:sticky;top:24px;display:flex;flex-direction:column;gap:14px;font-size:14.5px;line-height:1.5}
+.ref-side .shared{display:flex;flex-direction:column;gap:14px}
+.ref-box{padding:16px 18px;border-radius:var(--radius-lg);background:var(--color-surface);border:1px solid var(--color-divider)}
+.ref-label{font-size:13px;font-weight:500;color:var(--color-accent-300);margin:0 0 8px}
+.ref-toc ul,.ref-related ul{list-style:none;margin:0;padding:0}
+.ref-toc li{margin:0}
+.ref-toc a{display:block;padding:6px 0;color:var(--color-text);text-decoration:none;font-size:14px;line-height:1.4}
+.ref-toc a:hover{color:var(--color-accent)}
+.ref-track{border-color:color-mix(in srgb,var(--color-accent) 40%,transparent)}
+.ref-track-h{font-size:17px;font-weight:500;color:var(--color-text);margin:0 0 6px}
+.ref-track p{font-size:14px;color:var(--text2);margin:0 0 14px}
+.ref-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-accent);color:var(--color-accent);font-weight:500;text-decoration:none}
+.ref-btn:hover{background:color-mix(in srgb,var(--color-accent) 12%,transparent);text-decoration:none}
+.ref-related{padding:2px 4px}
+.ref-related a{display:block;padding:5px 0;color:var(--color-text);text-decoration:none}
+.ref-related a:hover{color:var(--color-accent)}
+h2[data-toc]{scroll-margin-top:16px}
+@media (max-width:960px){main.wrap>.ref-grid{display:block}.ref-side{display:none}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script></head>
 <body>
@@ -441,6 +465,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
   </div></header>
   <main class="wrap">
     <div class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/compounds/">Compounds</a> &rsaquo; Rapamycin</div>
+<div class="ref-grid"><div class="ref-main">
 <!--tl:c-->    <h1>Rapamycin: mTOR, weekly dosing, and what the evidence does and does not show</h1>
 
     <p class="lede">An approved transplant drug with the most consistent lifespan-extension record of any molecule in animal studies, used off-label at a fraction of the transplant amount and a seventh of the frequency. What the weekly interval is trying to achieve, and where the human evidence stops.</p>
@@ -462,21 +487,21 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </dl>
     </div>
 
-    <h2>Two complexes, and why the interval is the whole design</h2>
+    <h2 id="two-complexes-and-why-the-interval-is-the-whole-design" data-toc>Two complexes, and why the interval is the whole design</h2>
     <p>mTOR is a kinase that sits at the centre of the cell's decision about whether to grow or to recycle. It exists in two complexes. mTORC1 senses amino acids, energy and growth factors and drives protein synthesis while suppressing autophagy; mTORC2 is involved in insulin signalling and cytoskeletal organisation. Rapamycin inhibits mTORC1 acutely and selectively. It inhibits mTORC2 only with sustained exposure &mdash; and mTORC2 inhibition is where the glucose intolerance and much of the immunosuppression come from.</p>
     <p><span class="ev ev-off">Off-label or community practice</span> That distinction is the entire argument for weekly rather than daily administration. The modelled half-life is about two and a half days, so a weekly interval allows the level to fall substantially between doses, which is intended to give intermittent mTORC1 inhibition without the sustained exposure that engages mTORC2. Whether that separation holds cleanly in humans at the amounts used is inference from cell and animal work rather than something demonstrated in a human trial. It is a well-reasoned protocol built on an incompletely tested premise, and it should be described that way.</p>
 
-    <h2>What the animal evidence shows, and what human data exists</h2>
+    <h2 id="what-the-animal-evidence-shows-and-what-human-data-exists" data-toc>What the animal evidence shows, and what human data exists</h2>
     <p><span class="ev ev-est">Established clinical use</span> The animal record is unusually strong. The National Institute on Aging's Interventions Testing Program &mdash; a multi-site programme designed specifically to weed out results that do not replicate &mdash; found rapamycin extended median and maximum lifespan in genetically heterogeneous mice, and did so when started at 600 days of age, which is roughly late middle age. Lifespan extension has since been reproduced in yeast, worms, flies and mice. Very few interventions have that record.</p>
     <p><span class="ev ev-theo">Animal-only or theoretical</span> Human evidence for the longevity use is another matter. A small randomised trial of an mTOR inhibitor in older adults reported improved response to influenza vaccination, which is a measure of immune ageing rather than of lifespan. A placebo-controlled trial of weekly rapamycin in healthy adults has reported on safety and self-reported outcomes over a year. Dogs are being studied in an ongoing programme. None of that is a lifespan result in humans, and no such result exists.</p>
     <p>The honest summary is that the mechanism is real, the animal data is the best in the field, the human data covers safety and surrogate markers over months rather than outcomes over decades, and the gap between those two statements is where all the uncertainty lives.</p>
 
-    <h2>The adverse effects that actually turn up</h2>
+    <h2 id="the-adverse-effects-that-actually-turn-up" data-toc>The adverse effects that actually turn up</h2>
     <p>Aphthous ulcers &mdash; mouth sores &mdash; are the most common complaint at intermittent amounts and are usually the first sign that the amount is too high for that person. Lipid elevation, particularly triglycerides, is well documented at transplant amounts and is reported at intermittent ones. Glucose intolerance is the effect most closely tied to sustained exposure and is the reason fasting glucose is on the panel.</p>
     <p>Impaired wound healing and immunosuppression are the two that change what someone should do rather than what they should watch. Both are dose- and exposure-dependent, both are established at transplant amounts, and both are reasons the timing of any planned surgery, dental procedure or live vaccine is a conversation to have in advance rather than afterwards. Rapamycin also has substantial interactions through CYP3A4 and P-glycoprotein &mdash; grapefruit, several antifungals and several antibiotics among them &mdash; which is one of the clearer cases for a prescriber holding the whole medication list.</p>
     <p>None of this is a page's decision to make. Rapamycin requires a prescription, the off-label use is genuinely off-label, and the person weighing an ulcer or a lipid panel against the reason someone started should be the clinician who prescribed it.</p>
 
-    <h2>How long one dose lasts</h2>
+    <h2 id="how-long-one-dose-lasts" data-toc>How long one dose lasts</h2>
 
     <figure class="curve">
 <svg viewBox="0 0 720 300" role="img" aria-label="Modelled serum level after a single dose of Rapamycin: rising to a peak at 1.5 h and falling to half the peak roughly one half-life (2.6 days) after that, shown as a percentage of the peak." xmlns="http://www.w3.org/2000/svg">
@@ -499,7 +524,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       steady-state calculator</a>, which runs the same function against whatever cadence you
       type.</p>
 
-    <h2>The dosing rows the app records</h2>
+    <h2 id="the-dosing-rows-the-app-records" data-toc>The dosing rows the app records</h2>
 
     <p><span class="ev ev-est">Established clinical use</span> Reproduced from the app&rsquo;s reference so you can
       see what it holds, not as a recommendation. Which row applies to a particular person, if
@@ -520,7 +545,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </table>
     </div>
 
-    <h2>What the app monitors alongside it</h2>
+    <h2 id="what-the-app-monitors-alongside-it" data-toc>What the app monitors alongside it</h2>
 
     <p>The panel below is the app&rsquo;s own monitoring note for Rapamycin,
       verbatim. The analytes in it that have a page here are linked; those pages cover what each one measures, which assay produced it and how to read a trend.</p>
@@ -535,7 +560,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <li><a href="/markers/hba1c-and-fasting-glucose/">HbA1c and fasting glucose</a></li>
     </ul>
 
-    <h2>Drawbacks and risks the app records</h2>
+    <h2 id="drawbacks-and-risks-the-app-records" data-toc>Drawbacks and risks the app records</h2>
 
     <p>From the app's own entry, and note that it mixes transplant-dose effects with intermittent-dose ones. That distinction matters more here than on most compounds: several of these are established at daily transplant amounts and are the specific thing weekly administration is designed to avoid.</p>
 
@@ -561,7 +586,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       weigh it against your history, your other medications and your bloodwork.</p>
     </div>
 
-    <h2>Interaction rules that name Rapamycin</h2>
+    <h2 id="interaction-rules-that-name-rapamycin" data-toc>Interaction rules that name Rapamycin</h2>
 
     <p>From the app&rsquo;s interaction data, filtered so no rule naming a compound this
       site does not publish appears. Not exhaustive, and not a safety clearance: a combination
@@ -577,7 +602,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </div>
     </div>
 
-    <h2>Questions people actually ask</h2>
+    <h2 id="questions-people-actually-ask" data-toc>Questions people actually ask</h2>
 
     <h3>Why weekly rather than daily?</h3>
     <p>To let the level fall far enough between doses that mTORC2 is not sustainedly inhibited,
@@ -601,7 +626,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
          and wound healing because those are the early clinical signals. The app's panel is in
          the monitoring section above.</p>
 
-    <h2>Where the load-bearing numbers come from</h2>
+    <h2 id="where-the-load-bearing-numbers-come-from" data-toc>Where the load-bearing numbers come from</h2>
 
     <p>Named rather than linked. Publisher URLs move, and a citation that resolves to a
       404 two years from now is worse than one you can search for by name &mdash; every entry
@@ -622,6 +647,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <a href="/app?utm_source=tools&amp;utm_medium=web&amp;utm_campaign=compound-rapamycin"
          id="tl-cta" data-campaign="compound-rapamycin">Save this dose to your log</a>
     </div><!--/tl:c-->
+</div><aside class="ref-side" aria-label="On this page and related"><div class="shared"><nav class="ref-box ref-toc" aria-label="On this page"><p class="ref-label">On this page</p><ul><li><a href="#two-complexes-and-why-the-interval-is-the-whole-design">Two complexes, and why the interval is the whole design</a></li><li><a href="#what-the-animal-evidence-shows-and-what-human-data-exists">What the animal evidence shows, and what human data exists</a></li><li><a href="#the-adverse-effects-that-actually-turn-up">The adverse effects that actually turn up</a></li><li><a href="#how-long-one-dose-lasts">How long one dose lasts</a></li><li><a href="#the-dosing-rows-the-app-records">The dosing rows the app records</a></li><li><a href="#what-the-app-monitors-alongside-it">What the app monitors alongside it</a></li><li><a href="#drawbacks-and-risks-the-app-records">Drawbacks and risks the app records</a></li><li><a href="#interaction-rules-that-name-rapamycin">Interaction rules that name Rapamycin</a></li><li><a href="#questions-people-actually-ask">Questions people actually ask</a></li><li><a href="#where-the-load-bearing-numbers-come-from">Where the load-bearing numbers come from</a></li></ul></nav><div class="ref-box ref-track"><p class="ref-track-h">Track it in TherapyLog</p><p>Log doses and sites, see the estimated level, and check it against your stack.</p><a class="ref-btn" href="/app">Open the app</a></div><div class="ref-related"><p class="ref-label">Related tools</p><ul><li><a href="/tools/half-life-calculator/">Half-life and steady-state calculator</a></li><li><a href="/tools/stack-checker/">Combination checker</a></li></ul></div></div></aside></div>
     <div class="byline">
       <p><strong>Built by Joel Gonzales, founder of TherapyLog.</strong> Not a clinician.
       Last reviewed 8 September 2026. The calculator on this page runs the same code as the app;

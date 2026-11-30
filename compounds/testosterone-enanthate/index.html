@@ -425,6 +425,30 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
 /* The share card (?og=1) in the one face. */
 .og h2{font-family:var(--font-ui);font-weight:500;font-size:58px;letter-spacing:-0.03em;line-height:1.08}
 .og-kicker{font-weight:500;letter-spacing:0.08em}
+
+/* W3: an article page's column and its sidebar. Below 960 the sidebar goes:
+   the page's own call to open the app stays in the article. */
+main.wrap>.ref-grid{max-width:none;display:grid;grid-template-columns:minmax(0,720px) minmax(260px,300px);gap:56px;align-items:start}
+.ref-main{min-width:0}
+.ref-main>*{max-width:720px}
+.ref-side{position:sticky;top:24px;display:flex;flex-direction:column;gap:14px;font-size:14.5px;line-height:1.5}
+.ref-side .shared{display:flex;flex-direction:column;gap:14px}
+.ref-box{padding:16px 18px;border-radius:var(--radius-lg);background:var(--color-surface);border:1px solid var(--color-divider)}
+.ref-label{font-size:13px;font-weight:500;color:var(--color-accent-300);margin:0 0 8px}
+.ref-toc ul,.ref-related ul{list-style:none;margin:0;padding:0}
+.ref-toc li{margin:0}
+.ref-toc a{display:block;padding:6px 0;color:var(--color-text);text-decoration:none;font-size:14px;line-height:1.4}
+.ref-toc a:hover{color:var(--color-accent)}
+.ref-track{border-color:color-mix(in srgb,var(--color-accent) 40%,transparent)}
+.ref-track-h{font-size:17px;font-weight:500;color:var(--color-text);margin:0 0 6px}
+.ref-track p{font-size:14px;color:var(--text2);margin:0 0 14px}
+.ref-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-accent);color:var(--color-accent);font-weight:500;text-decoration:none}
+.ref-btn:hover{background:color-mix(in srgb,var(--color-accent) 12%,transparent);text-decoration:none}
+.ref-related{padding:2px 4px}
+.ref-related a{display:block;padding:5px 0;color:var(--color-text);text-decoration:none}
+.ref-related a:hover{color:var(--color-accent)}
+h2[data-toc]{scroll-margin-top:16px}
+@media (max-width:960px){main.wrap>.ref-grid{display:block}.ref-side{display:none}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script></head>
 <body>
@@ -441,6 +465,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
   </div></header>
   <main class="wrap">
     <div class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/compounds/">Compounds</a> &rsaquo; Testosterone Enanthate</div>
+<div class="ref-grid"><div class="ref-main">
 <!--tl:c-->    <h1>Testosterone enanthate: the ester, the schedule, and where it differs from cypionate</h1>
 
     <p class="lede">Two carbons shorter than cypionate, modelled at a four-and-a-half-day half-life, and the ester behind most of the older clinical literature. What the difference is worth in practice, which is less than the internet suggests and more than nothing.</p>
@@ -462,16 +487,16 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </dl>
     </div>
 
-    <h2>Two carbons, and what they change</h2>
+    <h2 id="two-carbons-and-what-they-change" data-toc>Two carbons, and what they change</h2>
     <p>Enanthate is a seven-carbon straight chain; cypionate is an eight-carbon chain closed into a ring. Both attach at the same position, both have to be cleaved by esterases before the testosterone underneath can do anything, and both create an oil depot that empties over days rather than hours. The shorter, less lipophilic chain leaves the depot slightly faster, which is the entire pharmacological difference between them.</p>
     <p>The app models enanthate at four and a half days against cypionate's six. Published figures for both esters scatter widely &mdash; you will find enanthate quoted anywhere from four to eight days depending on the study, the assay and whether the authors were measuring depot release or terminal elimination. <span class="ev ev-est">Established clinical use</span> The direction of the difference is consistent across sources; the size of it is not, and any page that gives you a single confident number for either ester is rounding off a real disagreement.</p>
     <p>In clinical practice the two are treated as interchangeable at equivalent amounts, and major guidelines list them together rather than distinguishing between them. What differs more reliably than the ester is the product: the carrier oil, the concentration and the preservative vary between manufacturers, and those are what people actually notice as injection-site soreness. Sesame oil, cottonseed oil and grapeseed oil behave differently in tissue and some people react to one and not another.</p>
 
-    <h2>Enanthate is the ester in the auto-injector</h2>
+    <h2 id="enanthate-is-the-ester-in-the-auto-injector" data-toc>Enanthate is the ester in the auto-injector</h2>
     <p>One practical difference is worth knowing because it changes how the drug is administered rather than how it behaves. Enanthate is the ester in the subcutaneous auto-injector formulation approved in the United States for weekly self-administration &mdash; a fixed-dose device rather than a vial and a syringe. <span class="ev ev-est">Established clinical use</span> That is an approved route with its own labelling, not an off-label adaptation, and it exists for enanthate rather than cypionate.</p>
     <p>That matters for anyone comparing protocols across sources, because a weekly subcutaneous enanthate schedule and a weekly intramuscular cypionate schedule are often discussed as though the difference were the ester. Usually it is the route and the device. Subcutaneous depots release a little more slowly than intramuscular ones and produce a slightly flatter curve, and that difference is larger than the difference between the two esters.</p>
 
-    <h2>Everything downstream is the same</h2>
+    <h2 id="everything-downstream-is-the-same" data-toc>Everything downstream is the same</h2>
     <p>Because both esters release the same molecule, the monitoring panel does not change and neither do the trade-offs. Luteinising hormone and FSH are suppressed. Haematocrit rises and is the finding with a published threshold attached to it. Estradiol tracks testosterone through aromatase. SHBG usually falls, which is why free and total testosterone can move in different directions on the same report.</p>
     <p>The one place the shorter half-life is worth thinking about is the interval between the last dose and the blood draw. At four and a half days, a weekly schedule sits at about 1.6 half-lives per interval, so the fall from peak to trough is steeper than cypionate's at the same cadence. A draw taken two days after an injection and one taken six days after it are further apart here than they would be on the longer ester, which makes a recorded draw time more useful rather than less.</p>
     <p>Time to steady state is shorter too: roughly three weeks against cypionate's month, because it is five half-lives either way. After a change to the amount or the schedule, a panel drawn before that is measuring a level still moving, and reading it as the new baseline is the most common way people end up chasing a number that was never settled.</p>
@@ -480,7 +505,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       peak-to-trough figures have a page of their own: <a href="/tools/half-life/testosterone-enanthate/">Testosterone Enanthate
       half-life and steady state</a>.</p>
 
-    <h2>The dosing rows the app records</h2>
+    <h2 id="the-dosing-rows-the-app-records" data-toc>The dosing rows the app records</h2>
 
     <p><span class="ev ev-off">Off-label or community practice</span> Reproduced from the app&rsquo;s reference so you can
       see what it holds, not as a recommendation. Which row applies to a particular person, if
@@ -497,7 +522,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </table>
     </div>
 
-    <h2>What the app monitors alongside it</h2>
+    <h2 id="what-the-app-monitors-alongside-it" data-toc>What the app monitors alongside it</h2>
 
     <p>The panel below is the app&rsquo;s own monitoring note for Testosterone Enanthate,
       verbatim. None of the analytes it names has a page here yet.</p>
@@ -508,7 +533,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </dl>
     </div>
 
-    <h2>Drawbacks and risks the app records</h2>
+    <h2 id="drawbacks-and-risks-the-app-records" data-toc>Drawbacks and risks the app records</h2>
 
     <p>From the app's own entry, and short because enanthate's drawbacks are testosterone's drawbacks. This site publishes the drawback list and not the benefits list on every one of these pages, deliberately.</p>
 
@@ -525,7 +550,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       weigh it against your history, your other medications and your bloodwork.</p>
     </div>
 
-    <h2>Questions people actually ask</h2>
+    <h2 id="questions-people-actually-ask" data-toc>Questions people actually ask</h2>
 
     <h3>Is enanthate weaker than cypionate?</h3>
     <p>No. Both deliver testosterone; the ester is a delivery mechanism, not an activity
@@ -552,7 +577,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
          route and interval is hard to compare against the previous one, and why the app records
          all three with the dose.</p>
 
-    <h2>Where the load-bearing numbers come from</h2>
+    <h2 id="where-the-load-bearing-numbers-come-from" data-toc>Where the load-bearing numbers come from</h2>
 
     <p>Named rather than linked. Publisher URLs move, and a citation that resolves to a
       404 two years from now is worse than one you can search for by name &mdash; every entry
@@ -572,6 +597,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <a href="/app?utm_source=tools&amp;utm_medium=web&amp;utm_campaign=compound-testosterone-enanthate"
          id="tl-cta" data-campaign="compound-testosterone-enanthate">Save this dose to your log</a>
     </div><!--/tl:c-->
+</div><aside class="ref-side" aria-label="On this page and related"><div class="shared"><nav class="ref-box ref-toc" aria-label="On this page"><p class="ref-label">On this page</p><ul><li><a href="#two-carbons-and-what-they-change">Two carbons, and what they change</a></li><li><a href="#enanthate-is-the-ester-in-the-auto-injector">Enanthate is the ester in the auto-injector</a></li><li><a href="#everything-downstream-is-the-same">Everything downstream is the same</a></li><li><a href="#the-dosing-rows-the-app-records">The dosing rows the app records</a></li><li><a href="#what-the-app-monitors-alongside-it">What the app monitors alongside it</a></li><li><a href="#drawbacks-and-risks-the-app-records">Drawbacks and risks the app records</a></li><li><a href="#questions-people-actually-ask">Questions people actually ask</a></li><li><a href="#where-the-load-bearing-numbers-come-from">Where the load-bearing numbers come from</a></li></ul></nav><div class="ref-box ref-track"><p class="ref-track-h">Track it in TherapyLog</p><p>Log doses and sites, see the estimated level, and check it against your stack.</p><a class="ref-btn" href="/app">Open the app</a></div><div class="ref-related"><p class="ref-label">Related tools</p><ul><li><a href="/tools/half-life/testosterone-enanthate/">Testosterone Enanthate half-life and steady state</a></li></ul></div></div></aside></div>
     <div class="byline">
       <p><strong>Built by Joel Gonzales, founder of TherapyLog.</strong> Not a clinician.
       Last reviewed 8 September 2026. The calculator on this page runs the same code as the app;

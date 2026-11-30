@@ -425,6 +425,30 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
 /* The share card (?og=1) in the one face. */
 .og h2{font-family:var(--font-ui);font-weight:500;font-size:58px;letter-spacing:-0.03em;line-height:1.08}
 .og-kicker{font-weight:500;letter-spacing:0.08em}
+
+/* W3: an article page's column and its sidebar. Below 960 the sidebar goes:
+   the page's own call to open the app stays in the article. */
+main.wrap>.ref-grid{max-width:none;display:grid;grid-template-columns:minmax(0,720px) minmax(260px,300px);gap:56px;align-items:start}
+.ref-main{min-width:0}
+.ref-main>*{max-width:720px}
+.ref-side{position:sticky;top:24px;display:flex;flex-direction:column;gap:14px;font-size:14.5px;line-height:1.5}
+.ref-side .shared{display:flex;flex-direction:column;gap:14px}
+.ref-box{padding:16px 18px;border-radius:var(--radius-lg);background:var(--color-surface);border:1px solid var(--color-divider)}
+.ref-label{font-size:13px;font-weight:500;color:var(--color-accent-300);margin:0 0 8px}
+.ref-toc ul,.ref-related ul{list-style:none;margin:0;padding:0}
+.ref-toc li{margin:0}
+.ref-toc a{display:block;padding:6px 0;color:var(--color-text);text-decoration:none;font-size:14px;line-height:1.4}
+.ref-toc a:hover{color:var(--color-accent)}
+.ref-track{border-color:color-mix(in srgb,var(--color-accent) 40%,transparent)}
+.ref-track-h{font-size:17px;font-weight:500;color:var(--color-text);margin:0 0 6px}
+.ref-track p{font-size:14px;color:var(--text2);margin:0 0 14px}
+.ref-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-accent);color:var(--color-accent);font-weight:500;text-decoration:none}
+.ref-btn:hover{background:color-mix(in srgb,var(--color-accent) 12%,transparent);text-decoration:none}
+.ref-related{padding:2px 4px}
+.ref-related a{display:block;padding:5px 0;color:var(--color-text);text-decoration:none}
+.ref-related a:hover{color:var(--color-accent)}
+h2[data-toc]{scroll-margin-top:16px}
+@media (max-width:960px){main.wrap>.ref-grid{display:block}.ref-side{display:none}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script></head>
 <body>
@@ -441,13 +465,14 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
   </div></header>
   <main class="wrap">
     <div class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/markers/">Lab markers</a> &rsaquo; Ferritin and the iron panel on TRT</div>
+<div class="ref-grid"><div class="ref-main">
 <!--tl:c-->    <h1>Ferritin and the iron panel on TRT: what donating blood costs you</h1>
 
     <p class="lede">Testosterone lowers your ferritin before anyone takes a unit off you. The standard fix for a high haematocrit then removes 200 to 250 mg of iron at a time, every eight weeks, indefinitely — and the fatigue that follows looks exactly like the low-testosterone picture you started therapy to fix.</p>
 
     <div class="updated">Last reviewed: 8 September 2026</div>
 
-    <h2>Testosterone moves iron before anything removes it</h2>
+    <h2 id="testosterone-moves-iron-before-anything-removes-it" data-toc>Testosterone moves iron before anything removes it</h2>
     <p>Ferritin is the protein your body stores iron in. A small fraction of it leaks into the blood, and that is what a ferritin test measures — an indirect read on the size of the reserve rather than on how much iron is in circulation at the moment of the draw. It is reported in ng/mL on most panels and in µg/L on others; those are the same number, so a result of 45 on one report and 45 on another needs no conversion between them.</p>
     <p><span class="ev ev-est">Established clinical use</span> Testosterone does two things to iron at once. It raises erythropoietin, which increases demand for iron, and it suppresses hepcidin, the hormone that gates iron out of storage and out of the gut. In men given testosterone, hepcidin and ferritin both fell measurably at one and three months while haemoglobin and haematocrit rose, and the fall in hepcidin tracked the rise in red cells <sup class="cite"><a href="#src-1">1</a></sup>. Iron is being unlocked from stores and built into haemoglobin.</p>
     <p>The practical consequence is that <strong>a ferritin that drops during the first months of therapy is expected</strong>, and it is not by itself evidence that you are losing iron. Redistribution and depletion both lower ferritin. Ferritin on its own cannot tell them apart. The rest of the panel can, which is the entire reason for ordering it instead of a single number.</p>
@@ -462,30 +487,30 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       own.</p>
     </div>
 
-    <h2>What a unit of blood actually costs</h2>
+    <h2 id="what-a-unit-of-blood-actually-costs" data-toc>What a unit of blood actually costs</h2>
     <p><span class="ev ev-est">Established clinical use</span> A whole blood donation removes roughly 200 to 250 mg of iron along with the red cells, and replacing that from an ordinary diet takes more than 24 weeks without supplementation <sup class="cite"><a href="#src-2">2</a></sup>. The minimum interval most collection services allow is eight weeks. The arithmetic is not subtle: donating at the permitted frequency removes iron about three times faster than food replaces it. The enrolment data from the REDS-II Donor Iron Status Evaluation study bear this out — among frequent male donors, 16.4% had <em>no</em> measurable iron stores and 48.7% showed iron-deficient erythropoiesis <sup class="cite"><a href="#src-3">3</a></sup>. Those are healthy volunteers with no reason to be iron deficient other than the donations themselves.</p>
     <p><span class="ev ev-est">Established clinical use</span> Now put that next to the reason people on testosterone end up donating in the first place. The 2018 Endocrine Society clinical practice guideline recommends withholding therapy above a haematocrit of 54% until the value normalises before resuming at a lower dose; therapeutic phlebotomy appears among the management options described <sup class="cite"><a href="#src-4">4</a></sup>. That is a haematocrit protocol. It does not arrive with an iron-monitoring schedule attached, and no compound protocol in this app's own reference set lists ferritin in its monitoring panel either. The other side of this trade is covered on <a href="/markers/hematocrit-on-trt/">haematocrit on TRT</a>.</p>
     <p><span class="ev ev-off">Off-label or community practice</span> What people actually do is book a donation every eight weeks and keep doing it indefinitely, because it works, because it is free, and because nothing in the process tells them to stop. Run without a stopping rule, that is a controlled iron-depletion protocol. It is worth knowing that the finger-prick haemoglobin check at the donation centre will not catch it: that screen exists to keep the collected unit adequate and to stop donors becoming frankly anaemic, and a person can pass it repeatedly with empty stores, because haemoglobin is the <em>last</em> thing to fall, not the first. <strong>Whether to donate, and how often, is a prescribing decision.</strong> The ferritin trend and the donation dates belong with the clinician who prescribes your testosterone, not with the donation centre.</p>
 
-    <h2>Ferritin is an inflammation marker as well as an iron marker</h2>
+    <h2 id="ferritin-is-an-inflammation-marker-as-well-as-an-iron-marker" data-toc>Ferritin is an inflammation marker as well as an iron marker</h2>
     <p>Ferritin is an acute-phase protein. Its concentration in blood rises as part of the general inflammatory response, independently of how much iron you are actually holding. That is not an occasional artefact to be waved away; it is one of the things the molecule does.</p>
     <p><span class="ev ev-est">Established clinical use</span> Inflammatory signalling raises hepcidin, which sequesters iron inside storage cells and restricts what reaches the marrow, so serum ferritin can sit comfortably in range — or above it — while iron available for making red cells is genuinely short <sup class="cite"><a href="#src-5">5</a></sup>. The size of the effect is not trivial. Pooled analyses across large population surveys found that failing to adjust ferritin for inflammation underestimates the prevalence of iron deficiency by as much as 25% <sup class="cite"><a href="#src-6">6</a></sup>. Obesity, fatty liver, heavy alcohol intake, a recent infection and hard training all push the number up. A ferritin of 90 with a CRP of 8 is not the same finding as a ferritin of 90 with a CRP of 0.4, and adding CRP to the request changes the reading more than any other single addition you can make.</p>
     <p><span class="ev ev-est">Established clinical use</span> The thresholds themselves are softer than they look. The WHO guideline places iron deficiency in apparently healthy adults below 15 µg/L, but says that where infection or inflammation is present a value below 70 µg/L may be used instead — and grades that as a conditional recommendation on low-certainty evidence <sup class="cite"><a href="#src-7">7</a></sup>. Note the width of that gap. The same result can be called deficient or not depending only on whether inflammation is assumed. Treat any 'optimal' band, including the 50–200 window this app displays, as a convenience for spotting a trend and nothing more: it is non-diagnostic, and sitting outside it is not a finding. <strong>Your own laboratory's reference interval, produced on the analyser that ran your sample, is the one that applies.</strong></p>
 
-    <h2>Reading iron, TIBC, transferrin and saturation together</h2>
+    <h2 id="reading-iron-tibc-transferrin-and-saturation-together" data-toc>Reading iron, TIBC, transferrin and saturation together</h2>
     <p>The other four numbers describe transport rather than storage. <em>Serum iron</em> is the iron bound to transferrin at the moment of the draw. <em>Transferrin</em> is the carrier protein itself. <em>TIBC</em> is the total amount of iron that carrier could hold, and it is usually not measured directly — most laboratories calculate it, either from a measured unsaturated iron-binding capacity plus serum iron, or by estimating it from the transferrin concentration. <em>Transferrin saturation</em> is serum iron divided by TIBC, expressed as a percentage: how full the carrier is. Because it is a ratio, it inherits the error in both of its inputs.</p>
     <p>Two patterns do most of the work. In true iron deficiency, ferritin is low, transferrin and TIBC are <em>high</em> — the body makes more carrier when there is less to carry — and saturation is low. In inflammation, ferritin is normal or high, serum iron is low, and transferrin and TIBC are low or low-normal, because transferrin is a <em>negative</em> acute-phase protein and falls as ferritin rises; saturation is low here too. Both patterns produce a low saturation. <strong>The direction TIBC and transferrin have moved is what separates them.</strong> Someone on testosterone who donates regularly and carries some metabolic inflammation can be running both patterns at once, which is precisely the situation in which reading ferritin alone goes wrong.</p>
     <p><span class="ev ev-est">Established clinical use</span> Two measurement problems are worth naming, because each one can change the interpretation of the same blood. First, serum iron and saturation are noisy: within-person biological variation is large, with coefficients of variation for serum iron that can exceed 30%, which limits the usefulness of any single transferrin saturation as a screening result and is why repeat measurement is normal practice <sup class="cite"><a href="#src-8">8</a></sup>. Second, ferritin assays are not interchangeable between analysers. A 2022 harmonisation study found between-method variation of around 23% despite manufacturers' claimed traceability to the WHO international standard, with some platforms reading tens of µg/L apart on the same serum <sup class="cite"><a href="#src-9">9</a></sup>. If your ferritin appears to have fallen after you switched laboratories, find out which analyser ran it before you conclude anything about your iron.</p>
     <p><span class="ev ev-est">Established clinical use</span> Where inflammation is muddying the picture, two tests answer the question ferritin cannot. <em>Soluble transferrin receptor</em> rises with cellular iron demand and is not an acute-phase protein, so it stays interpretable when ferritin does not; <em>reticulocyte haemoglobin content</em> reflects the iron actually being handed to newly made red cells over the preceding days rather than the preceding months <sup class="cite"><a href="#src-5">5</a></sup>. Neither appears on a standard direct-to-consumer iron panel. Both are ordinary hospital laboratory tests, and they are the right things to ask about when ferritin and CRP are pulling in opposite directions.</p>
 
-    <h2>What low iron without anaemia does — and what the trials actually show</h2>
+    <h2 id="what-low-iron-without-anaemia-does-and-what-the-trials-actua" data-toc>What low iron without anaemia does — and what the trials actually show</h2>
     <p><span class="ev ev-est">Established clinical use</span> Iron deficiency without anaemia is a real state with a real symptom profile: fatigue, poor exercise tolerance, reduced work capacity and low mood in people whose haemoglobin is still perfectly normal. A systematic review of randomised trials in non-anaemic iron-deficient adults found that iron supplementation reduced <em>subjective</em> fatigue but did not produce a matching improvement in <em>objective</em> physical capacity <sup class="cite"><a href="#src-10">10</a></sup>. That split is the honest summary: people report feeling better, and the performance testing does not agree with them.</p>
     <p><span class="ev ev-est">Established clinical use</span> The largest trial run in exactly this population is negative, and it deserves to be quoted rather than skated over. Four hundred and five non-anaemic repeat blood donors with ferritin at or below 50 µg/L were randomised to a single large intravenous iron infusion or to placebo. Ferritin rose by a mean of 114 µg/L and haemoglobin by 5.7 g/L in the treated group — the biochemistry moved decisively — and fatigue scores six to eight weeks later were 3.9 against 4.0 out of 10, with no difference in any prespecified subgroup, including donors who started below 25 µg/L <sup class="cite"><a href="#src-11">11</a></sup>. So the confident version you will read in forums, that a ferritin under 50 <em>is</em> what is making you tired, is stated far more firmly than the evidence supports. <strong>What is well established is the depletion itself</strong>: repeat donation empties iron stores reliably and predictably <sup class="cite"><a href="#src-2">2</a></sup><sup class="cite"><a href="#src-3">3</a></sup>. What is unsettled is how much of any given person's fatigue it explains, and whether refilling the stores reverses it.</p>
     <p><span class="ev ev-est">Established clinical use</span> A high ferritin has its own differential, and it matters more in this group than in most, because people who donate blood happily for years are a self-selecting population. Inflammation, obesity, alcohol and liver disease account for the majority of high results. Hereditary haemochromatosis is the one not to miss, and the screening test for it is <em>transferrin saturation, not ferritin</em>: a saturation above 45% captures essentially all C282Y homozygotes, and elevated iron studies are what should prompt HFE genotyping <sup class="cite"><a href="#src-12">12</a></sup>. Screening roughly 100,000 primary care adults found C282Y homozygosity in 0.44% of non-Hispanic white participants, about one in 227 <sup class="cite"><a href="#src-13">13</a></sup>. A man who has been an enthusiastic donor for a decade and has always felt better for it may have been treating something without ever knowing what.</p>
     <p><span class="ev ev-est">Established clinical use</span> One further interaction, because it changes how you read the rest of your panel. Recent donation lowers HbA1c by refreshing the circulating red cell population with younger cells, while iron deficiency pushes HbA1c in the opposite direction, upward, through effects on red cell lifespan and glycation <sup class="cite"><a href="#src-14">14</a></sup>. Do both at once — donate on a schedule and run your ferritin down — and the two biases partly cancel by an amount you cannot recover from the number itself. This is covered further on <a href="/markers/hba1c-and-fasting-glucose/">HbA1c and fasting glucose</a>.</p>
     <p>None of this is material for a decision you make alone. A ferritin trend, a transferrin saturation, a TIBC, a CRP and the dates you last gave blood are the inputs to a conversation, not a conclusion. Whether to change donation cadence, whether the testosterone dose or injection frequency should be adjusted instead, whether a high ferritin needs investigating, and whether iron replacement is appropriate at all are prescribing questions — and iron given to someone who does not need it is not a harmless thing to do. Take the whole panel and the donation dates to the clinician who prescribes for you, ideally before the fatigue turns up rather than after.</p>
 
-    <h2>What the app records for this marker</h2>
+    <h2 id="what-the-app-records-for-this-marker" data-toc>What the app records for this marker</h2>
 
     <div class="facts">
       <dl>
@@ -515,7 +540,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
     </div>
 
     <div class="shared">
-    <h2>Your lab's range wins</h2>
+    <h2 id="your-lab-s-range-wins" data-toc>Your lab's range wins</h2>
     <p>The reference interval printed on your own report is the one that counts, and it is the
     one TherapyLog flags against when your report carries it. That is not deference for its own
     sake: a reference interval belongs to the assay, the instrument and the population the lab
@@ -529,7 +554,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
     chart.</p>
     </div>
 
-    <h2>Questions people actually ask</h2>
+    <h2 id="questions-people-actually-ask" data-toc>Questions people actually ask</h2>
 
     <h3>Does TRT lower ferritin even if I never donate blood?</h3>
     <p>Yes, and it is expected. Testosterone suppresses hepcidin and raises erythropoietin, so iron
@@ -578,7 +603,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
            Iron replacement, and any change to how often you donate, belong with the clinician who
            prescribes your testosterone.</p>
 
-    <h2>Sources</h2>
+    <h2 id="sources" data-toc>Sources</h2>
 
     <p>Every claim above that is not a definition is either labelled by evidence tier or
     carries a numbered reference to one of these.</p>
@@ -647,6 +672,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <a href="/app?utm_source=tools&amp;utm_medium=web&amp;utm_campaign=ferritin-and-iron-panel"
          id="tl-cta" data-campaign="ferritin-and-iron-panel">Log your bloodwork</a>
     </div><!--/tl:c-->
+</div><aside class="ref-side" aria-label="On this page and related"><div class="shared"><nav class="ref-box ref-toc" aria-label="On this page"><p class="ref-label">On this page</p><ul><li><a href="#testosterone-moves-iron-before-anything-removes-it">Testosterone moves iron before anything removes it</a></li><li><a href="#what-a-unit-of-blood-actually-costs">What a unit of blood actually costs</a></li><li><a href="#ferritin-is-an-inflammation-marker-as-well-as-an-iron-marker">Ferritin is an inflammation marker as well as an iron marker</a></li><li><a href="#reading-iron-tibc-transferrin-and-saturation-together">Reading iron, TIBC, transferrin and saturation together</a></li><li><a href="#what-low-iron-without-anaemia-does-and-what-the-trials-actua">What low iron without anaemia does — and what the trials actually show</a></li><li><a href="#what-the-app-records-for-this-marker">What the app records for this marker</a></li><li><a href="#your-lab-s-range-wins">Your lab's range wins</a></li><li><a href="#questions-people-actually-ask">Questions people actually ask</a></li><li><a href="#sources">Sources</a></li></ul></nav><div class="ref-box ref-track"><p class="ref-track-h">Track it in TherapyLog</p><p>Log your panels and see this marker on its reference band, panel after panel.</p><a class="ref-btn" href="/app">Open the app</a></div></div></aside></div>
     <div class="byline">
       <p><strong>Built by Joel Gonzales, founder of TherapyLog.</strong> Not a clinician.
       Last reviewed 8 September 2026. The calculator on this page runs the same code as the app;

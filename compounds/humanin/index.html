@@ -425,6 +425,30 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
 /* The share card (?og=1) in the one face. */
 .og h2{font-family:var(--font-ui);font-weight:500;font-size:58px;letter-spacing:-0.03em;line-height:1.08}
 .og-kicker{font-weight:500;letter-spacing:0.08em}
+
+/* W3: an article page's column and its sidebar. Below 960 the sidebar goes:
+   the page's own call to open the app stays in the article. */
+main.wrap>.ref-grid{max-width:none;display:grid;grid-template-columns:minmax(0,720px) minmax(260px,300px);gap:56px;align-items:start}
+.ref-main{min-width:0}
+.ref-main>*{max-width:720px}
+.ref-side{position:sticky;top:24px;display:flex;flex-direction:column;gap:14px;font-size:14.5px;line-height:1.5}
+.ref-side .shared{display:flex;flex-direction:column;gap:14px}
+.ref-box{padding:16px 18px;border-radius:var(--radius-lg);background:var(--color-surface);border:1px solid var(--color-divider)}
+.ref-label{font-size:13px;font-weight:500;color:var(--color-accent-300);margin:0 0 8px}
+.ref-toc ul,.ref-related ul{list-style:none;margin:0;padding:0}
+.ref-toc li{margin:0}
+.ref-toc a{display:block;padding:6px 0;color:var(--color-text);text-decoration:none;font-size:14px;line-height:1.4}
+.ref-toc a:hover{color:var(--color-accent)}
+.ref-track{border-color:color-mix(in srgb,var(--color-accent) 40%,transparent)}
+.ref-track-h{font-size:17px;font-weight:500;color:var(--color-text);margin:0 0 6px}
+.ref-track p{font-size:14px;color:var(--text2);margin:0 0 14px}
+.ref-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-accent);color:var(--color-accent);font-weight:500;text-decoration:none}
+.ref-btn:hover{background:color-mix(in srgb,var(--color-accent) 12%,transparent);text-decoration:none}
+.ref-related{padding:2px 4px}
+.ref-related a{display:block;padding:5px 0;color:var(--color-text);text-decoration:none}
+.ref-related a:hover{color:var(--color-accent)}
+h2[data-toc]{scroll-margin-top:16px}
+@media (max-width:960px){main.wrap>.ref-grid{display:block}.ref-side{display:none}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script></head>
 <body>
@@ -441,6 +465,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
   </div></header>
   <main class="wrap">
     <div class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/compounds/">Compounds</a> &rsaquo; Humanin</div>
+<div class="ref-grid"><div class="ref-main">
 <!--tl:c-->    <h1>Humanin: found in a brain that resisted Alzheimer’s, and still mostly an observation</h1>
 
     <p class="lede">Discovered by looking for whatever was protecting a brain that should have had Alzheimer&rsquo;s and did not. Twenty years on it is one of the better-characterised mitochondrial-derived peptides and still has no human intervention data.</p>
@@ -473,22 +498,22 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </dl>
     </div>
 
-    <h2>Where it came from and what it does</h2>
+    <h2 id="where-it-came-from-and-what-it-does" data-toc>Where it came from and what it does</h2>
     <p><span class="ev ev-est">Established clinical use</span> Humanin is a 21 to 24 amino acid peptide encoded within the mitochondrial genome &mdash; not the nucleus &mdash; making it a member of the same class as <a href="/compounds/mots-c/">MOTS-c</a>. It was identified in 2001 from a cDNA library made from the surviving brain region of an Alzheimer&rsquo;s patient, screened for whatever was conferring resistance.</p>
     <p><span class="ev ev-theo">Animal-only or theoretical</span> Its characterised activity is anti-apoptotic: it interferes with the Bax pathway and with several other death signals, and it binds receptor complexes on the cell surface. Downstream, the reported effects are neuroprotection, improved insulin sensitivity, and protection against ischaemic and oxidative injury &mdash; a broad cytoprotective profile rather than one specific action.</p>
     <p>Circulating humanin declines with age, and studies in centenarians and their offspring have reported higher levels than in age-matched controls. That association is the source of most of the longevity interest.</p>
 
-    <h2>What the association can and cannot support</h2>
+    <h2 id="what-the-association-can-and-cannot-support" data-toc>What the association can and cannot support</h2>
     <p><span class="ev ev-theo">Animal-only or theoretical</span> There is no published randomised controlled trial of administering humanin to people, for any indication. Nor is there published human pharmacokinetics for the material in circulation, which is why the fact box above carries no rows for it.</p>
     <p>The centenarian finding is worth reading carefully, because it is doing most of the persuasive work and it is the weakest kind of evidence for an intervention. Higher humanin in people who lived longer is consistent with humanin protecting them, and equally consistent with it being a readout of mitochondrial health that healthier people have more of. Administering a marker does not necessarily produce the state it marks &mdash; the same problem the MOTS-c page describes, and the reason both compounds sit at the same early stage despite twenty years of interest.</p>
     <p>The app&rsquo;s own drawbacks list leads with "very early clinical stage" and "limited human dosing data", which is the accurate summary and unusually restrained for a compound with this much enthusiasm behind it.</p>
 
-    <h2>The practical position</h2>
+    <h2 id="the-practical-position" data-toc>The practical position</h2>
     <p>There is no approved product and no reference standard. Identity and purity rest entirely with whoever made the vial, and this site names no vendor or testing service. It is also expensive and difficult to source, which the app notes.</p>
     <p>The app records fasting glucose and HbA1c alongside cognitive self-assessment &mdash; reasonable given the insulin-sensitivity findings, and not a marker of whether the compound is doing anything. The <a href="/markers/hba1c-and-fasting-glucose/">HbA1c page</a> covers why those two markers can disagree.</p>
     <p>The reasonable position is real and interesting biology at a stage where nobody can say what administering it does to a person over months. Anyone using it is generating the only data that exists about it, and anyone with a metabolic or neurological condition should be raising it with the clinician managing that.</p>
 
-    <h2>The dosing rows the app records</h2>
+    <h2 id="the-dosing-rows-the-app-records" data-toc>The dosing rows the app records</h2>
 
     <p><span class="ev ev-off">Off-label or community practice</span> Reproduced from the app&rsquo;s reference so you can
       see what it holds, not as a recommendation. Which row applies to a particular person, if
@@ -505,7 +530,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </table>
     </div>
 
-    <h2>What the app monitors alongside it</h2>
+    <h2 id="what-the-app-monitors-alongside-it" data-toc>What the app monitors alongside it</h2>
 
     <p>The panel below is the app&rsquo;s own monitoring note for Humanin,
       verbatim. The analytes in it that have a page here are linked; those pages cover what each one measures, which assay produced it and how to read a trend.</p>
@@ -521,7 +546,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <li><a href="/markers/hba1c-and-fasting-glucose/">HbA1c and fasting glucose</a></li>
     </ul>
 
-    <h2>Drawbacks and risks the app records</h2>
+    <h2 id="drawbacks-and-risks-the-app-records" data-toc>Drawbacks and risks the app records</h2>
 
     <p>From the app&rsquo;s own entry, and the first two items are the whole page: very early stage, limited human data.</p>
 
@@ -541,7 +566,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       weigh it against your history, your other medications and your bloodwork.</p>
     </div>
 
-    <h2>Questions people actually ask</h2>
+    <h2 id="questions-people-actually-ask" data-toc>Questions people actually ask</h2>
 
     <h3>Is there human trial data?</h3>
     <p>No published randomised trial for any indication, and no published human pharmacokinetics for the
@@ -557,7 +582,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
     <h3>Why is there no half-life in the fact box?</h3>
     <p>Because none has been published for the material in circulation, so the app holds none.</p>
 
-    <h2>Where the load-bearing numbers come from</h2>
+    <h2 id="where-the-load-bearing-numbers-come-from" data-toc>Where the load-bearing numbers come from</h2>
 
     <p>Named rather than linked. Publisher URLs move, and a citation that resolves to a
       404 two years from now is worse than one you can search for by name &mdash; every entry
@@ -578,6 +603,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <a href="/app?utm_source=tools&amp;utm_medium=web&amp;utm_campaign=compound-humanin"
          id="tl-cta" data-campaign="compound-humanin">Save this dose to your log</a>
     </div><!--/tl:c-->
+</div><aside class="ref-side" aria-label="On this page and related"><div class="shared"><nav class="ref-box ref-toc" aria-label="On this page"><p class="ref-label">On this page</p><ul><li><a href="#where-it-came-from-and-what-it-does">Where it came from and what it does</a></li><li><a href="#what-the-association-can-and-cannot-support">What the association can and cannot support</a></li><li><a href="#the-practical-position">The practical position</a></li><li><a href="#the-dosing-rows-the-app-records">The dosing rows the app records</a></li><li><a href="#what-the-app-monitors-alongside-it">What the app monitors alongside it</a></li><li><a href="#drawbacks-and-risks-the-app-records">Drawbacks and risks the app records</a></li><li><a href="#questions-people-actually-ask">Questions people actually ask</a></li><li><a href="#where-the-load-bearing-numbers-come-from">Where the load-bearing numbers come from</a></li></ul></nav><div class="ref-box ref-track"><p class="ref-track-h">Track it in TherapyLog</p><p>Log doses and sites, see the estimated level, and check it against your stack.</p><a class="ref-btn" href="/app">Open the app</a></div></div></aside></div>
     <div class="byline">
       <p><strong>Built by Joel Gonzales, founder of TherapyLog.</strong> Not a clinician.
       Last reviewed 8 September 2026. The calculator on this page runs the same code as the app;

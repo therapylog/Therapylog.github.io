@@ -425,6 +425,30 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
 /* The share card (?og=1) in the one face. */
 .og h2{font-family:var(--font-ui);font-weight:500;font-size:58px;letter-spacing:-0.03em;line-height:1.08}
 .og-kicker{font-weight:500;letter-spacing:0.08em}
+
+/* W3: an article page's column and its sidebar. Below 960 the sidebar goes:
+   the page's own call to open the app stays in the article. */
+main.wrap>.ref-grid{max-width:none;display:grid;grid-template-columns:minmax(0,720px) minmax(260px,300px);gap:56px;align-items:start}
+.ref-main{min-width:0}
+.ref-main>*{max-width:720px}
+.ref-side{position:sticky;top:24px;display:flex;flex-direction:column;gap:14px;font-size:14.5px;line-height:1.5}
+.ref-side .shared{display:flex;flex-direction:column;gap:14px}
+.ref-box{padding:16px 18px;border-radius:var(--radius-lg);background:var(--color-surface);border:1px solid var(--color-divider)}
+.ref-label{font-size:13px;font-weight:500;color:var(--color-accent-300);margin:0 0 8px}
+.ref-toc ul,.ref-related ul{list-style:none;margin:0;padding:0}
+.ref-toc li{margin:0}
+.ref-toc a{display:block;padding:6px 0;color:var(--color-text);text-decoration:none;font-size:14px;line-height:1.4}
+.ref-toc a:hover{color:var(--color-accent)}
+.ref-track{border-color:color-mix(in srgb,var(--color-accent) 40%,transparent)}
+.ref-track-h{font-size:17px;font-weight:500;color:var(--color-text);margin:0 0 6px}
+.ref-track p{font-size:14px;color:var(--text2);margin:0 0 14px}
+.ref-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-accent);color:var(--color-accent);font-weight:500;text-decoration:none}
+.ref-btn:hover{background:color-mix(in srgb,var(--color-accent) 12%,transparent);text-decoration:none}
+.ref-related{padding:2px 4px}
+.ref-related a{display:block;padding:5px 0;color:var(--color-text);text-decoration:none}
+.ref-related a:hover{color:var(--color-accent)}
+h2[data-toc]{scroll-margin-top:16px}
+@media (max-width:960px){main.wrap>.ref-grid{display:block}.ref-side{display:none}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script></head>
 <body>
@@ -441,6 +465,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
   </div></header>
   <main class="wrap">
     <div class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/tools/">Tools</a> &rsaquo; <a href="/tools/half-life-calculator/">Half-life</a> &rsaquo; Testosterone Enanthate</div>
+<div class="ref-grid"><div class="ref-main">
 <!--tl:c-->    <h1>Testosterone Enanthate half-life and steady state</h1>
 
     <p class="lede">4.5 days modelled
@@ -475,7 +500,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
 
     <p>The reason both esters exist at all is historical and regional rather than pharmacological: enanthate is the more commonly prescribed preparation across Europe, cypionate across North America. What can differ in practice is the carrier oil and how a given preparation feels going in, which is a formulation property of a particular product rather than of the ester. If you are switching between them, the thing worth knowing is that you are not changing the shape of your curve in any way you will measure.</p>
 
-    <h2>One dose</h2>
+    <h2 id="one-dose" data-toc>One dose</h2>
 
     <figure class="curve">
 <svg viewBox="0 0 720 300" role="img" aria-label="Modelled serum level after a single dose of Testosterone Enanthate: rising to a peak at 36 h and falling to half the peak roughly one half-life (4.5 days) after that, shown as a percentage of the peak." xmlns="http://www.w3.org/2000/svg">
@@ -494,7 +519,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       peak lands at the published time to peak.</figcaption>
       </figure>
 
-    <h2>Dosed twice weekly</h2>
+    <h2 id="dosed-twice-weekly" data-toc>Dosed twice weekly</h2>
 
     <p>Charted at <strong>twice weekly</strong> because that is
       one of the schedules in the app's own dosing rows. It is what the numbers below are indexed to, not a
@@ -515,7 +540,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       dose's peak. The level plateaus at about 2.4× a single dose after roughly 22.5 days, then oscillates between a trough and a peak 1.35× higher.</figcaption>
       </figure>
 
-    <h2>The arithmetic behind those numbers</h2>
+    <h2 id="the-arithmetic-behind-those-numbers" data-toc>The arithmetic behind those numbers</h2>
 
     <div class="formula">half-life  =  4.5 days        interval  =  3.5 days<br>fraction left after one interval  =  2^(−0.78)  =  0.583<br>accumulation ratio  =  1 ÷ (1 − 0.583)  =  2.4<br>time to steady state  ≈  5 × half-life  =  22.5 days<br>peak-to-trough  =  simulated, 2.603 ÷ 1.9252  =  1.35</div>
 
@@ -525,7 +550,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       practice. The vertical axis is relative, not a concentration: the shape and the ratios
       carry across people, the absolute levels do not.</p>
 
-    <h2>The dosing rows this cadence came from</h2>
+    <h2 id="the-dosing-rows-this-cadence-came-from" data-toc>The dosing rows this cadence came from</h2>
 
     <p><span class="ev ev-off">Off-label or community practice</span>
           Reproduced from the app's entry so you can see what the chart above is indexed to.
@@ -541,7 +566,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </table>
     </div>
 
-    <h2>When to draw bloodwork</h2>
+    <h2 id="when-to-draw-bloodwork" data-toc>When to draw bloodwork</h2>
 
     <p>The panel the app records for Testosterone Enanthate is: Same panel as Testosterone Cypionate.. The
       pharmacokinetic point is the timing rather than the list: after any change, a level takes
@@ -559,6 +584,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <a href="/app?utm_source=tools&amp;utm_medium=web&amp;utm_campaign=half-life-testosterone-enanthate"
          id="tl-cta" data-campaign="half-life-testosterone-enanthate">Save this dose to your log</a>
     </div><!--/tl:c-->
+</div><aside class="ref-side" aria-label="On this page and related"><div class="shared"><nav class="ref-box ref-toc" aria-label="On this page"><p class="ref-label">On this page</p><ul><li><a href="#one-dose">One dose</a></li><li><a href="#dosed-twice-weekly">Dosed twice weekly</a></li><li><a href="#the-arithmetic-behind-those-numbers">The arithmetic behind those numbers</a></li><li><a href="#the-dosing-rows-this-cadence-came-from">The dosing rows this cadence came from</a></li><li><a href="#when-to-draw-bloodwork">When to draw bloodwork</a></li></ul></nav><div class="ref-box ref-track"><p class="ref-track-h">Track it in TherapyLog</p><p>The same maths sits in the app, next to your log and your protocol.</p><a class="ref-btn" href="/app">Open the app</a></div><div class="ref-related"><p class="ref-label">Related tools</p><ul><li><a href="/tools/half-life-calculator/">The interactive half-life calculator</a></li></ul></div></div></aside></div>
     <div class="byline">
       <p><strong>Built by Joel Gonzales, founder of TherapyLog.</strong> Not a clinician.
       Last reviewed 8 September 2026. The calculator on this page runs the same code as the app;

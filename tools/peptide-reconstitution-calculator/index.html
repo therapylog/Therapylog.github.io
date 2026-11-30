@@ -425,6 +425,30 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
 /* The share card (?og=1) in the one face. */
 .og h2{font-family:var(--font-ui);font-weight:500;font-size:58px;letter-spacing:-0.03em;line-height:1.08}
 .og-kicker{font-weight:500;letter-spacing:0.08em}
+
+/* W3: an article page's column and its sidebar. Below 960 the sidebar goes:
+   the page's own call to open the app stays in the article. */
+main.wrap>.ref-grid{max-width:none;display:grid;grid-template-columns:minmax(0,720px) minmax(260px,300px);gap:56px;align-items:start}
+.ref-main{min-width:0}
+.ref-main>*{max-width:720px}
+.ref-side{position:sticky;top:24px;display:flex;flex-direction:column;gap:14px;font-size:14.5px;line-height:1.5}
+.ref-side .shared{display:flex;flex-direction:column;gap:14px}
+.ref-box{padding:16px 18px;border-radius:var(--radius-lg);background:var(--color-surface);border:1px solid var(--color-divider)}
+.ref-label{font-size:13px;font-weight:500;color:var(--color-accent-300);margin:0 0 8px}
+.ref-toc ul,.ref-related ul{list-style:none;margin:0;padding:0}
+.ref-toc li{margin:0}
+.ref-toc a{display:block;padding:6px 0;color:var(--color-text);text-decoration:none;font-size:14px;line-height:1.4}
+.ref-toc a:hover{color:var(--color-accent)}
+.ref-track{border-color:color-mix(in srgb,var(--color-accent) 40%,transparent)}
+.ref-track-h{font-size:17px;font-weight:500;color:var(--color-text);margin:0 0 6px}
+.ref-track p{font-size:14px;color:var(--text2);margin:0 0 14px}
+.ref-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-accent);color:var(--color-accent);font-weight:500;text-decoration:none}
+.ref-btn:hover{background:color-mix(in srgb,var(--color-accent) 12%,transparent);text-decoration:none}
+.ref-related{padding:2px 4px}
+.ref-related a{display:block;padding:5px 0;color:var(--color-text);text-decoration:none}
+.ref-related a:hover{color:var(--color-accent)}
+h2[data-toc]{scroll-margin-top:16px}
+@media (max-width:960px){main.wrap>.ref-grid{display:block}.ref-side{display:none}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script></head>
 <body>
@@ -441,6 +465,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
   </div></header>
   <main class="wrap">
     <div class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/tools/">Tools</a> &rsaquo; Reconstitution calculator</div>
+<div class="ref-grid"><div class="ref-main">
 <!--tl:c-->    <h1>Peptide reconstitution calculator</h1>
 
     <p class="lede">How much bacteriostatic water to add, and how many units to draw for
@@ -473,7 +498,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
 
     <div class="formula">concentration (mcg/ml)  =  vial strength (mg) × 1000 ÷ diluent volume (ml)<br>volume to draw (ml)     =  dose (mcg) ÷ concentration (mcg/ml)<br>units on a U-100 syringe =  volume to draw (ml) × 100</div>
 
-    <h2>How the math works</h2>
+    <h2 id="how-the-math-works" data-toc>How the math works</h2>
 
     <p>Concentration first, because nothing else can be worked out without it. Vial strength is
     on the label in milligrams; multiply by a thousand to get micrograms, then divide by the
@@ -507,7 +532,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </table>
     </div>
 
-    <h2>Working backwards from the dose you want</h2>
+    <h2 id="working-backwards-from-the-dose-you-want" data-toc>Working backwards from the dose you want</h2>
 
     <p>Most calculators only go forwards: you tell them what you mixed, they tell you what to
     draw. The question people actually have is the other one — <em>I want this dose to be a
@@ -525,7 +550,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
     diluent, because most vials do not have the headspace for it, and less than 0.3 ml, because
     there is not enough liquid to mix and draw from reliably.</p>
 
-    <h2>Questions people actually ask</h2>
+    <h2 id="questions-people-actually-ask" data-toc>Questions people actually ask</h2>
 
     <h3>How many units is 250 mcg?</h3>
     <p>There is no answer without the concentration — that is the whole point of the calculation.
@@ -555,7 +580,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
      research-labelled vial, that uncertainty is the largest error term in the whole
      calculation, and it is worth naming rather than rounding away.</p>
 
-    <h2>Pre-filled for a specific compound</h2>
+    <h2 id="pre-filled-for-a-specific-compound" data-toc>Pre-filled for a specific compound</h2>
 
     <p>Same calculator, started at that compound's typical vial sizes, with a milligram-to-units
     table and the half-life and storage rule the app records: <a href="/tools/semaglutide-reconstitution-calculator/">Semaglutide</a>, <a href="/tools/tirzepatide-reconstitution-calculator/">Tirzepatide</a>, <a href="/tools/retatrutide-reconstitution-calculator/">Retatrutide</a>, <a href="/tools/bpc-157-reconstitution-calculator/">BPC-157</a>, <a href="/tools/tb-500-reconstitution-calculator/">TB-500</a>.</p>
@@ -565,6 +590,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <a href="/app?utm_source=tools&amp;utm_medium=web&amp;utm_campaign=peptide-reconstitution-calculator"
          id="tl-cta" data-campaign="peptide-reconstitution-calculator">Save this dose to your log</a>
     </div><!--/tl:c-->
+</div><aside class="ref-side" aria-label="On this page and related"><div class="shared"><nav class="ref-box ref-toc" aria-label="On this page"><p class="ref-label">On this page</p><ul><li><a href="#how-the-math-works">How the math works</a></li><li><a href="#working-backwards-from-the-dose-you-want">Working backwards from the dose you want</a></li><li><a href="#questions-people-actually-ask">Questions people actually ask</a></li><li><a href="#pre-filled-for-a-specific-compound">Pre-filled for a specific compound</a></li></ul></nav><div class="ref-box ref-track"><p class="ref-track-h">Track it in TherapyLog</p><p>The same maths sits in the app, next to your log and your protocol.</p><a class="ref-btn" href="/app">Open the app</a></div><div class="ref-related"><p class="ref-label">Related tools</p><ul><li><a href="/tools/semaglutide-reconstitution-calculator/">Semaglutide</a></li><li><a href="/tools/tirzepatide-reconstitution-calculator/">Tirzepatide</a></li><li><a href="/tools/retatrutide-reconstitution-calculator/">Retatrutide</a></li></ul></div></div></aside></div>
     <div class="byline">
       <p><strong>Built by Joel Gonzales, founder of TherapyLog.</strong> Not a clinician.
       Last reviewed 16 November 2026. The calculator on this page runs the same code as the app;

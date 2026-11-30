@@ -425,6 +425,30 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
 /* The share card (?og=1) in the one face. */
 .og h2{font-family:var(--font-ui);font-weight:500;font-size:58px;letter-spacing:-0.03em;line-height:1.08}
 .og-kicker{font-weight:500;letter-spacing:0.08em}
+
+/* W3: an article page's column and its sidebar. Below 960 the sidebar goes:
+   the page's own call to open the app stays in the article. */
+main.wrap>.ref-grid{max-width:none;display:grid;grid-template-columns:minmax(0,720px) minmax(260px,300px);gap:56px;align-items:start}
+.ref-main{min-width:0}
+.ref-main>*{max-width:720px}
+.ref-side{position:sticky;top:24px;display:flex;flex-direction:column;gap:14px;font-size:14.5px;line-height:1.5}
+.ref-side .shared{display:flex;flex-direction:column;gap:14px}
+.ref-box{padding:16px 18px;border-radius:var(--radius-lg);background:var(--color-surface);border:1px solid var(--color-divider)}
+.ref-label{font-size:13px;font-weight:500;color:var(--color-accent-300);margin:0 0 8px}
+.ref-toc ul,.ref-related ul{list-style:none;margin:0;padding:0}
+.ref-toc li{margin:0}
+.ref-toc a{display:block;padding:6px 0;color:var(--color-text);text-decoration:none;font-size:14px;line-height:1.4}
+.ref-toc a:hover{color:var(--color-accent)}
+.ref-track{border-color:color-mix(in srgb,var(--color-accent) 40%,transparent)}
+.ref-track-h{font-size:17px;font-weight:500;color:var(--color-text);margin:0 0 6px}
+.ref-track p{font-size:14px;color:var(--text2);margin:0 0 14px}
+.ref-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-accent);color:var(--color-accent);font-weight:500;text-decoration:none}
+.ref-btn:hover{background:color-mix(in srgb,var(--color-accent) 12%,transparent);text-decoration:none}
+.ref-related{padding:2px 4px}
+.ref-related a{display:block;padding:5px 0;color:var(--color-text);text-decoration:none}
+.ref-related a:hover{color:var(--color-accent)}
+h2[data-toc]{scroll-margin-top:16px}
+@media (max-width:960px){main.wrap>.ref-grid{display:block}.ref-side{display:none}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script></head>
 <body>
@@ -441,6 +465,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
   </div></header>
   <main class="wrap">
     <div class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/compounds/">Compounds</a> &rsaquo; Isotretinoin</div>
+<div class="ref-grid"><div class="ref-main">
 <!--tl:c-->    <h1>Isotretinoin: the acne drug that actually works, and what it asks in return</h1>
 
     <p class="lede">The only acne treatment that produces durable remission rather than control, and the one with a monitoring schedule and a legal framework attached. Both of those are the same fact seen from different sides.</p>
@@ -462,22 +487,22 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </dl>
     </div>
 
-    <h2>It changes the gland, not the bacteria</h2>
+    <h2 id="it-changes-the-gland-not-the-bacteria" data-toc>It changes the gland, not the bacteria</h2>
     <p><span class="ev ev-est">Established clinical use</span> Most acne treatments work on one part of the process: antibiotics reduce <em>C. acnes</em>, topical retinoids normalise keratinisation, hormonal treatments reduce androgen drive. Isotretinoin is a retinoid that acts on all of it by shrinking the sebaceous gland itself &mdash; sebum output falls dramatically and stays low, the follicle stops being an anaerobic environment, and the bacterial and inflammatory components resolve as a consequence.</p>
     <p>That is why a course produces remission rather than suppression, and why a proportion of people never need it again. It is also why the effect takes weeks to appear and why an initial worsening in the first month is common rather than a sign of failure.</p>
     <p><span class="ev ev-off">Off-label or community practice</span> In hormone-therapy contexts it comes up because androgens drive sebum production, so acne is a predictable consequence of raising testosterone &mdash; and the lower amounts the app records for that situation are widely used, though the approvals and the trials are for the standard weight-based course in severe nodular acne.</p>
 
-    <h2>What is monitored, and why</h2>
+    <h2 id="what-is-monitored-and-why" data-toc>What is monitored, and why</h2>
     <p><span class="ev ev-est">Established clinical use</span> Two things move on bloodwork and both are on the app&rsquo;s panel. Triglycerides rise, sometimes substantially, and the rise is the reason a lipid panel is drawn before starting and repeated during the course &mdash; severe hypertriglyceridaemia is the mechanism behind the rare pancreatitis cases. Liver transaminases rise in a minority, usually modestly and usually reversibly.</p>
     <p>Someone on testosterone therapy is already in a population where lipids can move, so having a baseline before adding a retinoid is worth more here than it would be otherwise. The <a href="/markers/apob-vs-ldl/">ApoB page</a> covers why the standard lipid panel does not tell the whole story.</p>
     <p>The predictable effects are mucocutaneous and near-universal: dry lips, dry eyes, dry nasal passages, sometimes nosebleeds, and joint or muscle aches. They are dose-related and resolve when the course ends. Contact lens intolerance and reduced night vision are worth knowing about in advance rather than discovering while driving.</p>
 
-    <h2>The two things that are not negotiable</h2>
+    <h2 id="the-two-things-that-are-not-negotiable" data-toc>The two things that are not negotiable</h2>
     <p><span class="ev ev-est">Established clinical use</span> Isotretinoin is a potent teratogen. Exposure in early pregnancy causes severe malformations, and this is not a relative caution or a formality &mdash; it is why the drug is dispensed under a mandatory risk-management programme with pregnancy testing and contraception requirements in every country that licenses it. Blood donation is also prohibited during and for a period after treatment for the same reason.</p>
     <p>The mood question is the other. Depression and suicidality have been reported and the causal relationship remains genuinely contested &mdash; severe acne is itself strongly associated with depression, which makes the confounding hard to untangle, and large studies have not consistently found an increase. What is not contested is that the reports exist and that a change in mood during a course is a reason to contact the prescriber promptly rather than to finish and see. The app puts mental health on the monitoring list for that reason.</p>
     <p>All of this sits with the clinician who prescribes and dispenses it, under a programme designed around exactly these risks. Anything on the drawbacks list below belongs in that conversation.</p>
 
-    <h2>How long one dose lasts</h2>
+    <h2 id="how-long-one-dose-lasts" data-toc>How long one dose lasts</h2>
 
     <figure class="curve">
 <svg viewBox="0 0 720 300" role="img" aria-label="Modelled serum level after a single dose of Isotretinoin: rising to a peak at 3 h and falling to half the peak roughly one half-life (21 h) after that, shown as a percentage of the peak." xmlns="http://www.w3.org/2000/svg">
@@ -500,7 +525,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       steady-state calculator</a>, which runs the same function against whatever cadence you
       type.</p>
 
-    <h2>The dosing rows the app records</h2>
+    <h2 id="the-dosing-rows-the-app-records" data-toc>The dosing rows the app records</h2>
 
     <p><span class="ev ev-off">Off-label or community practice</span> Reproduced from the app&rsquo;s reference so you can
       see what it holds, not as a recommendation. Which row applies to a particular person, if
@@ -518,7 +543,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </table>
     </div>
 
-    <h2>What the app monitors alongside it</h2>
+    <h2 id="what-the-app-monitors-alongside-it" data-toc>What the app monitors alongside it</h2>
 
     <p>The panel below is the app&rsquo;s own monitoring note for Isotretinoin,
       verbatim. None of the analytes it names has a page here yet.</p>
@@ -529,7 +554,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </dl>
     </div>
 
-    <h2>Drawbacks and risks the app records</h2>
+    <h2 id="drawbacks-and-risks-the-app-records" data-toc>Drawbacks and risks the app records</h2>
 
     <p>From the app&rsquo;s own entry. The pregnancy item is the one that is absolute rather than dose-dependent, and it is why this drug is dispensed the way it is.</p>
 
@@ -549,7 +574,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       weigh it against your history, your other medications and your bloodwork.</p>
     </div>
 
-    <h2>Questions people actually ask</h2>
+    <h2 id="questions-people-actually-ask" data-toc>Questions people actually ask</h2>
 
     <h3>Does the low-dose approach work?</h3>
     <p>Lower daily amounts over a longer period are widely used and are what the app records for the
@@ -566,7 +591,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
          the confounding difficult, and large studies have not consistently shown an increase. A mood
          change during a course is still a reason to contact the prescriber promptly.</p>
 
-    <h2>Where the load-bearing numbers come from</h2>
+    <h2 id="where-the-load-bearing-numbers-come-from" data-toc>Where the load-bearing numbers come from</h2>
 
     <p>Named rather than linked. Publisher URLs move, and a citation that resolves to a
       404 two years from now is worse than one you can search for by name &mdash; every entry
@@ -587,6 +612,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <a href="/app?utm_source=tools&amp;utm_medium=web&amp;utm_campaign=compound-isotretinoin"
          id="tl-cta" data-campaign="compound-isotretinoin">Save this dose to your log</a>
     </div><!--/tl:c-->
+</div><aside class="ref-side" aria-label="On this page and related"><div class="shared"><nav class="ref-box ref-toc" aria-label="On this page"><p class="ref-label">On this page</p><ul><li><a href="#it-changes-the-gland-not-the-bacteria">It changes the gland, not the bacteria</a></li><li><a href="#what-is-monitored-and-why">What is monitored, and why</a></li><li><a href="#the-two-things-that-are-not-negotiable">The two things that are not negotiable</a></li><li><a href="#how-long-one-dose-lasts">How long one dose lasts</a></li><li><a href="#the-dosing-rows-the-app-records">The dosing rows the app records</a></li><li><a href="#what-the-app-monitors-alongside-it">What the app monitors alongside it</a></li><li><a href="#drawbacks-and-risks-the-app-records">Drawbacks and risks the app records</a></li><li><a href="#questions-people-actually-ask">Questions people actually ask</a></li><li><a href="#where-the-load-bearing-numbers-come-from">Where the load-bearing numbers come from</a></li></ul></nav><div class="ref-box ref-track"><p class="ref-track-h">Track it in TherapyLog</p><p>Log doses and sites, see the estimated level, and check it against your stack.</p><a class="ref-btn" href="/app">Open the app</a></div><div class="ref-related"><p class="ref-label">Related tools</p><ul><li><a href="/tools/half-life-calculator/">Half-life and steady-state calculator</a></li></ul></div></div></aside></div>
     <div class="byline">
       <p><strong>Built by Joel Gonzales, founder of TherapyLog.</strong> Not a clinician.
       Last reviewed 8 September 2026. The calculator on this page runs the same code as the app;

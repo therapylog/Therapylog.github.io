@@ -425,6 +425,30 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
 /* The share card (?og=1) in the one face. */
 .og h2{font-family:var(--font-ui);font-weight:500;font-size:58px;letter-spacing:-0.03em;line-height:1.08}
 .og-kicker{font-weight:500;letter-spacing:0.08em}
+
+/* W3: an article page's column and its sidebar. Below 960 the sidebar goes:
+   the page's own call to open the app stays in the article. */
+main.wrap>.ref-grid{max-width:none;display:grid;grid-template-columns:minmax(0,720px) minmax(260px,300px);gap:56px;align-items:start}
+.ref-main{min-width:0}
+.ref-main>*{max-width:720px}
+.ref-side{position:sticky;top:24px;display:flex;flex-direction:column;gap:14px;font-size:14.5px;line-height:1.5}
+.ref-side .shared{display:flex;flex-direction:column;gap:14px}
+.ref-box{padding:16px 18px;border-radius:var(--radius-lg);background:var(--color-surface);border:1px solid var(--color-divider)}
+.ref-label{font-size:13px;font-weight:500;color:var(--color-accent-300);margin:0 0 8px}
+.ref-toc ul,.ref-related ul{list-style:none;margin:0;padding:0}
+.ref-toc li{margin:0}
+.ref-toc a{display:block;padding:6px 0;color:var(--color-text);text-decoration:none;font-size:14px;line-height:1.4}
+.ref-toc a:hover{color:var(--color-accent)}
+.ref-track{border-color:color-mix(in srgb,var(--color-accent) 40%,transparent)}
+.ref-track-h{font-size:17px;font-weight:500;color:var(--color-text);margin:0 0 6px}
+.ref-track p{font-size:14px;color:var(--text2);margin:0 0 14px}
+.ref-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-accent);color:var(--color-accent);font-weight:500;text-decoration:none}
+.ref-btn:hover{background:color-mix(in srgb,var(--color-accent) 12%,transparent);text-decoration:none}
+.ref-related{padding:2px 4px}
+.ref-related a{display:block;padding:5px 0;color:var(--color-text);text-decoration:none}
+.ref-related a:hover{color:var(--color-accent)}
+h2[data-toc]{scroll-margin-top:16px}
+@media (max-width:960px){main.wrap>.ref-grid{display:block}.ref-side{display:none}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script></head>
 <body>
@@ -441,27 +465,28 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
   </div></header>
   <main class="wrap">
     <div class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/markers/">Lab markers</a> &rsaquo; SHBG</div>
+<div class="ref-grid"><div class="ref-main">
 <!--tl:c-->    <h1>SHBG: what it does, what raises and lowers it, and why it drives your free testosterone</h1>
 
     <p class="lede">SHBG is the reason two people with the same total testosterone can have different free levels and different symptoms. It is also the input that makes a calculated free testosterone move when nothing else has.</p>
 
     <div class="updated">Last reviewed: 8 September 2026</div>
 
-    <h2>What SHBG is</h2>
+    <h2 id="what-shbg-is" data-toc>What SHBG is</h2>
     <p>Sex hormone-binding globulin is a glycoprotein made mainly by the liver that binds sex steroids in circulation — testosterone and dihydrotestosterone tightly, estradiol less so. Testosterone bound to it is generally treated as unavailable to tissue on the relevant timescale.</p>
     <p>So SHBG functions as a buffer and a distributor rather than as a hormone in its own right. Its clinical interest here is almost entirely in what it does to the free fraction: high SHBG means less free testosterone for a given total, low SHBG means more.</p>
 
-    <h2>What moves it</h2>
+    <h2 id="what-moves-it" data-toc>What moves it</h2>
     <p><span class="ev ev-est">Established clinical use</span> SHBG rises with age, with thyroid hormone excess, with liver disease, with oral estrogen, and in states of low energy availability such as sustained caloric restriction. It falls with insulin resistance and obesity, with hypothyroidism, with growth hormone excess, and with androgen exposure — which is the one that matters for this audience.</p>
     <p>That last point explains a common and confusing pattern: SHBG frequently falls on testosterone therapy. A falling SHBG raises the free fraction for a given total, which is why free testosterone can climb faster than total does after a dose change. It is also why a total testosterone read without an SHBG can understate what is actually going on.</p>
     <p><span class="ev ev-off">Off-label or community practice</span> "High SHBG on TRT" is a frequent community complaint, usually meaning that free testosterone is disappointing despite a respectable total. The underlying driver is more often thyroid status, liver, low energy availability or simple individual variation than the therapy itself — which is worth establishing before concluding that a protocol is at fault.</p>
 
-    <h2>How to read an SHBG result</h2>
+    <h2 id="how-to-read-an-shbg-result" data-toc>How to read an SHBG result</h2>
     <p>SHBG is not a marker you treat. It is a marker you interpret other markers <em>through</em>. An SHBG at the top of the reference range is not a finding on its own; an SHBG at the top of the range alongside a mid-range total testosterone and a low free testosterone is an explanation.</p>
     <p>The reference interval in the fact box is a generic male default and the one your own report prints is better. SHBG assays are not well standardised between laboratories, which is a practical reason to keep using one lab if you are watching a trend — and the reason a calculated free testosterone can shift when you switch.</p>
     <p><span class="ev ev-off">Off-label or community practice</span> You will find protocols circulating that claim to lower SHBG. The evidence behind most of them is weak, the effect sizes claimed are usually larger than anything demonstrated, and SHBG is downstream of things — thyroid, liver, body composition, energy availability — that are worth addressing on their own merits. If your free testosterone is the problem, that is the conversation to have with your prescribing clinician, and it usually starts with the inputs rather than with SHBG itself.</p>
 
-    <h2>What the app records for this marker</h2>
+    <h2 id="what-the-app-records-for-this-marker" data-toc>What the app records for this marker</h2>
 
     <div class="facts">
       <dl>
@@ -490,7 +515,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
     </div>
 
     <div class="shared">
-    <h2>Your lab's range wins</h2>
+    <h2 id="your-lab-s-range-wins" data-toc>Your lab's range wins</h2>
     <p>The reference interval printed on your own report is the one that counts, and it is the
     one TherapyLog flags against when your report carries it. That is not deference for its own
     sake: a reference interval belongs to the assay, the instrument and the population the lab
@@ -504,7 +529,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
     chart.</p>
     </div>
 
-    <h2>Compounds whose monitoring panel includes this marker</h2>
+    <h2 id="compounds-whose-monitoring-panel-includes-this-marker" data-toc>Compounds whose monitoring panel includes this marker</h2>
 
     <p>Generated by matching this marker's own aliases against the monitoring note on every
       compound in the app's reference, so the list is the app's, not an author's.</p>
@@ -515,7 +540,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <li>Proviron <span class="src">Free Testosterone; SHBG; Estradiol (E2); Lipid panel; DHT</span></li>
     </ul>
 
-    <h2>Questions people actually ask</h2>
+    <h2 id="questions-people-actually-ask" data-toc>Questions people actually ask</h2>
 
     <h3>Is high SHBG bad?</h3>
     <p>Not in itself. It is a finding that explains a low free testosterone rather than a disease.
@@ -529,7 +554,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
     <p>nmol/L nearly everywhere, which is the canonical unit here. Some reports print µg/mL; the
           converter above handles it with the app's own factor.</p>
 
-    <h2>Sources</h2>
+    <h2 id="sources" data-toc>Sources</h2>
 
     <p>Every claim above that is not a definition is either labelled by evidence tier or
     carries a numbered reference to one of these.</p>
@@ -554,6 +579,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <a href="/app?utm_source=tools&amp;utm_medium=web&amp;utm_campaign=shbg"
          id="tl-cta" data-campaign="shbg">Log your bloodwork</a>
     </div><!--/tl:c-->
+</div><aside class="ref-side" aria-label="On this page and related"><div class="shared"><nav class="ref-box ref-toc" aria-label="On this page"><p class="ref-label">On this page</p><ul><li><a href="#what-shbg-is">What SHBG is</a></li><li><a href="#what-moves-it">What moves it</a></li><li><a href="#how-to-read-an-shbg-result">How to read an SHBG result</a></li><li><a href="#what-the-app-records-for-this-marker">What the app records for this marker</a></li><li><a href="#your-lab-s-range-wins">Your lab's range wins</a></li><li><a href="#compounds-whose-monitoring-panel-includes-this-marker">Compounds whose monitoring panel includes this marker</a></li><li><a href="#questions-people-actually-ask">Questions people actually ask</a></li><li><a href="#sources">Sources</a></li></ul></nav><div class="ref-box ref-track"><p class="ref-track-h">Track it in TherapyLog</p><p>Log your panels and see this marker on its reference band, panel after panel.</p><a class="ref-btn" href="/app">Open the app</a></div><div class="ref-related"><p class="ref-label">Related tools</p><ul><li><a href="/tools/half-life/testosterone-cypionate/">Testosterone Cypionate</a></li></ul></div></div></aside></div>
     <div class="byline">
       <p><strong>Built by Joel Gonzales, founder of TherapyLog.</strong> Not a clinician.
       Last reviewed 8 September 2026. The calculator on this page runs the same code as the app;

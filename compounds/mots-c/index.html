@@ -425,6 +425,30 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
 /* The share card (?og=1) in the one face. */
 .og h2{font-family:var(--font-ui);font-weight:500;font-size:58px;letter-spacing:-0.03em;line-height:1.08}
 .og-kicker{font-weight:500;letter-spacing:0.08em}
+
+/* W3: an article page's column and its sidebar. Below 960 the sidebar goes:
+   the page's own call to open the app stays in the article. */
+main.wrap>.ref-grid{max-width:none;display:grid;grid-template-columns:minmax(0,720px) minmax(260px,300px);gap:56px;align-items:start}
+.ref-main{min-width:0}
+.ref-main>*{max-width:720px}
+.ref-side{position:sticky;top:24px;display:flex;flex-direction:column;gap:14px;font-size:14.5px;line-height:1.5}
+.ref-side .shared{display:flex;flex-direction:column;gap:14px}
+.ref-box{padding:16px 18px;border-radius:var(--radius-lg);background:var(--color-surface);border:1px solid var(--color-divider)}
+.ref-label{font-size:13px;font-weight:500;color:var(--color-accent-300);margin:0 0 8px}
+.ref-toc ul,.ref-related ul{list-style:none;margin:0;padding:0}
+.ref-toc li{margin:0}
+.ref-toc a{display:block;padding:6px 0;color:var(--color-text);text-decoration:none;font-size:14px;line-height:1.4}
+.ref-toc a:hover{color:var(--color-accent)}
+.ref-track{border-color:color-mix(in srgb,var(--color-accent) 40%,transparent)}
+.ref-track-h{font-size:17px;font-weight:500;color:var(--color-text);margin:0 0 6px}
+.ref-track p{font-size:14px;color:var(--text2);margin:0 0 14px}
+.ref-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-accent);color:var(--color-accent);font-weight:500;text-decoration:none}
+.ref-btn:hover{background:color-mix(in srgb,var(--color-accent) 12%,transparent);text-decoration:none}
+.ref-related{padding:2px 4px}
+.ref-related a{display:block;padding:5px 0;color:var(--color-text);text-decoration:none}
+.ref-related a:hover{color:var(--color-accent)}
+h2[data-toc]{scroll-margin-top:16px}
+@media (max-width:960px){main.wrap>.ref-grid{display:block}.ref-side{display:none}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script></head>
 <body>
@@ -441,6 +465,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
   </div></header>
   <main class="wrap">
     <div class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/compounds/">Compounds</a> &rsaquo; MOTS-c</div>
+<div class="ref-grid"><div class="ref-main">
 <!--tl:c-->    <h1>MOTS-c: a peptide encoded in mitochondrial DNA, discovered in 2015</h1>
 
     <p class="lede">Genuinely novel biology &mdash; a peptide written into mitochondrial DNA rather than the nucleus, which was not thought to happen. The science is interesting. The human evidence is about as early as it gets.</p>
@@ -473,22 +498,22 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </dl>
     </div>
 
-    <h2>Why the discovery mattered</h2>
+    <h2 id="why-the-discovery-mattered" data-toc>Why the discovery mattered</h2>
     <p><span class="ev ev-est">Established clinical use</span> Mitochondria carry their own small genome, and it was long assumed to encode only the handful of proteins needed for the electron transport chain. MOTS-c is one of a small family of mitochondrial-derived peptides &mdash; short sequences encoded within mitochondrial DNA that act as signalling molecules elsewhere in the cell and in circulation. That was a real addition to the picture of how mitochondria communicate with the rest of the body, and it is why the discovery attracted attention beyond the longevity field.</p>
     <p><span class="ev ev-theo">Animal-only or theoretical</span> Functionally, MOTS-c is reported to activate AMPK and to improve glucose uptake in skeletal muscle through a route that does not depend on insulin. That is the basis for the exercise-mimetic framing: AMPK activation is one of the things exercise does, and circulating MOTS-c rises with exercise and declines with age. Animal work reports improved metabolic measures and, in mice, extended healthspan.</p>
     <p>The app records no half-life, because none has been published for the material in circulation, which is why the fact box above carries no pharmacokinetic rows.</p>
 
-    <h2>How early is early</h2>
+    <h2 id="how-early-is-early" data-toc>How early is early</h2>
     <p><span class="ev ev-theo">Animal-only or theoretical</span> The peptide was described in 2015. Human data consists of observational work &mdash; circulating levels correlating with metabolic status, age and exercise &mdash; and a small amount of early interventional work. There is no published randomised controlled trial reporting a clinical outcome from administering it.</p>
     <p>That is a much thinner base than the enthusiasm around it suggests, and the app&rsquo;s own drawbacks list is right to lead with it. "Very early human research stage" is the accurate description, and a compound at that stage sold on animal healthspan data is the familiar pattern this site keeps flagging.</p>
     <p>The observational finding is also worth reading carefully. Higher circulating MOTS-c in metabolically healthier, more active people is consistent with it being a marker of mitochondrial function rather than a cause of it. Administering the marker does not necessarily produce the state, and distinguishing those two is exactly what an interventional trial is for.</p>
 
-    <h2>What to measure, and the sourcing problem</h2>
+    <h2 id="what-to-measure-and-the-sourcing-problem" data-toc>What to measure, and the sourcing problem</h2>
     <p>The app&rsquo;s panel is glucose-focused &mdash; fasting glucose, HbA1c, a metabolic panel &mdash; which follows the proposed mechanism sensibly. The <a href="/markers/hba1c-and-fasting-glucose/">HbA1c page</a> covers why those two markers can disagree. Exercise capacity assessed consistently is the other honest measure, and consistently is the operative word.</p>
     <p><span class="ev ev-theo">Animal-only or theoretical</span> There is no approved product and no reference standard. Identity and purity rest entirely with whoever made the vial, and for a sixteen-residue peptide sold into an enthusiastic market, that is not a small caveat. This site names no vendor and no testing service.</p>
     <p>The reasonable position is that this is real and novel biology at a stage where nobody can say what administering it does to a person over months. Anyone using it should be treating their own record as the only data available, and anyone with a metabolic condition should be raising it with the clinician managing that.</p>
 
-    <h2>The dosing rows the app records</h2>
+    <h2 id="the-dosing-rows-the-app-records" data-toc>The dosing rows the app records</h2>
 
     <p><span class="ev ev-off">Off-label or community practice</span> Reproduced from the app&rsquo;s reference so you can
       see what it holds, not as a recommendation. Which row applies to a particular person, if
@@ -505,7 +530,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </table>
     </div>
 
-    <h2>What the app monitors alongside it</h2>
+    <h2 id="what-the-app-monitors-alongside-it" data-toc>What the app monitors alongside it</h2>
 
     <p>The panel below is the app&rsquo;s own monitoring note for MOTS-c,
       verbatim. The analytes in it that have a page here are linked; those pages cover what each one measures, which assay produced it and how to read a trend.</p>
@@ -521,7 +546,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <li><a href="/markers/hba1c-and-fasting-glucose/">HbA1c and fasting glucose</a></li>
     </ul>
 
-    <h2>Drawbacks and risks the app records</h2>
+    <h2 id="drawbacks-and-risks-the-app-records" data-toc>Drawbacks and risks the app records</h2>
 
     <p>From the app&rsquo;s own entry, and the first two items are the honest summary of everything else on this page.</p>
 
@@ -541,7 +566,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       weigh it against your history, your other medications and your bloodwork.</p>
     </div>
 
-    <h2>Interaction rules that name MOTS-c</h2>
+    <h2 id="interaction-rules-that-name-mots-c" data-toc>Interaction rules that name MOTS-c</h2>
 
     <p>From the app&rsquo;s interaction data, filtered so no rule naming a compound this
       site does not publish appears. Not exhaustive, and not a safety clearance: a combination
@@ -557,7 +582,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </div>
     </div>
 
-    <h2>Questions people actually ask</h2>
+    <h2 id="questions-people-actually-ask" data-toc>Questions people actually ask</h2>
 
     <h3>Does it really mimic exercise?</h3>
     <p>It activates one of the pathways exercise activates, in animal and cell work. Exercise does a
@@ -573,7 +598,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
          be a marker rather than a cause, and administering a marker does not necessarily produce the
          state it marks.</p>
 
-    <h2>Where the load-bearing numbers come from</h2>
+    <h2 id="where-the-load-bearing-numbers-come-from" data-toc>Where the load-bearing numbers come from</h2>
 
     <p>Named rather than linked. Publisher URLs move, and a citation that resolves to a
       404 two years from now is worse than one you can search for by name &mdash; every entry
@@ -594,6 +619,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <a href="/app?utm_source=tools&amp;utm_medium=web&amp;utm_campaign=compound-mots-c"
          id="tl-cta" data-campaign="compound-mots-c">Save this dose to your log</a>
     </div><!--/tl:c-->
+</div><aside class="ref-side" aria-label="On this page and related"><div class="shared"><nav class="ref-box ref-toc" aria-label="On this page"><p class="ref-label">On this page</p><ul><li><a href="#why-the-discovery-mattered">Why the discovery mattered</a></li><li><a href="#how-early-is-early">How early is early</a></li><li><a href="#what-to-measure-and-the-sourcing-problem">What to measure, and the sourcing problem</a></li><li><a href="#the-dosing-rows-the-app-records">The dosing rows the app records</a></li><li><a href="#what-the-app-monitors-alongside-it">What the app monitors alongside it</a></li><li><a href="#drawbacks-and-risks-the-app-records">Drawbacks and risks the app records</a></li><li><a href="#interaction-rules-that-name-mots-c">Interaction rules that name MOTS-c</a></li><li><a href="#questions-people-actually-ask">Questions people actually ask</a></li><li><a href="#where-the-load-bearing-numbers-come-from">Where the load-bearing numbers come from</a></li></ul></nav><div class="ref-box ref-track"><p class="ref-track-h">Track it in TherapyLog</p><p>Log doses and sites, see the estimated level, and check it against your stack.</p><a class="ref-btn" href="/app">Open the app</a></div><div class="ref-related"><p class="ref-label">Related tools</p><ul><li><a href="/tools/stack-checker/">Combination checker</a></li></ul></div></div></aside></div>
     <div class="byline">
       <p><strong>Built by Joel Gonzales, founder of TherapyLog.</strong> Not a clinician.
       Last reviewed 8 September 2026. The calculator on this page runs the same code as the app;

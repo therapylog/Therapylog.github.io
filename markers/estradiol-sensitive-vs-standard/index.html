@@ -425,6 +425,30 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
 /* The share card (?og=1) in the one face. */
 .og h2{font-family:var(--font-ui);font-weight:500;font-size:58px;letter-spacing:-0.03em;line-height:1.08}
 .og-kicker{font-weight:500;letter-spacing:0.08em}
+
+/* W3: an article page's column and its sidebar. Below 960 the sidebar goes:
+   the page's own call to open the app stays in the article. */
+main.wrap>.ref-grid{max-width:none;display:grid;grid-template-columns:minmax(0,720px) minmax(260px,300px);gap:56px;align-items:start}
+.ref-main{min-width:0}
+.ref-main>*{max-width:720px}
+.ref-side{position:sticky;top:24px;display:flex;flex-direction:column;gap:14px;font-size:14.5px;line-height:1.5}
+.ref-side .shared{display:flex;flex-direction:column;gap:14px}
+.ref-box{padding:16px 18px;border-radius:var(--radius-lg);background:var(--color-surface);border:1px solid var(--color-divider)}
+.ref-label{font-size:13px;font-weight:500;color:var(--color-accent-300);margin:0 0 8px}
+.ref-toc ul,.ref-related ul{list-style:none;margin:0;padding:0}
+.ref-toc li{margin:0}
+.ref-toc a{display:block;padding:6px 0;color:var(--color-text);text-decoration:none;font-size:14px;line-height:1.4}
+.ref-toc a:hover{color:var(--color-accent)}
+.ref-track{border-color:color-mix(in srgb,var(--color-accent) 40%,transparent)}
+.ref-track-h{font-size:17px;font-weight:500;color:var(--color-text);margin:0 0 6px}
+.ref-track p{font-size:14px;color:var(--text2);margin:0 0 14px}
+.ref-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-accent);color:var(--color-accent);font-weight:500;text-decoration:none}
+.ref-btn:hover{background:color-mix(in srgb,var(--color-accent) 12%,transparent);text-decoration:none}
+.ref-related{padding:2px 4px}
+.ref-related a{display:block;padding:5px 0;color:var(--color-text);text-decoration:none}
+.ref-related a:hover{color:var(--color-accent)}
+h2[data-toc]{scroll-margin-top:16px}
+@media (max-width:960px){main.wrap>.ref-grid{display:block}.ref-side{display:none}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script></head>
 <body>
@@ -441,33 +465,34 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
   </div></header>
   <main class="wrap">
     <div class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/markers/">Lab markers</a> &rsaquo; Sensitive versus standard estradiol</div>
+<div class="ref-grid"><div class="ref-main">
 <!--tl:c-->    <h1>Sensitive versus standard estradiol: why the assay changes the answer</h1>
 
     <p class="lede">Two labs can measure the same blood and report estradiol numbers that are far apart, and neither is lying. The method is the difference, and most of the ranges quoted online do not say which one produced them.</p>
 
     <div class="updated">Last reviewed: 8 September 2026</div>
 
-    <h2>What estradiol is, and why this population tests it</h2>
+    <h2 id="what-estradiol-is-and-why-this-population-tests-it" data-toc>What estradiol is, and why this population tests it</h2>
     <p>Estradiol is the principal estrogen in humans, and men make it too — mostly by aromatising testosterone, in adipose tissue, the liver, the brain and the gonads. It is not a contaminant of male physiology. It does load-bearing work in bone density, lipid handling, cognition and libido, which is why driving it to the floor causes problems of its own rather than solving anything.</p>
     <p>Anyone on testosterone therapy has a reason to measure it: more substrate for aromatase means more estradiol, and the amount varies with dose, body composition and individual aromatase activity rather than following a fixed ratio. That is the practical case for measuring rather than guessing.</p>
 
-    <h2>The assay problem, which is the whole point of this page</h2>
+    <h2 id="the-assay-problem-which-is-the-whole-point-of-this-page" data-toc>The assay problem, which is the whole point of this page</h2>
     <p>Direct estradiol immunoassays were developed and validated for the concentrations found in premenopausal women — hundreds of pg/mL. Men typically run in the tens. At that end of the scale the assay is being asked to work well below the range it was built for, and it does not: cross-reactivity with structurally similar steroids and metabolites inflates the reading, and the size of the error is not predictable per sample.<sup class="cite"><a href="#src-1">1</a></sup></p>
     <p>This is not a fringe position. The recommendation is that estradiol in men and children be measured by a sensitive LC-MS/MS-based method, and that people with low estradiol concentrations should not have it measured by immunoassay at all, because immunoassays overestimate at those concentrations and are unreliable there.<sup class="cite"><a href="#src-1">1</a></sup> The Journal of Clinical Endocrinology and Metabolism went as far as requiring mass spectrometry for sex steroid measurements in the work it publishes.<sup class="cite"><a href="#src-2">2</a></sup> A separate analysis in an epidemiological setting concluded that direct immunoassays lack the sensitivity and specificity to measure circulating estradiol validly in men or postmenopausal women.<sup class="cite"><a href="#src-3">3</a></sup></p>
     <p><span class="ev ev-est">Established clinical use</span> That the method matters at male concentrations is established, not a matter of opinion. What is <em>not</em> settled is what number you should be aiming at once you have a reliable one — see below.</p>
 
-    <h2>What the three methods actually are</h2>
+    <h2 id="what-the-three-methods-actually-are" data-toc>What the three methods actually are</h2>
     <p><strong>Standard immunoassay</strong> is the default on most general panels. Fast, cheap, validated for female concentrations, and the one to distrust in a male sample.</p>
     <p><strong>Sensitive or ultrasensitive</strong> usually means the lab has added an extraction or chromatographic step before the immunoassay, or is running a platform validated to a lower limit. Better at low concentrations than the standard assay, and what most TRT-oriented panels order.</p>
     <p><strong>LC/MS-MS</strong> — liquid chromatography with tandem mass spectrometry — separates estradiol from the things that confuse an antibody and then measures it by mass. It is the reference method, and "sensitive estradiol" is often, though not always, this.</p>
     <p>TherapyLog stores which of these produced a value, because a trend that silently switches method is not a trend. If your report does not name the method, that is worth asking the lab about before reading much into the number.</p>
 
-    <h2>Reading the number you have</h2>
+    <h2 id="reading-the-number-you-have" data-toc>Reading the number you have</h2>
     <p>The generic range in the fact box above is a male default and a fallback; the interval printed on your own report is better, because it belongs to the assay that produced your result. The optimal band the app shows is drawn from clinical literature and community practice for reading a trend and is <span class="nondx">non-diagnostic</span> — being outside it is not itself a finding.</p>
     <p><span class="ev ev-off">Off-label or community practice</span> The commonly circulated targets for men on testosterone therapy — you will see 20–30 pg/mL quoted constantly — come from community practice and clinic convention rather than from a trial that established an optimal concentration. Worse, they are usually quoted with no method attached, which makes them close to meaningless: the same blood can read 45 on a standard immunoassay and 25 on LC/MS-MS. If you take a number off a forum, it is not usable unless you know which assay produced it.</p>
     <p>The more defensible way to read estradiol is against your own symptoms and your own trend on a consistent assay, alongside total and free testosterone, rather than against a threshold quoted by a stranger.</p>
 
-    <h2>What high and low estradiol are reported to feel like</h2>
+    <h2 id="what-high-and-low-estradiol-are-reported-to-feel-like" data-toc>What high and low estradiol are reported to feel like</h2>
     <p><span class="ev ev-off">Off-label or community practice</span> These are the symptom patterns described in clinical practice and in the community, not diagnostic criteria — every one of them has other explanations, and several of them appear at both ends.</p>
     <div class="sfx">
       <h3>High estradiol</h3>
@@ -492,7 +517,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
     <p>The reason both lists matter is that "crashed" estradiol is a real and avoidable iatrogenic problem. Aromatase inhibitors are potent, the dose–response in an individual is not predictable from the label, and joint pain, low mood, poor libido and — over time — bone density loss follow from suppressing estradiol too far. Treating a high number aggressively without symptoms is how people arrive at the opposite problem.</p>
     <p>If you have symptoms at either end, the next step is a conversation with the clinician who prescribes for you, with a result from a method you can name in front of you. That is the whole of the advice this page will give about what to do.</p>
 
-    <h2>What the app records for this marker</h2>
+    <h2 id="what-the-app-records-for-this-marker" data-toc>What the app records for this marker</h2>
 
     <div class="facts">
       <dl>
@@ -540,7 +565,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
     </div>
 
     <div class="shared">
-    <h2>Your lab's range wins</h2>
+    <h2 id="your-lab-s-range-wins" data-toc>Your lab's range wins</h2>
     <p>The reference interval printed on your own report is the one that counts, and it is the
     one TherapyLog flags against when your report carries it. That is not deference for its own
     sake: a reference interval belongs to the assay, the instrument and the population the lab
@@ -554,7 +579,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
     chart.</p>
     </div>
 
-    <h2>Compounds whose monitoring panel includes this marker</h2>
+    <h2 id="compounds-whose-monitoring-panel-includes-this-marker" data-toc>Compounds whose monitoring panel includes this marker</h2>
 
     <p>Generated by matching this marker's own aliases against the monitoring note on every
       compound in the app's reference, so the list is the app's, not an author's.</p>
@@ -581,7 +606,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <li>Raloxifene <span class="src">Breast tissue changes; Estradiol; Signs of clotting (calf pain, swelling); Liver function</span></li>
     </ul>
 
-    <h2>Questions people actually ask</h2>
+    <h2 id="questions-people-actually-ask" data-toc>Questions people actually ask</h2>
 
     <h3>Is &quot;sensitive estradiol&quot; the same as LC/MS-MS?</h3>
     <p>Not always, and it is worth checking. Some labs use "sensitive" or "ultrasensitive" for a
@@ -606,7 +631,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
           pmol/L to pg/mL. Non-US reports usually print pmol/L, which is one of the more common
           reasons a value looks alarming when it is ordinary.</p>
 
-    <h2>Sources</h2>
+    <h2 id="sources" data-toc>Sources</h2>
 
     <p>Every claim above that is not a definition is either labelled by evidence tier or
     carries a numbered reference to one of these.</p>
@@ -631,6 +656,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <a href="/app?utm_source=tools&amp;utm_medium=web&amp;utm_campaign=estradiol-sensitive-vs-standard"
          id="tl-cta" data-campaign="estradiol-sensitive-vs-standard">Log your bloodwork</a>
     </div><!--/tl:c-->
+</div><aside class="ref-side" aria-label="On this page and related"><div class="shared"><nav class="ref-box ref-toc" aria-label="On this page"><p class="ref-label">On this page</p><ul><li><a href="#what-estradiol-is-and-why-this-population-tests-it">What estradiol is, and why this population tests it</a></li><li><a href="#the-assay-problem-which-is-the-whole-point-of-this-page">The assay problem, which is the whole point of this page</a></li><li><a href="#what-the-three-methods-actually-are">What the three methods actually are</a></li><li><a href="#reading-the-number-you-have">Reading the number you have</a></li><li><a href="#what-high-and-low-estradiol-are-reported-to-feel-like">What high and low estradiol are reported to feel like</a></li><li><a href="#what-the-app-records-for-this-marker">What the app records for this marker</a></li><li><a href="#your-lab-s-range-wins">Your lab's range wins</a></li><li><a href="#compounds-whose-monitoring-panel-includes-this-marker">Compounds whose monitoring panel includes this marker</a></li><li><a href="#questions-people-actually-ask">Questions people actually ask</a></li><li><a href="#sources">Sources</a></li></ul></nav><div class="ref-box ref-track"><p class="ref-track-h">Track it in TherapyLog</p><p>Log your panels and see this marker on its reference band, panel after panel.</p><a class="ref-btn" href="/app">Open the app</a></div><div class="ref-related"><p class="ref-label">Related tools</p><ul><li><a href="/tools/half-life/testosterone-cypionate/">Testosterone Cypionate</a></li><li><a href="/tools/half-life/anastrozole/">Anastrozole</a></li><li><a href="/tools/half-life/hcg/">HCG</a></li></ul></div></div></aside></div>
     <div class="byline">
       <p><strong>Built by Joel Gonzales, founder of TherapyLog.</strong> Not a clinician.
       Last reviewed 8 September 2026. The calculator on this page runs the same code as the app;

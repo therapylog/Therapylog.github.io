@@ -425,6 +425,30 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
 /* The share card (?og=1) in the one face. */
 .og h2{font-family:var(--font-ui);font-weight:500;font-size:58px;letter-spacing:-0.03em;line-height:1.08}
 .og-kicker{font-weight:500;letter-spacing:0.08em}
+
+/* W3: an article page's column and its sidebar. Below 960 the sidebar goes:
+   the page's own call to open the app stays in the article. */
+main.wrap>.ref-grid{max-width:none;display:grid;grid-template-columns:minmax(0,720px) minmax(260px,300px);gap:56px;align-items:start}
+.ref-main{min-width:0}
+.ref-main>*{max-width:720px}
+.ref-side{position:sticky;top:24px;display:flex;flex-direction:column;gap:14px;font-size:14.5px;line-height:1.5}
+.ref-side .shared{display:flex;flex-direction:column;gap:14px}
+.ref-box{padding:16px 18px;border-radius:var(--radius-lg);background:var(--color-surface);border:1px solid var(--color-divider)}
+.ref-label{font-size:13px;font-weight:500;color:var(--color-accent-300);margin:0 0 8px}
+.ref-toc ul,.ref-related ul{list-style:none;margin:0;padding:0}
+.ref-toc li{margin:0}
+.ref-toc a{display:block;padding:6px 0;color:var(--color-text);text-decoration:none;font-size:14px;line-height:1.4}
+.ref-toc a:hover{color:var(--color-accent)}
+.ref-track{border-color:color-mix(in srgb,var(--color-accent) 40%,transparent)}
+.ref-track-h{font-size:17px;font-weight:500;color:var(--color-text);margin:0 0 6px}
+.ref-track p{font-size:14px;color:var(--text2);margin:0 0 14px}
+.ref-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-accent);color:var(--color-accent);font-weight:500;text-decoration:none}
+.ref-btn:hover{background:color-mix(in srgb,var(--color-accent) 12%,transparent);text-decoration:none}
+.ref-related{padding:2px 4px}
+.ref-related a{display:block;padding:5px 0;color:var(--color-text);text-decoration:none}
+.ref-related a:hover{color:var(--color-accent)}
+h2[data-toc]{scroll-margin-top:16px}
+@media (max-width:960px){main.wrap>.ref-grid{display:block}.ref-side{display:none}}
 </style>
 <script defer src="/vendor/chart.umd.min.js"></script>
 <script defer src="/_vercel/insights/script.js"></script><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script></head>
@@ -442,6 +466,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
   </div></header>
   <main class="wrap">
     <div class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/tools/">Tools</a> &rsaquo; Half-life calculator</div>
+<div class="ref-grid"><div class="ref-main">
 <!--tl:c-->    <h1>Half-life and steady-state calculator</h1>
 
     <p class="lede">How long a compound takes to clear, how much it builds up when you dose
@@ -492,7 +517,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </div>
     </div>
 
-    <h2>How the math works</h2>
+    <h2 id="how-the-math-works" data-toc>How the math works</h2>
 
     <div class="formula">elimination rate  ke  =  ln 2 ÷ half-life<br>one dose:  level(t)  ∝  e^(−ke·t) − e^(−ka·t)      (one-compartment, ka matched to time-to-peak)<br>repeated dosing:  add one curve per dose, offset by the interval<br><br>accumulation ratio  =  1 ÷ (1 − 2^(−interval ÷ half-life))<br>time to steady state  ≈  5 × half-life        (~97% of the way there)<br>fraction left after one interval  =  2^(−interval ÷ half-life)</div>
 
@@ -507,7 +532,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
     there. It is also why a bloodwork panel drawn two weeks into a change measures a level
     still travelling.</p>
 
-    <h2>Where these numbers come from</h2>
+    <h2 id="where-these-numbers-come-from" data-toc>Where these numbers come from</h2>
 
     <p>Every half-life and time-to-peak here is the figure the TherapyLog app carries for
     that compound, drawn from published pharmacokinetic literature.
@@ -521,7 +546,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
     Adjust — useful when you have reason to prefer a different published figure. This page uses
     the defaults.</p>
 
-    <h2>Questions people actually ask</h2>
+    <h2 id="questions-people-actually-ask" data-toc>Questions people actually ask</h2>
 
     <h3>How long until a compound is completely out of my system?</h3>
     <p>Practically, four to five half-lives leaves a few per cent, and most people treat that
@@ -554,6 +579,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <a href="/app?utm_source=tools&amp;utm_medium=web&amp;utm_campaign=half-life-calculator"
          id="tl-cta" data-campaign="half-life-calculator">Save this dose to your log</a>
     </div><!--/tl:c-->
+</div><aside class="ref-side" aria-label="On this page and related"><div class="shared"><nav class="ref-box ref-toc" aria-label="On this page"><p class="ref-label">On this page</p><ul><li><a href="#how-the-math-works">How the math works</a></li><li><a href="#where-these-numbers-come-from">Where these numbers come from</a></li><li><a href="#questions-people-actually-ask">Questions people actually ask</a></li></ul></nav><div class="ref-box ref-track"><p class="ref-track-h">Track it in TherapyLog</p><p>The same maths sits in the app, next to your log and your protocol.</p><a class="ref-btn" href="/app">Open the app</a></div><div class="ref-related"><p class="ref-label">Related tools</p><ul><li><a href="/tools/trt-dose-calculator/">Testosterone dose calculator</a></li></ul></div></div></aside></div>
     <div class="byline">
       <p><strong>Built by Joel Gonzales, founder of TherapyLog.</strong> Not a clinician.
       Last reviewed 21 November 2026. The calculator on this page runs the same code as the app;

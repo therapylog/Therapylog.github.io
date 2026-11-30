@@ -425,6 +425,30 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
 /* The share card (?og=1) in the one face. */
 .og h2{font-family:var(--font-ui);font-weight:500;font-size:58px;letter-spacing:-0.03em;line-height:1.08}
 .og-kicker{font-weight:500;letter-spacing:0.08em}
+
+/* W3: an article page's column and its sidebar. Below 960 the sidebar goes:
+   the page's own call to open the app stays in the article. */
+main.wrap>.ref-grid{max-width:none;display:grid;grid-template-columns:minmax(0,720px) minmax(260px,300px);gap:56px;align-items:start}
+.ref-main{min-width:0}
+.ref-main>*{max-width:720px}
+.ref-side{position:sticky;top:24px;display:flex;flex-direction:column;gap:14px;font-size:14.5px;line-height:1.5}
+.ref-side .shared{display:flex;flex-direction:column;gap:14px}
+.ref-box{padding:16px 18px;border-radius:var(--radius-lg);background:var(--color-surface);border:1px solid var(--color-divider)}
+.ref-label{font-size:13px;font-weight:500;color:var(--color-accent-300);margin:0 0 8px}
+.ref-toc ul,.ref-related ul{list-style:none;margin:0;padding:0}
+.ref-toc li{margin:0}
+.ref-toc a{display:block;padding:6px 0;color:var(--color-text);text-decoration:none;font-size:14px;line-height:1.4}
+.ref-toc a:hover{color:var(--color-accent)}
+.ref-track{border-color:color-mix(in srgb,var(--color-accent) 40%,transparent)}
+.ref-track-h{font-size:17px;font-weight:500;color:var(--color-text);margin:0 0 6px}
+.ref-track p{font-size:14px;color:var(--text2);margin:0 0 14px}
+.ref-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-accent);color:var(--color-accent);font-weight:500;text-decoration:none}
+.ref-btn:hover{background:color-mix(in srgb,var(--color-accent) 12%,transparent);text-decoration:none}
+.ref-related{padding:2px 4px}
+.ref-related a{display:block;padding:5px 0;color:var(--color-text);text-decoration:none}
+.ref-related a:hover{color:var(--color-accent)}
+h2[data-toc]{scroll-margin-top:16px}
+@media (max-width:960px){main.wrap>.ref-grid{display:block}.ref-side{display:none}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script></head>
 <body>
@@ -441,35 +465,36 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
   </div></header>
   <main class="wrap">
     <div class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/markers/">Lab markers</a> &rsaquo; Vitamin D (25-OH-D)</div>
+<div class="ref-grid"><div class="ref-main">
 <!--tl:c-->    <h1>Vitamin D (25-OH-D): why your &quot;optimal&quot; target is a convention, not a trial result</h1>
 
     <p class="lede">Two things decide whether your vitamin D result means anything, and neither is the number itself. The first is which unit your lab printed it in. The second is that the "optimal" band you are measuring yourself against was never the output of a trial — and in 2024 the society that wrote the most-quoted threshold stopped endorsing it.</p>
 
     <div class="updated">Last reviewed: 8 September 2026</div>
 
-    <h2>Two units, one blood sample</h2>
+    <h2 id="two-units-one-blood-sample" data-toc>Two units, one blood sample</h2>
     <p>Vitamin D status is reported as 25-hydroxyvitamin D, written <strong>25(OH)D</strong>, 25-OH-D or sometimes calcidiol. American laboratories report it in nanograms per millilitre (ng/mL). Most of the rest of the world — the UK, Europe, Australia, Canada — reports the same molecule in nanomoles per litre (nmol/L). The two differ by a factor of almost exactly 2.5: multiply ng/mL by 2.496 to get nmol/L, or multiply nmol/L by 0.4006 to go the other way. Micrograms per litre (µg/L) is numerically identical to ng/mL and needs no conversion at all.</p>
     <p><span class="ev ev-est">Established clinical use</span> Guideline documents quote both units side by side precisely because the confusion is so common — the Institute of Medicine's threshold is written as 20 ng/mL (50 nmol/L). <sup class="cite"><a href="#src-1">1</a></sup> Notice what that means in practice. A UK reader whose report says <em>75 nmol/L</em> has 30 ng/mL. Read against a community target of "50 to 80", that 75 looks comfortably mid-range when it is in fact sitting exactly on the lowest line any guideline body has ever drawn. It is the easiest misreading of a vitamin D result there is, and it runs in one direction: people reading nmol/L conclude they are fine against a target that was written for ng/mL.</p>
     <p>The reverse error is rarer and worse. A US reader who meets a European figure of 50 nmol/L and treats it as 50 ng/mL has silently multiplied their goal by two and a half. Before comparing your number to anything — a forum post, a guideline, this page — check the unit printed on your own report, and if a tool converted it for you, check it converted in the direction you assumed.</p>
 
-    <h2>25-OH-D is the test. 1,25-dihydroxy is not.</h2>
+    <h2 id="25-oh-d-is-the-test-1-25-dihydroxy-is-not" data-toc>25-OH-D is the test. 1,25-dihydroxy is not.</h2>
     <p>Vitamin D from sunlight or a supplement is hydroxylated in the liver to 25-hydroxyvitamin D, which circulates bound to vitamin D binding protein with a half-life of two to three weeks. That long half-life and large circulating pool are exactly why 25-OH-D is the storage marker and the right thing to measure: it integrates weeks of intake and sun exposure rather than reflecting yesterday. A second hydroxylation, mostly renal, produces 1,25-dihydroxyvitamin D — calcitriol, the hormonally active form.</p>
     <p><span class="ev ev-est">Established clinical use</span> 1,25-dihydroxyvitamin D is <strong>not</strong> a test of vitamin D status, and ordering it as one is a recognised laboratory-utilisation error. Its half-life is hours, its concentration is roughly a thousandth of 25-OH-D's, and it is held tightly by parathyroid hormone — so as stores fall, PTH rises and drives 1,25 <em>up</em>, not down. Someone with genuine deficiency can therefore return a perfectly normal or even high 1,25. Laboratory-medicine guidance restricts the test to suspected disorders of vitamin D metabolism: hypercalcaemia of unclear cause, granulomatous disease such as sarcoidosis, chronic kidney disease, inherited rickets. <sup class="cite"><a href="#src-2">2</a></sup></p>
     <p>So if a panel you paid for returned "1,25-dihydroxy vitamin D" and no 25-hydroxy, you did not get a vitamin D status result, whatever the number said. Ask for the 25-hydroxy. If it returned both and nobody is investigating your calcium metabolism, treat the 1,25 line as noise on the report rather than something to trend.</p>
 
-    <h2>The assay changes the answer</h2>
+    <h2 id="the-assay-changes-the-answer" data-toc>The assay changes the answer</h2>
     <p>There are two families of method. Automated immunoassays — Roche, Abbott, DiaSorin, Siemens, Beckman — are what most high-volume laboratories run, because they are fast and cheap. Liquid chromatography-tandem mass spectrometry (LC-MS/MS) physically separates the metabolites before measuring them, and is the reference approach. Both report a figure labelled "total 25-OH-D". They do not always agree.</p>
     <p><span class="ev ev-est">Established clinical use</span> The disagreement is not academic. In one large German cohort, women had been measured on a DiaSorin Liaison immunoassay and men on an IDS-iSYS; applying a 30 nmol/L deficiency cut-off classified 48.3% of women and 12.1% of men as deficient. Re-measuring a subset by LC-MS/MS and standardising both platforms collapsed that gap to 15.7% and 14.3% — the apparent sex difference was almost entirely the assay. <sup class="cite"><a href="#src-3">3</a></sup> Standardisation programmes such as DEQAS have narrowed the spread since, but reviews of current assay performance still find meaningful between-method variation. <sup class="cite"><a href="#src-4">4</a></sup></p>
     <p>Two specific interferences are worth knowing about. The C-3 epimer of 25-OH-D3 is a distinct molecule that some immunoassays cross-react with and that some LC-MS/MS methods fail to separate chromatographically; either way the reported total is inflated. <sup class="cite"><a href="#src-5">5</a></sup> And if you take ergocalciferol (D2) rather than cholecalciferol (D3), platforms differ in how completely they recover the D2 form, so a disappointing result may be the method rather than you. The practical consequence is simple. A few ng/mL of movement between two laboratories may be entirely analytical. Track on one platform, and when the platform changes, treat the series as broken rather than as a trend.</p>
 
-    <h2>Where 30, 50 and 80 came from — and why nobody agrees</h2>
+    <h2 id="where-30-50-and-80-came-from-and-why-nobody-agrees" data-toc>Where 30, 50 and 80 came from — and why nobody agrees</h2>
     <p>The number you have been told to aim for has a traceable origin. It is worth following it back, because the history is the answer.</p>
     <p><span class="ev ev-est">Established clinical use</span> In 2011 the Endocrine Society published a clinical practice guideline defining deficiency as below 20 ng/mL, insufficiency as 21 to 29 ng/mL, and sufficiency as 30 ng/mL or above. <sup class="cite"><a href="#src-6">6</a></sup> In the same year the Institute of Medicine, reviewing largely the same literature, concluded that 20 ng/mL (50 nmol/L) covers the requirements of at least 97.5% of the population, set the recommended dietary allowance at 600 IU daily for most adults and 800 IU above age 70, and flagged risk of harm above 125 nmol/L. <sup class="cite"><a href="#src-1">1</a></sup> Two expert panels, one body of evidence, thresholds 10 ng/mL apart.</p>
     <p>They were not being careless. They were answering different questions. The IOM's remit was a population nutrient requirement — what intake keeps nearly everybody above the level needed for bone health. The Endocrine Society was writing for a clinician facing one patient who might be at risk, and set the bar where it judged that individual was unambiguously covered. A population-coverage question and an individual-sufficiency question have different correct answers even from identical data. Most pages that quote "30" never mention that "20" exists, or why.</p>
     <p><span class="ev ev-est">Established clinical use</span> The part almost nobody repeats is what happened in 2024. The Endocrine Society issued a new guideline and withdrew its own thresholds. It no longer endorses the 2011 definitions of sufficiency (at least 30 ng/mL) or insufficiency (20 to 30 ng/mL), on the stated grounds that trial evidence does not identify a 25-OH-D concentration predicting net benefit from supplementation in generally healthy people. The same guideline recommends against routine 25-OH-D screening in healthy adults, and suggests supplementation without testing only for defined groups: children and adolescents, adults over 75, pregnancy, and high-risk prediabetes. <sup class="cite"><a href="#src-7">7</a></sup> If your target came from that society, the society has moved.</p>
     <p><span class="ev ev-theo">Animal-only or theoretical</span> The <strong>50 to 80 ng/mL</strong> band that circulates in training and hormone-optimisation communities has no guideline body behind it at all. It is an extrapolation: observational cohorts consistently show better outcomes in people with higher 25-OH-D, and the band was drawn where those associations look strongest. TherapyLog displays it because you will meet it everywhere and it helps to see where you sit relative to it. It is <em>non-diagnostic</em>. It was not validated against outcomes in any trial, and being outside it is not a finding. Your own laboratory's reference interval, printed on your own report and matched to the assay your own laboratory ran, is the range that governs.</p>
 
-    <h2>What the big trials found, and what they did not</h2>
+    <h2 id="what-the-big-trials-found-and-what-they-did-not" data-toc>What the big trials found, and what they did not</h2>
     <p><span class="ev ev-est">Established clinical use</span> Between 2019 and 2023 the question finally got the trials it deserved. VITAL randomised 25,871 US adults to 2000 IU of vitamin D3 daily or placebo and found no reduction in invasive cancer or major cardiovascular events. <sup class="cite"><a href="#src-8">8</a></sup> Its fracture analysis found no reduction in total, non-vertebral or hip fractures. <sup class="cite"><a href="#src-9">9</a></sup> D-Health randomised 21,315 Australians aged 60 and over to monthly vitamin D3 or placebo for five years and found no reduction in all-cause mortality. <sup class="cite"><a href="#src-10">10</a></sup> Its fracture outcome was null as well. <sup class="cite"><a href="#src-11">11</a></sup> These are large, long, well-conducted trials, and they repeatedly failed to reproduce what the observational literature had predicted.</p>
     <p>It matters what those results do and do not license you to conclude. Mean baseline 25-OH-D in VITAL was 30.8 ng/mL, and only 12.7% of participants were below 20 ng/mL — the population was largely replete before randomisation. <sup class="cite"><a href="#src-8">8</a></sup> The fair reading is therefore not "vitamin D does nothing". It is that pushing an already-adequate person higher does not buy the outcomes the associations promised. Correcting genuine deficiency is a separate question, and the evidence that vitamin D prevents rickets and osteomalacia was never in dispute.</p>
     <p><span class="ev ev-theo">Animal-only or theoretical</span> For this audience the specific belief worth addressing is that raising vitamin D raises testosterone. The observational association is real and reproducible — men with lower 25-OH-D do have lower testosterone on average. The randomised evidence does not support causation. In a placebo-controlled trial in middle-aged men with normal baseline testosterone, vitamin D had no effect on total testosterone, though it did raise oestradiol and lower SHBG. <sup class="cite"><a href="#src-12">12</a></sup> A second trial restricted to men with low baseline testosterone found no significant effect on total testosterone, free testosterone or free androgen index. <sup class="cite"><a href="#src-13">13</a></sup> Correcting a genuinely low vitamin D is defensible on its own terms. Expecting it to move your testosterone is not, and it is not a substitute for investigating why your testosterone is low.</p>
@@ -477,7 +502,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
     <p>None of that is a reason to panic about an ordinary dose, and all of it is a reason that a sustained high intake belongs on the record of the clinician who prescribes for you — with the result, the unit and the assay in front of them. Whether it needs changing is their call, not this page’s.</p>
     <p>So the sequence for a result you are unsure about is this. Confirm the unit. Confirm you are looking at 25-hydroxy and not 1,25. Compare it against the interval your own laboratory printed, on the assay your own laboratory ran, rather than against a band from a forum. If it is genuinely low, genuinely high, or has moved a long way without you changing anything, that is a conversation with the clinician who prescribes for you — bring the report, the units and the method, and let them decide what, if anything, should change. A number on a screen is not a treatment decision, and neither is this page.</p>
 
-    <h2>What the app records for this marker</h2>
+    <h2 id="what-the-app-records-for-this-marker" data-toc>What the app records for this marker</h2>
 
     <div class="facts">
       <dl>
@@ -507,7 +532,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
     </div>
 
     <div class="shared">
-    <h2>Your lab's range wins</h2>
+    <h2 id="your-lab-s-range-wins" data-toc>Your lab's range wins</h2>
     <p>The reference interval printed on your own report is the one that counts, and it is the
     one TherapyLog flags against when your report carries it. That is not deference for its own
     sake: a reference interval belongs to the assay, the instrument and the population the lab
@@ -521,7 +546,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
     chart.</p>
     </div>
 
-    <h2>Compounds whose monitoring panel includes this marker</h2>
+    <h2 id="compounds-whose-monitoring-panel-includes-this-marker" data-toc>Compounds whose monitoring panel includes this marker</h2>
 
     <p>Generated by matching this marker's own aliases against the monitoring note on every
       compound in the app's reference, so the list is the app's, not an author's.</p>
@@ -531,7 +556,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <li>Sigumir <span class="src">Joint pain VAS scale, functional movement assessment, Vitamin D levels (critical for cartilage health).</span></li>
     </ul>
 
-    <h2>Questions people actually ask</h2>
+    <h2 id="questions-people-actually-ask" data-toc>Questions people actually ask</h2>
 
     <h3>My result says 75 nmol/L. Is that good?</h3>
     <p>75 nmol/L is 30 ng/mL. That is exactly the old Endocrine Society sufficiency line and well
@@ -587,7 +612,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
            you are taking a high intake, the person who prescribes for you should know about it and
            should be the one deciding whether it continues.</p>
 
-    <h2>Sources</h2>
+    <h2 id="sources" data-toc>Sources</h2>
 
     <p>Every claim above that is not a definition is either labelled by evidence tier or
     carries a numbered reference to one of these.</p>
@@ -656,6 +681,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <a href="/app?utm_source=tools&amp;utm_medium=web&amp;utm_campaign=vitamin-d"
          id="tl-cta" data-campaign="vitamin-d">Log your bloodwork</a>
     </div><!--/tl:c-->
+</div><aside class="ref-side" aria-label="On this page and related"><div class="shared"><nav class="ref-box ref-toc" aria-label="On this page"><p class="ref-label">On this page</p><ul><li><a href="#two-units-one-blood-sample">Two units, one blood sample</a></li><li><a href="#25-oh-d-is-the-test-1-25-dihydroxy-is-not">25-OH-D is the test. 1,25-dihydroxy is not.</a></li><li><a href="#the-assay-changes-the-answer">The assay changes the answer</a></li><li><a href="#where-30-50-and-80-came-from-and-why-nobody-agrees">Where 30, 50 and 80 came from — and why nobody agrees</a></li><li><a href="#what-the-big-trials-found-and-what-they-did-not">What the big trials found, and what they did not</a></li><li><a href="#what-the-app-records-for-this-marker">What the app records for this marker</a></li><li><a href="#your-lab-s-range-wins">Your lab's range wins</a></li><li><a href="#compounds-whose-monitoring-panel-includes-this-marker">Compounds whose monitoring panel includes this marker</a></li><li><a href="#questions-people-actually-ask">Questions people actually ask</a></li><li><a href="#sources">Sources</a></li></ul></nav><div class="ref-box ref-track"><p class="ref-track-h">Track it in TherapyLog</p><p>Log your panels and see this marker on its reference band, panel after panel.</p><a class="ref-btn" href="/app">Open the app</a></div></div></aside></div>
     <div class="byline">
       <p><strong>Built by Joel Gonzales, founder of TherapyLog.</strong> Not a clinician.
       Last reviewed 8 September 2026. The calculator on this page runs the same code as the app;

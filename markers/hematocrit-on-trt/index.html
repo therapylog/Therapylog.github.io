@@ -425,6 +425,30 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
 /* The share card (?og=1) in the one face. */
 .og h2{font-family:var(--font-ui);font-weight:500;font-size:58px;letter-spacing:-0.03em;line-height:1.08}
 .og-kicker{font-weight:500;letter-spacing:0.08em}
+
+/* W3: an article page's column and its sidebar. Below 960 the sidebar goes:
+   the page's own call to open the app stays in the article. */
+main.wrap>.ref-grid{max-width:none;display:grid;grid-template-columns:minmax(0,720px) minmax(260px,300px);gap:56px;align-items:start}
+.ref-main{min-width:0}
+.ref-main>*{max-width:720px}
+.ref-side{position:sticky;top:24px;display:flex;flex-direction:column;gap:14px;font-size:14.5px;line-height:1.5}
+.ref-side .shared{display:flex;flex-direction:column;gap:14px}
+.ref-box{padding:16px 18px;border-radius:var(--radius-lg);background:var(--color-surface);border:1px solid var(--color-divider)}
+.ref-label{font-size:13px;font-weight:500;color:var(--color-accent-300);margin:0 0 8px}
+.ref-toc ul,.ref-related ul{list-style:none;margin:0;padding:0}
+.ref-toc li{margin:0}
+.ref-toc a{display:block;padding:6px 0;color:var(--color-text);text-decoration:none;font-size:14px;line-height:1.4}
+.ref-toc a:hover{color:var(--color-accent)}
+.ref-track{border-color:color-mix(in srgb,var(--color-accent) 40%,transparent)}
+.ref-track-h{font-size:17px;font-weight:500;color:var(--color-text);margin:0 0 6px}
+.ref-track p{font-size:14px;color:var(--text2);margin:0 0 14px}
+.ref-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-accent);color:var(--color-accent);font-weight:500;text-decoration:none}
+.ref-btn:hover{background:color-mix(in srgb,var(--color-accent) 12%,transparent);text-decoration:none}
+.ref-related{padding:2px 4px}
+.ref-related a{display:block;padding:5px 0;color:var(--color-text);text-decoration:none}
+.ref-related a:hover{color:var(--color-accent)}
+h2[data-toc]{scroll-margin-top:16px}
+@media (max-width:960px){main.wrap>.ref-grid{display:block}.ref-side{display:none}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script></head>
 <body>
@@ -441,13 +465,14 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
   </div></header>
   <main class="wrap">
     <div class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/markers/">Lab markers</a> &rsaquo; Hematocrit on testosterone therapy</div>
+<div class="ref-grid"><div class="ref-main">
 <!--tl:c-->    <h1>Hematocrit on testosterone therapy: the thresholds, the trend, and the ferritin trap</h1>
 
     <p class="lede">A rising hematocrit is the most predictable laboratory consequence of testosterone therapy and the one most often mismanaged — usually by treating the number without watching what the fix does to iron.</p>
 
     <div class="updated">Last reviewed: 8 September 2026</div>
 
-    <h2>Why testosterone raises it</h2>
+    <h2 id="why-testosterone-raises-it" data-toc>Why testosterone raises it</h2>
     <p><span class="ev ev-est">Established clinical use</span> Testosterone stimulates erythropoiesis, and a dose-dependent rise in hematocrit is an expected effect of therapy rather than a complication of it. It is the single most common laboratory abnormality on treatment. Systematic review of drug-induced erythrocytosis places the onset typically within the first one to three years, with the largest increase in the first year.<sup class="cite"><a href="#src-1">1</a></sup></p>
     <div class="sfx">
       <h3>High hematocrit</h3>
@@ -460,22 +485,22 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       own.</p>
     </div>
 
-    <h2>The thresholds, and where they come from</h2>
+    <h2 id="the-thresholds-and-where-they-come-from" data-toc>The thresholds, and where they come from</h2>
     <p><span class="ev ev-est">Established clinical use</span> The number to know is <strong>54%</strong>: the 2018 Endocrine Society clinical practice guideline recommends withholding testosterone when hematocrit exceeds it, until the value normalises, then resuming at a lower dose. It sets the monitoring schedule at baseline, three to six months, and annually thereafter.<sup class="cite"><a href="#src-2">2</a></sup></p>
     <p><span class="ev ev-off">Off-label or community practice</span> The <em>baseline</em> threshold — the reading above which starting therapy is discouraged in the first place — is quoted less consistently than the 54% figure, and this page will not pretend otherwise. Values between 48% and 50% appear in different guidelines and different editions of the same guideline, and reviews of drug-induced erythrocytosis note that even the definition of erythrocytosis varies between sources.<sup class="cite"><a href="#src-1">1</a></sup> If a baseline number is being used to decide whether you start, it is worth asking your prescriber which guideline it came from.</p>
     <p><span class="ev ev-off">Off-label or community practice</span> Beyond that, the picture is genuinely unsettled. A systematic review found that definitions of erythrocytosis and recommendations for managing it vary considerably between sources, and the evidence that therapeutic phlebotomy improves outcomes — as opposed to lowering the number — is weaker than its routine use implies.<sup class="cite"><a href="#src-1">1</a></sup><sup class="cite"><a href="#src-3">3</a></sup> Treat 54% as the point at which guidelines say to act, not as a cliff edge with settled management behind it.</p>
     <p>What the literature and clinical practice describe as the options are dose reduction, splitting the same weekly amount into smaller more frequent injections to flatten the peaks, screening for and treating sleep apnea, and supervised therapeutic phlebotomy. Which applies to you is a prescribing decision and belongs with your clinician.</p>
 
-    <h2>The number is easy to fake</h2>
+    <h2 id="the-number-is-easy-to-fake" data-toc>The number is easy to fake</h2>
     <p>Hematocrit is a concentration, so anything that changes plasma volume changes it without changing your red cell mass at all. Dehydration inflates it — a draw after a sauna, a hard training session, a long flight or a morning without fluids can add several points. So can a tourniquet left on too long.</p>
     <p>Before reacting to a single high reading, the useful question is whether the draw conditions were ordinary, and the useful response is usually to repeat it properly hydrated rather than to act on it. Hemoglobin and red cell count alongside hematocrit help: if all three moved together, that is more likely to be real.</p>
 
-    <h2>The ferritin trap</h2>
+    <h2 id="the-ferritin-trap" data-toc>The ferritin trap</h2>
     <p>This is the part that gets missed, and it is why this page covers ferritin as well. Donating blood or undergoing phlebotomy removes iron along with red cells. Doing it on a schedule — every eight weeks indefinitely — reliably drives ferritin down, and iron deficiency without anaemia produces fatigue, poor exercise tolerance and low mood that look very much like the symptoms people started testosterone therapy to fix.</p>
     <p><span class="ev ev-off">Off-label or community practice</span> The practice the app records, and what is commonly described, is to track ferritin alongside hematocrit whenever donation or phlebotomy is part of the picture, rather than watching the hematocrit alone. A falling ferritin with a satisfactory hematocrit is a trade, not a success.</p>
     <p>The full iron panel — iron, TIBC, transferrin and saturation — gives a better picture than ferritin alone, particularly because ferritin is an acute-phase reactant and rises with inflammation, which can mask depletion. If you are donating regularly, that is worth raising with the clinician who prescribes for you before the fatigue arrives.</p>
 
-    <h2>What the app records for this marker</h2>
+    <h2 id="what-the-app-records-for-this-marker" data-toc>What the app records for this marker</h2>
 
     <div class="facts">
       <dl>
@@ -521,7 +546,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
     </div>
 
     <div class="shared">
-    <h2>Your lab's range wins</h2>
+    <h2 id="your-lab-s-range-wins" data-toc>Your lab's range wins</h2>
     <p>The reference interval printed on your own report is the one that counts, and it is the
     one TherapyLog flags against when your report carries it. That is not deference for its own
     sake: a reference interval belongs to the assay, the instrument and the population the lab
@@ -535,7 +560,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
     chart.</p>
     </div>
 
-    <h2>Compounds whose monitoring panel includes this marker</h2>
+    <h2 id="compounds-whose-monitoring-panel-includes-this-marker" data-toc>Compounds whose monitoring panel includes this marker</h2>
 
     <p>Generated by matching this marker's own aliases against the monitoring note on every
       compound in the app's reference, so the list is the app's, not an author's.</p>
@@ -548,7 +573,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <li>Testosterone Propionate <span class="src">Total and Free Testosterone; Estradiol; Hematocrit; PSA men over 40; Lipid panel</span></li>
     </ul>
 
-    <h2>Questions people actually ask</h2>
+    <h2 id="questions-people-actually-ask" data-toc>Questions people actually ask</h2>
 
     <h3>At what hematocrit should I actually worry?</h3>
     <p>The guideline number to know is 54%, which is where the Endocrine Society recommends
@@ -574,7 +599,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
           rise that does not fit the pattern of therapy, or that persists after it is addressed,
           deserves a proper haematological look rather than an assumption.</p>
 
-    <h2>Sources</h2>
+    <h2 id="sources" data-toc>Sources</h2>
 
     <p>Every claim above that is not a definition is either labelled by evidence tier or
     carries a numbered reference to one of these.</p>
@@ -599,6 +624,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <a href="/app?utm_source=tools&amp;utm_medium=web&amp;utm_campaign=hematocrit-on-trt"
          id="tl-cta" data-campaign="hematocrit-on-trt">Log your bloodwork</a>
     </div><!--/tl:c-->
+</div><aside class="ref-side" aria-label="On this page and related"><div class="shared"><nav class="ref-box ref-toc" aria-label="On this page"><p class="ref-label">On this page</p><ul><li><a href="#why-testosterone-raises-it">Why testosterone raises it</a></li><li><a href="#the-thresholds-and-where-they-come-from">The thresholds, and where they come from</a></li><li><a href="#the-number-is-easy-to-fake">The number is easy to fake</a></li><li><a href="#the-ferritin-trap">The ferritin trap</a></li><li><a href="#what-the-app-records-for-this-marker">What the app records for this marker</a></li><li><a href="#your-lab-s-range-wins">Your lab's range wins</a></li><li><a href="#compounds-whose-monitoring-panel-includes-this-marker">Compounds whose monitoring panel includes this marker</a></li><li><a href="#questions-people-actually-ask">Questions people actually ask</a></li><li><a href="#sources">Sources</a></li></ul></nav><div class="ref-box ref-track"><p class="ref-track-h">Track it in TherapyLog</p><p>Log your panels and see this marker on its reference band, panel after panel.</p><a class="ref-btn" href="/app">Open the app</a></div><div class="ref-related"><p class="ref-label">Related tools</p><ul><li><a href="/tools/half-life/testosterone-cypionate/">Testosterone Cypionate</a></li></ul></div></div></aside></div>
     <div class="byline">
       <p><strong>Built by Joel Gonzales, founder of TherapyLog.</strong> Not a clinician.
       Last reviewed 8 September 2026. The calculator on this page runs the same code as the app;

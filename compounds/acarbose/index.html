@@ -425,6 +425,30 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
 /* The share card (?og=1) in the one face. */
 .og h2{font-family:var(--font-ui);font-weight:500;font-size:58px;letter-spacing:-0.03em;line-height:1.08}
 .og-kicker{font-weight:500;letter-spacing:0.08em}
+
+/* W3: an article page's column and its sidebar. Below 960 the sidebar goes:
+   the page's own call to open the app stays in the article. */
+main.wrap>.ref-grid{max-width:none;display:grid;grid-template-columns:minmax(0,720px) minmax(260px,300px);gap:56px;align-items:start}
+.ref-main{min-width:0}
+.ref-main>*{max-width:720px}
+.ref-side{position:sticky;top:24px;display:flex;flex-direction:column;gap:14px;font-size:14.5px;line-height:1.5}
+.ref-side .shared{display:flex;flex-direction:column;gap:14px}
+.ref-box{padding:16px 18px;border-radius:var(--radius-lg);background:var(--color-surface);border:1px solid var(--color-divider)}
+.ref-label{font-size:13px;font-weight:500;color:var(--color-accent-300);margin:0 0 8px}
+.ref-toc ul,.ref-related ul{list-style:none;margin:0;padding:0}
+.ref-toc li{margin:0}
+.ref-toc a{display:block;padding:6px 0;color:var(--color-text);text-decoration:none;font-size:14px;line-height:1.4}
+.ref-toc a:hover{color:var(--color-accent)}
+.ref-track{border-color:color-mix(in srgb,var(--color-accent) 40%,transparent)}
+.ref-track-h{font-size:17px;font-weight:500;color:var(--color-text);margin:0 0 6px}
+.ref-track p{font-size:14px;color:var(--text2);margin:0 0 14px}
+.ref-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-accent);color:var(--color-accent);font-weight:500;text-decoration:none}
+.ref-btn:hover{background:color-mix(in srgb,var(--color-accent) 12%,transparent);text-decoration:none}
+.ref-related{padding:2px 4px}
+.ref-related a{display:block;padding:5px 0;color:var(--color-text);text-decoration:none}
+.ref-related a:hover{color:var(--color-accent)}
+h2[data-toc]{scroll-margin-top:16px}
+@media (max-width:960px){main.wrap>.ref-grid{display:block}.ref-side{display:none}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script></head>
 <body>
@@ -441,6 +465,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
   </div></header>
   <main class="wrap">
     <div class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/compounds/">Compounds</a> &rsaquo; Acarbose</div>
+<div class="ref-grid"><div class="ref-main">
 <!--tl:c-->    <h1>Acarbose: an old diabetes drug with the best mouse lifespan data outside rapamycin</h1>
 
     <p class="lede">A drug that works entirely inside the gut, taken for an effect measured over decades in mice. The mechanism is unglamorous and the longevity data is among the strongest in the field &mdash; and it came with a wrinkle that rarely gets mentioned.</p>
@@ -459,22 +484,22 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </dl>
     </div>
 
-    <h2>It works before absorption, not after</h2>
+    <h2 id="it-works-before-absorption-not-after" data-toc>It works before absorption, not after</h2>
     <p><span class="ev ev-est">Established clinical use</span> Alpha-glucosidase enzymes on the intestinal brush border break disaccharides and oligosaccharides into absorbable glucose. Acarbose competitively inhibits them, so carbohydrate digestion is slowed and shifted further down the gut. The effect is a blunted post-meal glucose rise rather than a lower fasting glucose, and the drug barely enters the circulation at all &mdash; which is why it has essentially no systemic pharmacology and why the app holds no half-life for it.</p>
     <p>Two practical consequences follow directly. It must be taken with the first bite of a meal, because it has to be present when the carbohydrate arrives; taken afterwards it does nothing. And it does nothing at all on a meal without carbohydrate, which makes it a poor fit for anyone eating low-carbohydrate &mdash; there is no substrate to slow.</p>
     <p>The gastrointestinal effects come from the same mechanism. Carbohydrate that reaches the colon undigested gets fermented by gut bacteria, and the flatulence and bloating that follow are the drug working rather than a side effect in the usual sense. They diminish over weeks as the microbiome adapts, which is why starting low and titrating is standard.</p>
 
-    <h2>What the ITP found, and the part that gets left out</h2>
+    <h2 id="what-the-itp-found-and-the-part-that-gets-left-out" data-toc>What the ITP found, and the part that gets left out</h2>
     <p><span class="ev ev-est">Established clinical use</span> The National Institute on Aging&rsquo;s Interventions Testing Program is the multi-site programme designed specifically to weed out lifespan results that do not replicate. Acarbose extended median lifespan in genetically heterogeneous mice, and the effect was substantial &mdash; on the order of twenty per cent in males. In later work, acarbose combined with rapamycin outperformed either alone.</p>
     <p>The wrinkle is that the effect was strongly sex-dependent: much larger in males than in females, where it was modest. That pattern recurs across several ITP interventions and nobody has a settled explanation for it. Anyone quoting the twenty per cent figure without saying which sex it applies to is quoting half the result.</p>
     <p><span class="ev ev-theo">Animal-only or theoretical</span> And it is a mouse result. There is no human longevity trial of acarbose, and the human evidence is for glycaemic control in type 2 diabetes plus a cardiovascular signal in impaired glucose tolerance that has been argued over. The mechanistic story &mdash; fewer glucose excursions, less glycation, less oxidative stress &mdash; is plausible and is not the same as a demonstrated outcome.</p>
 
-    <h2>What to watch</h2>
+    <h2 id="what-to-watch" data-toc>What to watch</h2>
     <p>The app&rsquo;s panel is fasting glucose, HbA1c and liver enzymes. HbA1c is the marker that reflects what this drug does over time, and the <a href="/markers/hba1c-and-fasting-glucose/">HbA1c page</a> covers why it and fasting glucose can disagree &mdash; which is exactly what a drug that flattens post-meal peaks without lowering the fasting value should produce. Continuous glucose monitoring, where available, shows the effect far more directly than either.</p>
     <p>Liver enzyme elevation is rare and dose-related and is the reason it is on the panel. Hypoglycaemia is not a risk from acarbose alone, but it is worth knowing that if hypoglycaemia occurs alongside another glucose-lowering drug, ordinary table sugar will not correct it quickly &mdash; the drug is blocking the enzyme that breaks it down, so glucose itself is needed.</p>
     <p>It requires a prescription and the longevity use is off-label. Whether it applies to a particular person is a prescribing decision, and anything on the drawbacks list below belongs in that conversation.</p>
 
-    <h2>The dosing rows the app records</h2>
+    <h2 id="the-dosing-rows-the-app-records" data-toc>The dosing rows the app records</h2>
 
     <p><span class="ev ev-est">Established clinical use</span> Reproduced from the app&rsquo;s reference so you can
       see what it holds, not as a recommendation. Which row applies to a particular person, if
@@ -494,7 +519,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </table>
     </div>
 
-    <h2>What the app monitors alongside it</h2>
+    <h2 id="what-the-app-monitors-alongside-it" data-toc>What the app monitors alongside it</h2>
 
     <p>The panel below is the app&rsquo;s own monitoring note for Acarbose,
       verbatim. The analytes in it that have a page here are linked; those pages cover what each one measures, which assay produced it and how to read a trend.</p>
@@ -510,7 +535,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <li><a href="/markers/hba1c-and-fasting-glucose/">HbA1c and fasting glucose</a></li>
     </ul>
 
-    <h2>Drawbacks and risks the app records</h2>
+    <h2 id="drawbacks-and-risks-the-app-records" data-toc>Drawbacks and risks the app records</h2>
 
     <p>From the app&rsquo;s own entry, and note how many items are the same fact: this drug acts on carbohydrate in the gut, so timing and diet decide whether it does anything at all.</p>
 
@@ -535,7 +560,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       weigh it against your history, your other medications and your bloodwork.</p>
     </div>
 
-    <h2>Questions people actually ask</h2>
+    <h2 id="questions-people-actually-ask" data-toc>Questions people actually ask</h2>
 
     <h3>Why must it be taken with the first bite?</h3>
     <p>Because it competes with carbohydrate for the same intestinal enzymes and has to be present when
@@ -552,7 +577,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
          glucose-lowering drug, table sugar will not correct it quickly — the enzyme that breaks it down is
          what the drug is blocking. Glucose itself is what works.</p>
 
-    <h2>Where the load-bearing numbers come from</h2>
+    <h2 id="where-the-load-bearing-numbers-come-from" data-toc>Where the load-bearing numbers come from</h2>
 
     <p>Named rather than linked. Publisher URLs move, and a citation that resolves to a
       404 two years from now is worse than one you can search for by name &mdash; every entry
@@ -573,6 +598,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <a href="/app?utm_source=tools&amp;utm_medium=web&amp;utm_campaign=compound-acarbose"
          id="tl-cta" data-campaign="compound-acarbose">Save this dose to your log</a>
     </div><!--/tl:c-->
+</div><aside class="ref-side" aria-label="On this page and related"><div class="shared"><nav class="ref-box ref-toc" aria-label="On this page"><p class="ref-label">On this page</p><ul><li><a href="#it-works-before-absorption-not-after">It works before absorption, not after</a></li><li><a href="#what-the-itp-found-and-the-part-that-gets-left-out">What the ITP found, and the part that gets left out</a></li><li><a href="#what-to-watch">What to watch</a></li><li><a href="#the-dosing-rows-the-app-records">The dosing rows the app records</a></li><li><a href="#what-the-app-monitors-alongside-it">What the app monitors alongside it</a></li><li><a href="#drawbacks-and-risks-the-app-records">Drawbacks and risks the app records</a></li><li><a href="#questions-people-actually-ask">Questions people actually ask</a></li><li><a href="#where-the-load-bearing-numbers-come-from">Where the load-bearing numbers come from</a></li></ul></nav><div class="ref-box ref-track"><p class="ref-track-h">Track it in TherapyLog</p><p>Log doses and sites, see the estimated level, and check it against your stack.</p><a class="ref-btn" href="/app">Open the app</a></div></div></aside></div>
     <div class="byline">
       <p><strong>Built by Joel Gonzales, founder of TherapyLog.</strong> Not a clinician.
       Last reviewed 8 September 2026. The calculator on this page runs the same code as the app;

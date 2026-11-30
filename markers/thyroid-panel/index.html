@@ -425,6 +425,30 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
 /* The share card (?og=1) in the one face. */
 .og h2{font-family:var(--font-ui);font-weight:500;font-size:58px;letter-spacing:-0.03em;line-height:1.08}
 .og-kicker{font-weight:500;letter-spacing:0.08em}
+
+/* W3: an article page's column and its sidebar. Below 960 the sidebar goes:
+   the page's own call to open the app stays in the article. */
+main.wrap>.ref-grid{max-width:none;display:grid;grid-template-columns:minmax(0,720px) minmax(260px,300px);gap:56px;align-items:start}
+.ref-main{min-width:0}
+.ref-main>*{max-width:720px}
+.ref-side{position:sticky;top:24px;display:flex;flex-direction:column;gap:14px;font-size:14.5px;line-height:1.5}
+.ref-side .shared{display:flex;flex-direction:column;gap:14px}
+.ref-box{padding:16px 18px;border-radius:var(--radius-lg);background:var(--color-surface);border:1px solid var(--color-divider)}
+.ref-label{font-size:13px;font-weight:500;color:var(--color-accent-300);margin:0 0 8px}
+.ref-toc ul,.ref-related ul{list-style:none;margin:0;padding:0}
+.ref-toc li{margin:0}
+.ref-toc a{display:block;padding:6px 0;color:var(--color-text);text-decoration:none;font-size:14px;line-height:1.4}
+.ref-toc a:hover{color:var(--color-accent)}
+.ref-track{border-color:color-mix(in srgb,var(--color-accent) 40%,transparent)}
+.ref-track-h{font-size:17px;font-weight:500;color:var(--color-text);margin:0 0 6px}
+.ref-track p{font-size:14px;color:var(--text2);margin:0 0 14px}
+.ref-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-accent);color:var(--color-accent);font-weight:500;text-decoration:none}
+.ref-btn:hover{background:color-mix(in srgb,var(--color-accent) 12%,transparent);text-decoration:none}
+.ref-related{padding:2px 4px}
+.ref-related a{display:block;padding:5px 0;color:var(--color-text);text-decoration:none}
+.ref-related a:hover{color:var(--color-accent)}
+h2[data-toc]{scroll-margin-top:16px}
+@media (max-width:960px){main.wrap>.ref-grid{display:block}.ref-side{display:none}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script></head>
 <body>
@@ -441,40 +465,41 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
   </div></header>
   <main class="wrap">
     <div class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/markers/">Lab markers</a> &rsaquo; Thyroid panel</div>
+<div class="ref-grid"><div class="ref-main">
 <!--tl:c-->    <h1>Thyroid panel: TSH, free T4, free T3, reverse T3 and thyroid antibodies</h1>
 
     <p class="lede">Testosterone lowers thyroxine-binding globulin, so a man on TRT can post a low total T4 with a completely normal thyroid. That one binding-protein effect explains more alarming thyroid panels in this population than thyroid disease does — and it is why this panel is read on free hormones, not totals.</p>
 
     <div class="updated">Last reviewed: 8 September 2026</div>
 
-    <h2>What the panel actually measures</h2>
+    <h2 id="what-the-panel-actually-measures" data-toc>What the panel actually measures</h2>
     <p>TSH is not a thyroid hormone. It is made by the pituitary, and it is the brain's instruction to the thyroid rather than the thyroid's output. The gland itself secretes mostly thyroxine (T4) and a little triiodothyronine (T3); most of the T3 circulating in you was made outside the thyroid, by enzymes stripping an iodine off T4 in liver, kidney and other tissue. Reverse T3 comes off the same T4 pool by a different cut and does nothing. TPO and thyroglobulin antibodies are not hormones at all — they are immune proteins aimed at the gland.</p>
     <p>The other split on the panel is bound against free. Well over 99 per cent of the T4 and T3 in blood is stuck to carrier proteins — thyroxine-binding globulin (TBG) mainly, then transthyretin and albumin. A <em>total</em> T4 counts everything, bound and unbound. A <em>free</em> T4 estimates the small unbound fraction, which is the part that reaches tissue. Both are on this panel. They are not the same measurement and they do not fail in the same way.</p>
     <p><span class="ev ev-est">Established clinical use</span> TSH is the first test for a reason, and it is not tradition. Because the pituitary is itself reading thyroid hormone and responding to it, TSH integrates the signal and amplifies it, so it moves before free T4 has visibly left its range. Guideline practice is to use serum TSH as the initial test for suspected primary thyroid dysfunction, and as the test used to monitor replacement once someone is on it <sup class="cite"><a href="#src-1">1</a></sup>. Free T4 is the confirming measurement, not the screening one.</p>
 
-    <h2>Why testosterone lowers your total T4</h2>
+    <h2 id="why-testosterone-lowers-your-total-t4" data-toc>Why testosterone lowers your total T4</h2>
     <p><span class="ev ev-est">Established clinical use</span> Androgens lower thyroxine-binding globulin, and this has been measured directly rather than inferred. When women with normal thyroid function were given an androgen, serum TBG and total T4 fell over the following weeks while free T4 and TSH did not move at all <sup class="cite"><a href="#src-2">2</a></sup>. Oestrogen does the opposite — it raises TBG, and hypothyroid women started on oestrogen needed more thyroxine because more of it was being held in the bound compartment <sup class="cite"><a href="#src-3">3</a></sup>. Less carrier protein, less total hormone, same free hormone.</p>
     <p>For a man on testosterone that has one very practical consequence. A total T4 sitting at the bottom of the reference range, or under it, alongside a normal TSH and a normal free T4, is the expected binding-protein signature of androgen exposure. It is not hypothyroidism, and it does not become hypothyroidism because the number printed in bold on the report. Total T3 shifts the same way for the same reason. That is why this panel is read on free hormones, and why the totals — which the app still stores, because your report prints them — are the weaker two numbers on it.</p>
     <p>There is one group for whom this matters a great deal rather than a little: people already taking thyroid hormone. In the same study, hypothyroid women on a settled replacement dose became biochemically over-replaced once the androgen was added, because their dose had been fitted to the old binding-protein state <sup class="cite"><a href="#src-2">2</a></sup>. The oestrogen study is the mirror image <sup class="cite"><a href="#src-3">3</a></sup>. So if you take levothyroxine, liothyronine or desiccated thyroid and you start, stop or substantially change testosterone — or change an aromatase inhibitor, which moves oestrogen — the panel is worth repeating a few weeks later. What happens to the thyroid dose after that is a decision for whoever prescribes it, and they need to be told the testosterone changed.</p>
 
-    <h2>TSH first, and what a TSH number is worth</h2>
+    <h2 id="tsh-first-and-what-a-tsh-number-is-worth" data-toc>TSH first, and what a TSH number is worth</h2>
     <p><span class="ev ev-est">Established clinical use</span> The relationship between TSH and free T4 is roughly logarithmic rather than proportional: a small movement in free T4 produces a large movement in TSH. Analysis of repeated measurements within individuals found that the log TSH to free T4 relationship is predominantly linear inside a given person, even though it looks messy and non-linear once you pool a population <sup class="cite"><a href="#src-4">4</a></sup>. The useful reading is that TSH is a sensitive amplifier of <em>your</em> thyroid state, and that your own serial values carry more information than where you happen to sit in someone else's distribution.</p>
     <p>An amplifier is also twitchy. TSH has a diurnal rhythm, moves with acute illness, and lags a real change in thyroid hormone by weeks rather than days. A single out-of-range TSH with normal free hormones is a reason to repeat the test, not a diagnosis. It is also the number watched over time on this panel, which is why TSH sits on the monitoring list for levothyroxine, liothyronine, desiccated thyroid and lithium in the app rather than being a one-off screen.</p>
     <p>Every pattern above is a reason to take the panel, the units and the assay to the clinician who manages your thyroid, not a reason to adjust anything on your own. A thyroid result read in isolation from symptoms and from the rest of the panel is exactly the kind of number that gets treated when it should have been repeated.</p>
     <p><span class="ev ev-off">Off-label or community practice</span> About the 0.5–2.5 optimal band in the fact box: it is a convention and should be treated as one. It draws on population data in which most people without thyroid antibodies sit comfortably below 2.5, and on a long-running argument that an upper reference limit near 4.0 is inflated by undiagnosed autoimmune disease sitting inside the reference population. That argument has been made carefully and repeatedly, and it has not been settled <sup class="cite"><a href="#src-5">5</a></sup>. The band is non-diagnostic. Being outside it is not a finding, being inside it is not a clean bill of health, and the interval your own laboratory printed against your own result on its own analyser beats both. A TSH outside <em>that</em> interval on repeat testing is the version worth taking to the clinician who prescribes for you.</p>
 
-    <h2>Reverse T3, honestly</h2>
+    <h2 id="reverse-t3-honestly" data-toc>Reverse T3, honestly</h2>
     <p><span class="ev ev-est">Established clinical use</span> Reverse T3 is what you get when an enzyme takes the iodine off the inner ring of T4 instead of the outer one. It is inactive. It rises reliably when the body down-regulates thyroid hormone turnover, and the clearest demonstration is nutritional: in fasted men serum T3 fell by roughly half with a reciprocal rise in reverse T3, while a hypocaloric diet that removed carbohydrate lowered T3 without significantly raising rT3 <sup class="cite"><a href="#src-6">6</a></sup>. Illness, surgery, injury and sustained energy deficit push the same way, a pattern usually called non-thyroidal illness syndrome <sup class="cite"><a href="#src-7">7</a></sup>.</p>
     <p><span class="ev ev-theo">Animal-only or theoretical</span> What is not established is the model built on top of that. The "reverse T3 dominance" story — that rT3 blocks T3 at the receptor, producing tissue hypothyroidism behind a normal TSH, and that the free T3 to reverse T3 ratio is therefore a target to be corrected — is a mechanistic extrapolation. It has not been shown to identify people who benefit from treatment. The American Thyroid Association's position is that in healthy, non-hospitalised people, measuring reverse T3 does not help determine whether hypothyroidism exists and is not clinically useful <sup class="cite"><a href="#src-8">8</a></sup>, and rT3 testing is not recommended in professional practice guidelines for thyroid function <sup class="cite"><a href="#src-9">9</a></sup>.</p>
     <p>That is worth saying plainly rather than sneering at, because the observation underneath it is real. The people who order rT3 are usually tired, usually dieting or training hard, and usually holding a panel that looks slightly off — and a low T3 with a high rT3 is precisely what a body under sustained energy restriction produces. An aggressive cut, a GLP-1-driven drop in intake, a heavy training block or a recent illness will all do it. The finding is genuine; what it means is that you are in a deficit or unwell, not that your thyroid needs a drug. This is why the app publishes a reference range for rT3 and deliberately publishes no optimal band — there is no target here worth naming, and inventing one would imply a treatment decision the evidence does not support. If the pattern persists once intake and illness are accounted for, that is a conversation with your prescribing clinician about why, not a number to chase.</p>
 
-    <h2>Antibodies, biotin, and the assay that produced the number</h2>
+    <h2 id="antibodies-biotin-and-the-assay-that-produced-the-number" data-toc>Antibodies, biotin, and the assay that produced the number</h2>
     <p><span class="ev ev-est">Established clinical use</span> Thyroid peroxidase and thyroglobulin antibodies answer a different question from the rest of the panel: not whether the gland is working, but why. Their value is prognostic. In the twenty-year follow-up of the Whickham cohort, a raised TSH alone and positive thyroid antibodies alone each raised the odds of developing overt hypothyroidism substantially, and the two together raised them far more than either did on its own — with a considerably larger effect in men than in women <sup class="cite"><a href="#src-10">10</a></sup>. A positive TPO alongside a normal TSH usually changes nothing this month. It changes how closely the panel is watched, and for how long.</p>
     <p><span class="ev ev-est">Established clinical use</span> Biotin is the most under-known cause of an alarming thyroid panel in a supplement-taking population, and this is a supplement-taking population. Most automated thyroid immunoassays run on biotin–streptavidin chemistry, and circulating biotin from a hair-skin-and-nails product or a stacked B-complex competes with it. The direction of the error depends on the assay format: competitive assays, which is how free T4 and free T3 are measured, read falsely <em>high</em>, while sandwich assays, which is how TSH is measured, read falsely <em>low</em> <sup class="cite"><a href="#src-11">11</a></sup>. The result imitates hyperthyroidism well enough that published cases were worked up and diagnosed as Graves' disease before anyone asked about the supplement <sup class="cite"><a href="#src-12">12</a></sup>. The FDA has issued guidance to diagnostic manufacturers on testing for and disclosing biotin interference precisely because it is neither rare nor obvious <sup class="cite"><a href="#src-13">13</a></sup>.</p>
     <p>Method matters in a quieter way too. Free T4 and free T3 on a routine panel are estimates produced by an immunoassay, not direct measurements of unbound hormone, and different manufacturers' methods disagree with each other and with equilibrium dialysis followed by mass spectrometry, with the gap widest away from the middle of the range <sup class="cite"><a href="#src-14">14</a></sup>. They are also sensitive to abnormal binding proteins: in familial dysalbuminaemic hyperthyroxinaemia, where an albumin variant binds T4 unusually, current free hormone immunoassays return wrong answers <sup class="cite"><a href="#src-15">15</a></sup>. That is the same class of problem as the TBG shift at the top of this page, and it is why a free T4 that moved when you changed laboratories may have moved because the assay changed rather than because you did.</p>
     <p>So the working rule for a panel that does not match how you feel is unglamorous. Repeat it, on the same platform as last time, after stopping biotin, and tell the laboratory what you take — supplements and testosterone included. A result that survives that is worth acting on; one that does not was an artefact, and acting on it would have been the mistake. What to do about a result that does survive is not something a reference page can tell you, because the answer turns on your antibodies, your symptoms, your other medication and your own laboratory's intervals. That decision belongs to the clinician who prescribes your thyroid medication — and if you are also on testosterone, they need to know that too, because the two panels move each other.</p>
 
-    <h2>What the app records for this marker</h2>
+    <h2 id="what-the-app-records-for-this-marker" data-toc>What the app records for this marker</h2>
 
     <div class="facts">
       <dl>
@@ -504,7 +529,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
     </div>
 
     <div class="shared">
-    <h2>Your lab's range wins</h2>
+    <h2 id="your-lab-s-range-wins" data-toc>Your lab's range wins</h2>
     <p>The reference interval printed on your own report is the one that counts, and it is the
     one TherapyLog flags against when your report carries it. That is not deference for its own
     sake: a reference interval belongs to the assay, the instrument and the population the lab
@@ -518,7 +543,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
     chart.</p>
     </div>
 
-    <h2>Compounds whose monitoring panel includes this marker</h2>
+    <h2 id="compounds-whose-monitoring-panel-includes-this-marker" data-toc>Compounds whose monitoring panel includes this marker</h2>
 
     <p>Generated by matching this marker's own aliases against the monitoring note on every
       compound in the app's reference, so the list is the app's, not an author's.</p>
@@ -530,7 +555,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <li>Lithium Orotate <span class="src">TSH (thyroid) every 6 months, kidney function (creatinine, eGFR) annually. Mood and cognitive self-assessment.</span></li>
     </ul>
 
-    <h2>Questions people actually ask</h2>
+    <h2 id="questions-people-actually-ask" data-toc>Questions people actually ask</h2>
 
     <h3>Why is my total T4 low on testosterone but my free T4 normal?</h3>
     <p>Testosterone lowers thyroxine-binding globulin, the main carrier protein for thyroid hormone
@@ -576,7 +601,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
            together increased it far more, with a notably larger effect in men. In practice that means
            a closer monitoring interval, and how close is a decision for your clinician.</p>
 
-    <h2>Sources</h2>
+    <h2 id="sources" data-toc>Sources</h2>
 
     <p>Every claim above that is not a definition is either labelled by evidence tier or
     carries a numbered reference to one of these.</p>
@@ -649,6 +674,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <a href="/app?utm_source=tools&amp;utm_medium=web&amp;utm_campaign=thyroid-panel"
          id="tl-cta" data-campaign="thyroid-panel">Log your bloodwork</a>
     </div><!--/tl:c-->
+</div><aside class="ref-side" aria-label="On this page and related"><div class="shared"><nav class="ref-box ref-toc" aria-label="On this page"><p class="ref-label">On this page</p><ul><li><a href="#what-the-panel-actually-measures">What the panel actually measures</a></li><li><a href="#why-testosterone-lowers-your-total-t4">Why testosterone lowers your total T4</a></li><li><a href="#tsh-first-and-what-a-tsh-number-is-worth">TSH first, and what a TSH number is worth</a></li><li><a href="#reverse-t3-honestly">Reverse T3, honestly</a></li><li><a href="#antibodies-biotin-and-the-assay-that-produced-the-number">Antibodies, biotin, and the assay that produced the number</a></li><li><a href="#what-the-app-records-for-this-marker">What the app records for this marker</a></li><li><a href="#your-lab-s-range-wins">Your lab's range wins</a></li><li><a href="#compounds-whose-monitoring-panel-includes-this-marker">Compounds whose monitoring panel includes this marker</a></li><li><a href="#questions-people-actually-ask">Questions people actually ask</a></li><li><a href="#sources">Sources</a></li></ul></nav><div class="ref-box ref-track"><p class="ref-track-h">Track it in TherapyLog</p><p>Log your panels and see this marker on its reference band, panel after panel.</p><a class="ref-btn" href="/app">Open the app</a></div></div></aside></div>
     <div class="byline">
       <p><strong>Built by Joel Gonzales, founder of TherapyLog.</strong> Not a clinician.
       Last reviewed 8 September 2026. The calculator on this page runs the same code as the app;

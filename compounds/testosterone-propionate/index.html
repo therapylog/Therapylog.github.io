@@ -425,6 +425,30 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
 /* The share card (?og=1) in the one face. */
 .og h2{font-family:var(--font-ui);font-weight:500;font-size:58px;letter-spacing:-0.03em;line-height:1.08}
 .og-kicker{font-weight:500;letter-spacing:0.08em}
+
+/* W3: an article page's column and its sidebar. Below 960 the sidebar goes:
+   the page's own call to open the app stays in the article. */
+main.wrap>.ref-grid{max-width:none;display:grid;grid-template-columns:minmax(0,720px) minmax(260px,300px);gap:56px;align-items:start}
+.ref-main{min-width:0}
+.ref-main>*{max-width:720px}
+.ref-side{position:sticky;top:24px;display:flex;flex-direction:column;gap:14px;font-size:14.5px;line-height:1.5}
+.ref-side .shared{display:flex;flex-direction:column;gap:14px}
+.ref-box{padding:16px 18px;border-radius:var(--radius-lg);background:var(--color-surface);border:1px solid var(--color-divider)}
+.ref-label{font-size:13px;font-weight:500;color:var(--color-accent-300);margin:0 0 8px}
+.ref-toc ul,.ref-related ul{list-style:none;margin:0;padding:0}
+.ref-toc li{margin:0}
+.ref-toc a{display:block;padding:6px 0;color:var(--color-text);text-decoration:none;font-size:14px;line-height:1.4}
+.ref-toc a:hover{color:var(--color-accent)}
+.ref-track{border-color:color-mix(in srgb,var(--color-accent) 40%,transparent)}
+.ref-track-h{font-size:17px;font-weight:500;color:var(--color-text);margin:0 0 6px}
+.ref-track p{font-size:14px;color:var(--text2);margin:0 0 14px}
+.ref-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-accent);color:var(--color-accent);font-weight:500;text-decoration:none}
+.ref-btn:hover{background:color-mix(in srgb,var(--color-accent) 12%,transparent);text-decoration:none}
+.ref-related{padding:2px 4px}
+.ref-related a{display:block;padding:5px 0;color:var(--color-text);text-decoration:none}
+.ref-related a:hover{color:var(--color-accent)}
+h2[data-toc]{scroll-margin-top:16px}
+@media (max-width:960px){main.wrap>.ref-grid{display:block}.ref-side{display:none}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script></head>
 <body>
@@ -441,6 +465,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
   </div></header>
   <main class="wrap">
     <div class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/compounds/">Compounds</a> &rsaquo; Testosterone Propionate</div>
+<div class="ref-grid"><div class="ref-main">
 <!--tl:c-->    <h1>Testosterone propionate: the short ester, and what the frequency buys</h1>
 
     <p class="lede">The same hormone as cypionate and enanthate on a much shorter leash. Two days rather than six, which means more injections, a flatter response to a change, and one specific tolerability problem the longer esters do not have.</p>
@@ -462,21 +487,21 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </dl>
     </div>
 
-    <h2>A three-carbon chain and everything that follows</h2>
+    <h2 id="a-three-carbon-chain-and-everything-that-follows" data-toc>A three-carbon chain and everything that follows</h2>
     <p><span class="ev ev-est">Established clinical use</span> Propionate is a three-carbon ester against enanthate&rsquo;s seven and cypionate&rsquo;s eight-carbon ring. Shorter and less lipophilic means the depot empties faster, and the app models the result at about two days. The molecule underneath is identical: once the ester is cleaved, propionate delivers exactly the same testosterone as the others.</p>
     <p>That half-life is what makes it a genuinely different protocol rather than a variant. Every-other-day injection against a two-day half-life produces a modest peak-to-trough swing; the same weekly amount given once would swing enormously and would leave several days at almost nothing. The frequency is not a preference, it is a consequence.</p>
     <p>What it buys is responsiveness. Time to steady state is about five half-lives &mdash; ten days rather than a month &mdash; so a change to the amount is assessable in a fortnight instead of six weeks. For someone titrating, or someone who reacted badly to a long ester and wants it out of the system quickly, that is the argument. The <a href="/compounds/testosterone-cypionate/">cypionate page</a> covers the other side of the trade.</p>
 
-    <h2>The injection-site problem is real</h2>
+    <h2 id="the-injection-site-problem-is-real" data-toc>The injection-site problem is real</h2>
     <p>Propionate has a reputation for post-injection discomfort that the longer esters do not, and it is not folklore. The shorter ester requires a higher concentration of ester per milligram of testosterone delivered, the injections are more frequent so any given site gets less recovery time, and propionate formulations have historically used higher benzyl-alcohol content. Any of the three would produce soreness; together they reliably do.</p>
     <p><span class="ev ev-off">Off-label or community practice</span> Subcutaneous administration is widely described as better tolerated than intramuscular here for exactly that reason, and rotation across sites matters more than it does at weekly frequency. This is one of the few places in this reference where the practical obstacle to a protocol is comfort rather than pharmacology, and it is the main reason people move off it.</p>
 
-    <h2>Everything downstream is unchanged</h2>
+    <h2 id="everything-downstream-is-unchanged" data-toc>Everything downstream is unchanged</h2>
     <p>The monitoring panel is testosterone&rsquo;s panel, because the hormone is testosterone. Luteinising hormone and FSH are suppressed. Haematocrit rises and has a published threshold attached &mdash; the <a href="/markers/hematocrit-on-trt/">haematocrit page</a> covers it. Estradiol tracks testosterone through aromatase, and the <a href="/markers/estradiol-sensitive-vs-standard/">estradiol assay page</a> covers why the method changes the number. SHBG usually falls.</p>
     <p>The one measurement difference is draw timing, and it cuts the opposite way from the long esters. A two-day half-life on an every-other-day schedule means the level moves substantially within a single interval, so a result drawn the morning after an injection and one drawn the morning before the next are not comparable. Recording the interval is not optional here; it is part of the number.</p>
     <p>Which ester, at what amount, on what schedule, is a prescribing decision. Anything on the drawbacks list below that you are experiencing belongs with the clinician who prescribes for you.</p>
 
-    <h2>How long one dose lasts</h2>
+    <h2 id="how-long-one-dose-lasts" data-toc>How long one dose lasts</h2>
 
     <figure class="curve">
 <svg viewBox="0 0 720 300" role="img" aria-label="Modelled serum level after a single dose of Testosterone Propionate: rising to a peak at 12 h and falling to half the peak roughly one half-life (19 h) after that, shown as a percentage of the peak." xmlns="http://www.w3.org/2000/svg">
@@ -499,7 +524,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       steady-state calculator</a>, which runs the same function against whatever cadence you
       type.</p>
 
-    <h2>The dosing rows the app records</h2>
+    <h2 id="the-dosing-rows-the-app-records" data-toc>The dosing rows the app records</h2>
 
     <p><span class="ev ev-off">Off-label or community practice</span> Reproduced from the app&rsquo;s reference so you can
       see what it holds, not as a recommendation. Which row applies to a particular person, if
@@ -516,7 +541,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </table>
     </div>
 
-    <h2>What the app monitors alongside it</h2>
+    <h2 id="what-the-app-monitors-alongside-it" data-toc>What the app monitors alongside it</h2>
 
     <p>The panel below is the app&rsquo;s own monitoring note for Testosterone Propionate,
       verbatim. The analytes in it that have a page here are linked; those pages cover what each one measures, which assay produced it and how to read a trend.</p>
@@ -533,7 +558,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <li><a href="/markers/hematocrit-on-trt/">Hematocrit on testosterone therapy</a></li>
     </ul>
 
-    <h2>Drawbacks and risks the app records</h2>
+    <h2 id="drawbacks-and-risks-the-app-records" data-toc>Drawbacks and risks the app records</h2>
 
     <p>From the app&rsquo;s own entry, and honest about where the difficulty is: five of the six items are about injection frequency and comfort rather than about the hormone.</p>
 
@@ -553,7 +578,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       weigh it against your history, your other medications and your bloodwork.</p>
     </div>
 
-    <h2>Questions people actually ask</h2>
+    <h2 id="questions-people-actually-ask" data-toc>Questions people actually ask</h2>
 
     <h3>Why does propionate hurt more?</h3>
     <p>Three things stack: more ester per milligram of testosterone, more frequent injections into
@@ -571,7 +596,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
          molecular weight, an identical milligram amount contains slightly more testosterone — a few
          per cent, well inside the variation between two draws.</p>
 
-    <h2>Where the load-bearing numbers come from</h2>
+    <h2 id="where-the-load-bearing-numbers-come-from" data-toc>Where the load-bearing numbers come from</h2>
 
     <p>Named rather than linked. Publisher URLs move, and a citation that resolves to a
       404 two years from now is worse than one you can search for by name &mdash; every entry
@@ -592,6 +617,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <a href="/app?utm_source=tools&amp;utm_medium=web&amp;utm_campaign=compound-testosterone-propionate"
          id="tl-cta" data-campaign="compound-testosterone-propionate">Save this dose to your log</a>
     </div><!--/tl:c-->
+</div><aside class="ref-side" aria-label="On this page and related"><div class="shared"><nav class="ref-box ref-toc" aria-label="On this page"><p class="ref-label">On this page</p><ul><li><a href="#a-three-carbon-chain-and-everything-that-follows">A three-carbon chain and everything that follows</a></li><li><a href="#the-injection-site-problem-is-real">The injection-site problem is real</a></li><li><a href="#everything-downstream-is-unchanged">Everything downstream is unchanged</a></li><li><a href="#how-long-one-dose-lasts">How long one dose lasts</a></li><li><a href="#the-dosing-rows-the-app-records">The dosing rows the app records</a></li><li><a href="#what-the-app-monitors-alongside-it">What the app monitors alongside it</a></li><li><a href="#drawbacks-and-risks-the-app-records">Drawbacks and risks the app records</a></li><li><a href="#questions-people-actually-ask">Questions people actually ask</a></li><li><a href="#where-the-load-bearing-numbers-come-from">Where the load-bearing numbers come from</a></li></ul></nav><div class="ref-box ref-track"><p class="ref-track-h">Track it in TherapyLog</p><p>Log doses and sites, see the estimated level, and check it against your stack.</p><a class="ref-btn" href="/app">Open the app</a></div><div class="ref-related"><p class="ref-label">Related tools</p><ul><li><a href="/tools/half-life-calculator/">Half-life and steady-state calculator</a></li></ul></div></div></aside></div>
     <div class="byline">
       <p><strong>Built by Joel Gonzales, founder of TherapyLog.</strong> Not a clinician.
       Last reviewed 8 September 2026. The calculator on this page runs the same code as the app;

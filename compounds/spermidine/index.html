@@ -425,6 +425,30 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
 /* The share card (?og=1) in the one face. */
 .og h2{font-family:var(--font-ui);font-weight:500;font-size:58px;letter-spacing:-0.03em;line-height:1.08}
 .og-kicker{font-weight:500;letter-spacing:0.08em}
+
+/* W3: an article page's column and its sidebar. Below 960 the sidebar goes:
+   the page's own call to open the app stays in the article. */
+main.wrap>.ref-grid{max-width:none;display:grid;grid-template-columns:minmax(0,720px) minmax(260px,300px);gap:56px;align-items:start}
+.ref-main{min-width:0}
+.ref-main>*{max-width:720px}
+.ref-side{position:sticky;top:24px;display:flex;flex-direction:column;gap:14px;font-size:14.5px;line-height:1.5}
+.ref-side .shared{display:flex;flex-direction:column;gap:14px}
+.ref-box{padding:16px 18px;border-radius:var(--radius-lg);background:var(--color-surface);border:1px solid var(--color-divider)}
+.ref-label{font-size:13px;font-weight:500;color:var(--color-accent-300);margin:0 0 8px}
+.ref-toc ul,.ref-related ul{list-style:none;margin:0;padding:0}
+.ref-toc li{margin:0}
+.ref-toc a{display:block;padding:6px 0;color:var(--color-text);text-decoration:none;font-size:14px;line-height:1.4}
+.ref-toc a:hover{color:var(--color-accent)}
+.ref-track{border-color:color-mix(in srgb,var(--color-accent) 40%,transparent)}
+.ref-track-h{font-size:17px;font-weight:500;color:var(--color-text);margin:0 0 6px}
+.ref-track p{font-size:14px;color:var(--text2);margin:0 0 14px}
+.ref-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-accent);color:var(--color-accent);font-weight:500;text-decoration:none}
+.ref-btn:hover{background:color-mix(in srgb,var(--color-accent) 12%,transparent);text-decoration:none}
+.ref-related{padding:2px 4px}
+.ref-related a{display:block;padding:5px 0;color:var(--color-text);text-decoration:none}
+.ref-related a:hover{color:var(--color-accent)}
+h2[data-toc]{scroll-margin-top:16px}
+@media (max-width:960px){main.wrap>.ref-grid{display:block}.ref-side{display:none}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script></head>
 <body>
@@ -441,6 +465,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
   </div></header>
   <main class="wrap">
     <div class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/compounds/">Compounds</a> &rsaquo; Spermidine</div>
+<div class="ref-grid"><div class="ref-main">
 <!--tl:c-->    <h1>Spermidine: an autophagy inducer you already eat, at amounts you probably do not</h1>
 
     <p class="lede">One of the few longevity compounds with a real dietary route, a plausible mechanism and supporting epidemiology. Also one where the supplement amounts and the food amounts are close enough that the case for a capsule is less obvious than it looks.</p>
@@ -459,22 +484,22 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </dl>
     </div>
 
-    <h2>Autophagy, and why that is a different lever</h2>
+    <h2 id="autophagy-and-why-that-is-a-different-lever" data-toc>Autophagy, and why that is a different lever</h2>
     <p><span class="ev ev-est">Established clinical use</span> Spermidine is a polyamine present in every cell and abundant in wheat germ, soybeans, mushrooms and aged cheese. Its best-characterised action is induction of autophagy &mdash; the process by which a cell digests and recycles damaged proteins and organelles &mdash; largely by inhibiting the acetyltransferase EP300. Cellular polyamine content declines with age.</p>
     <p>That places it alongside <a href="/compounds/rapamycin/">rapamycin</a> and caloric restriction as an autophagy-directed intervention, and distinguishes it from the senolytics, which remove cells rather than clean them. Whether inducing autophagy pharmacologically produces the benefits associated with it physiologically is the open question that hangs over all three.</p>
     <p><span class="ev ev-off">Off-label or community practice</span> The human evidence is largely epidemiological: cohort studies have reported an association between higher dietary spermidine intake and lower all-cause and cardiovascular mortality. That is a genuine and repeated finding, and it is observational &mdash; higher spermidine intake tracks a dietary pattern, and the pattern may be doing the work.</p>
 
-    <h2>The supplement question</h2>
+    <h2 id="the-supplement-question" data-toc>The supplement question</h2>
     <p><span class="ev ev-theo">Animal-only or theoretical</span> Small randomised trials of spermidine supplementation in older adults have looked at cognition and reported mixed results &mdash; one wheat-germ-extract trial found a signal in memory, a larger follow-up did not. That is the whole interventional base, and it does not currently support the claims made for it.</p>
     <p>The amounts are also worth examining. Typical dietary intake in a European diet is roughly the same order as what supplements provide, which means the supplement is a modest addition rather than a categorical change. The app&rsquo;s own rows put dietary and supplement amounts side by side at one to five milligrams, which makes the point better than any argument.</p>
     <p>That leads somewhere practical. If the epidemiology is about dietary pattern, and the supplement amount is comparable to food, then eating more of the foods is at least as defensible as buying a capsule and considerably cheaper. Wheat germ is the densest common source.</p>
 
-    <h2>What to watch</h2>
+    <h2 id="what-to-watch" data-toc>What to watch</h2>
     <p>Tolerability is good and there is no monitoring marker &mdash; the app records none, and nothing on a routine panel reflects autophagy. Assessment is subjective, over months.</p>
     <p><span class="ev ev-theo">Animal-only or theoretical</span> One caution belongs on the page. Polyamines are required by rapidly dividing cells, and polyamine metabolism is a target of interest in oncology for exactly that reason. Whether supplementing spermidine matters for someone with an existing malignancy is unknown in both directions, and it is a reasonable thing to raise with an oncologist rather than resolve from a label &mdash; the same reasoning the <a href="/compounds/nmn-and-nr/">NAD+ precursor page</a> carries.</p>
     <p>Supplement status means content is the manufacturer&rsquo;s to guarantee, and this site names no brand. Fasting is described as potentiating the autophagy effect, which is mechanistically coherent and untested as a combination.</p>
 
-    <h2>The dosing rows the app records</h2>
+    <h2 id="the-dosing-rows-the-app-records" data-toc>The dosing rows the app records</h2>
 
     <p><span class="ev ev-off">Off-label or community practice</span> Reproduced from the app&rsquo;s reference so you can
       see what it holds, not as a recommendation. Which row applies to a particular person, if
@@ -494,7 +519,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </table>
     </div>
 
-    <h2>What the app monitors alongside it</h2>
+    <h2 id="what-the-app-monitors-alongside-it" data-toc>What the app monitors alongside it</h2>
 
     <p>The panel below is the app&rsquo;s own monitoring note for Spermidine,
       verbatim. None of the analytes it names has a page here yet.</p>
@@ -505,7 +530,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </dl>
     </div>
 
-    <h2>Drawbacks and risks the app records</h2>
+    <h2 id="drawbacks-and-risks-the-app-records" data-toc>Drawbacks and risks the app records</h2>
 
     <p>From the app&rsquo;s own entry, and the first item deserves a second look: if the effective amount is close to what food provides, the case for a capsule is weaker than the marketing.</p>
 
@@ -530,7 +555,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       weigh it against your history, your other medications and your bloodwork.</p>
     </div>
 
-    <h2>Questions people actually ask</h2>
+    <h2 id="questions-people-actually-ask" data-toc>Questions people actually ask</h2>
 
     <h3>Can I just eat more of it?</h3>
     <p>Plausibly, yes. Typical dietary intake is in the same range as supplement doses, wheat germ is
@@ -547,7 +572,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
          so the question is open in both directions. It is worth raising with an oncologist rather than
          settling from a supplement label.</p>
 
-    <h2>Where the load-bearing numbers come from</h2>
+    <h2 id="where-the-load-bearing-numbers-come-from" data-toc>Where the load-bearing numbers come from</h2>
 
     <p>Named rather than linked. Publisher URLs move, and a citation that resolves to a
       404 two years from now is worse than one you can search for by name &mdash; every entry
@@ -568,6 +593,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <a href="/app?utm_source=tools&amp;utm_medium=web&amp;utm_campaign=compound-spermidine"
          id="tl-cta" data-campaign="compound-spermidine">Save this dose to your log</a>
     </div><!--/tl:c-->
+</div><aside class="ref-side" aria-label="On this page and related"><div class="shared"><nav class="ref-box ref-toc" aria-label="On this page"><p class="ref-label">On this page</p><ul><li><a href="#autophagy-and-why-that-is-a-different-lever">Autophagy, and why that is a different lever</a></li><li><a href="#the-supplement-question">The supplement question</a></li><li><a href="#what-to-watch">What to watch</a></li><li><a href="#the-dosing-rows-the-app-records">The dosing rows the app records</a></li><li><a href="#what-the-app-monitors-alongside-it">What the app monitors alongside it</a></li><li><a href="#drawbacks-and-risks-the-app-records">Drawbacks and risks the app records</a></li><li><a href="#questions-people-actually-ask">Questions people actually ask</a></li><li><a href="#where-the-load-bearing-numbers-come-from">Where the load-bearing numbers come from</a></li></ul></nav><div class="ref-box ref-track"><p class="ref-track-h">Track it in TherapyLog</p><p>Log doses and sites, see the estimated level, and check it against your stack.</p><a class="ref-btn" href="/app">Open the app</a></div></div></aside></div>
     <div class="byline">
       <p><strong>Built by Joel Gonzales, founder of TherapyLog.</strong> Not a clinician.
       Last reviewed 8 September 2026. The calculator on this page runs the same code as the app;

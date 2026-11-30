@@ -425,6 +425,30 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
 /* The share card (?og=1) in the one face. */
 .og h2{font-family:var(--font-ui);font-weight:500;font-size:58px;letter-spacing:-0.03em;line-height:1.08}
 .og-kicker{font-weight:500;letter-spacing:0.08em}
+
+/* W3: an article page's column and its sidebar. Below 960 the sidebar goes:
+   the page's own call to open the app stays in the article. */
+main.wrap>.ref-grid{max-width:none;display:grid;grid-template-columns:minmax(0,720px) minmax(260px,300px);gap:56px;align-items:start}
+.ref-main{min-width:0}
+.ref-main>*{max-width:720px}
+.ref-side{position:sticky;top:24px;display:flex;flex-direction:column;gap:14px;font-size:14.5px;line-height:1.5}
+.ref-side .shared{display:flex;flex-direction:column;gap:14px}
+.ref-box{padding:16px 18px;border-radius:var(--radius-lg);background:var(--color-surface);border:1px solid var(--color-divider)}
+.ref-label{font-size:13px;font-weight:500;color:var(--color-accent-300);margin:0 0 8px}
+.ref-toc ul,.ref-related ul{list-style:none;margin:0;padding:0}
+.ref-toc li{margin:0}
+.ref-toc a{display:block;padding:6px 0;color:var(--color-text);text-decoration:none;font-size:14px;line-height:1.4}
+.ref-toc a:hover{color:var(--color-accent)}
+.ref-track{border-color:color-mix(in srgb,var(--color-accent) 40%,transparent)}
+.ref-track-h{font-size:17px;font-weight:500;color:var(--color-text);margin:0 0 6px}
+.ref-track p{font-size:14px;color:var(--text2);margin:0 0 14px}
+.ref-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-accent);color:var(--color-accent);font-weight:500;text-decoration:none}
+.ref-btn:hover{background:color-mix(in srgb,var(--color-accent) 12%,transparent);text-decoration:none}
+.ref-related{padding:2px 4px}
+.ref-related a{display:block;padding:5px 0;color:var(--color-text);text-decoration:none}
+.ref-related a:hover{color:var(--color-accent)}
+h2[data-toc]{scroll-margin-top:16px}
+@media (max-width:960px){main.wrap>.ref-grid{display:block}.ref-side{display:none}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script></head>
 <body>
@@ -441,6 +465,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
   </div></header>
   <main class="wrap">
     <div class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/compounds/">Compounds</a> &rsaquo; KPV</div>
+<div class="ref-grid"><div class="ref-main">
 <!--tl:c-->    <h1>KPV: three amino acids off the end of alpha-MSH, and what that fragment does</h1>
 
     <p class="lede">The shortest peptide in this reference, and an unusual one: the evidence for it points at an intracellular mechanism rather than a receptor, which is why the oral route is taken seriously here in a way it usually should not be.</p>
@@ -473,22 +498,22 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </dl>
     </div>
 
-    <h2>A fragment that skips the receptor</h2>
+    <h2 id="a-fragment-that-skips-the-receptor" data-toc>A fragment that skips the receptor</h2>
     <p><span class="ev ev-theo">Animal-only or theoretical</span> Alpha-melanocyte stimulating hormone has anti-inflammatory properties separate from its pigmentation role, and KPV &mdash; lysine, proline, valine &mdash; is the last three residues of it. What makes it interesting is that the anti-inflammatory activity appears to survive in the fragment while the melanocortin receptor activity does not: KPV does not meaningfully stimulate MC1R, so it does not produce the tanning or the other melanocortin effects that <a href="/compounds/melanotan-ii/">the full agonists</a> do.</p>
     <p>The mechanism proposed is intracellular. Rather than binding a surface receptor, the tripeptide is reported to be taken up by peptide transporters &mdash; PepT1 in intestinal epithelium among them &mdash; and to interfere with NF-kB signalling directly inside the cell, which is the master switch for a large part of the inflammatory response. If that account is right it explains both the potency at very low concentrations and the plausibility of an oral route for gut-directed use, since PepT1 is exactly the transporter the gut uses for di- and tripeptides.</p>
     <p>The app records no half-life or time to peak, because none has been published. That is why the fact box above carries no pharmacokinetic rows, and it means any duration figure quoted for this compound elsewhere is not coming from a characterisation study.</p>
 
-    <h2>The gut evidence, and the ceiling on it</h2>
+    <h2 id="the-gut-evidence-and-the-ceiling-on-it" data-toc>The gut evidence, and the ceiling on it</h2>
     <p><span class="ev ev-theo">Animal-only or theoretical</span> The strongest work is in animal models of colitis, where oral or nanoparticle-delivered KPV reduced inflammation and mucosal damage at strikingly low doses. There is cell-culture work supporting the NF-kB mechanism, and work on skin inflammation from the same direction. It is a coherent and reasonably deep preclinical literature.</p>
     <p>What does not exist is a published randomised controlled trial in people, for any indication. The app&rsquo;s regulatory string notes an orphan drug designation in progress for inflammatory bowel disease, and it is worth being precise about what that means: an orphan designation is a regulatory incentive granted early in development, not a finding about whether something works. It says a sponsor is pursuing an indication. It does not say the compound has been shown to treat it.</p>
     <p>So the honest summary is a well-supported preclinical mechanism, an unusually plausible case for an oral route, and no human efficacy data. The gap between the first two and the third is where all the uncertainty sits.</p>
 
-    <h2>Practical points, and the caution that matters</h2>
+    <h2 id="practical-points-and-the-caution-that-matters" data-toc>Practical points, and the caution that matters</h2>
     <p>The app records both oral and subcutaneous rows with different targets &mdash; gut-local for the oral, systemic for the injection &mdash; and that split follows the mechanism rather than being arbitrary. It also means the two routes are not interchangeable: an oral dose taken for a tendon is relying on systemic absorption of an intact tripeptide, which is a much larger claim than local action on intestinal epithelium.</p>
     <p>There is no monitoring marker. The app records inflammatory markers where the underlying condition warrants following them, and nothing on a panel tracks the compound. Assessment is symptomatic over weeks.</p>
     <p>The caution that deserves stating: inflammatory bowel disease is a diagnosis with effective treatments, real complications when undertreated, and a course that can look like improvement while damage continues. Substituting an unstudied peptide for treatment that works is the specific harm available here. Anyone using this alongside a diagnosed condition should be doing it with the knowledge of the clinician managing that condition, not instead of them.</p>
 
-    <h2>The dosing rows the app records</h2>
+    <h2 id="the-dosing-rows-the-app-records" data-toc>The dosing rows the app records</h2>
 
     <p><span class="ev ev-off">Off-label or community practice</span> Reproduced from the app&rsquo;s reference so you can
       see what it holds, not as a recommendation. Which row applies to a particular person, if
@@ -508,7 +533,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </table>
     </div>
 
-    <h2>What the app monitors alongside it</h2>
+    <h2 id="what-the-app-monitors-alongside-it" data-toc>What the app monitors alongside it</h2>
 
     <p>The panel below is the app&rsquo;s own monitoring note for KPV,
       verbatim. None of the analytes it names has a page here yet.</p>
@@ -519,7 +544,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </dl>
     </div>
 
-    <h2>Drawbacks and risks the app records</h2>
+    <h2 id="drawbacks-and-risks-the-app-records" data-toc>Drawbacks and risks the app records</h2>
 
     <p>From the app&rsquo;s own entry. The dosing item is the practical one — optimal dosing is not established, so every number in the rows above is convention rather than a finding.</p>
 
@@ -543,7 +568,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       weigh it against your history, your other medications and your bloodwork.</p>
     </div>
 
-    <h2>Questions people actually ask</h2>
+    <h2 id="questions-people-actually-ask" data-toc>Questions people actually ask</h2>
 
     <h3>Does it cause tanning like the other melanocortin peptides?</h3>
     <p>No. The fragment retains the anti-inflammatory activity and not the receptor activity that
@@ -562,7 +587,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
          has treatments that work and complications when it is undertreated. This belongs beside a
          clinician’s plan, not instead of one.</p>
 
-    <h2>Where the load-bearing numbers come from</h2>
+    <h2 id="where-the-load-bearing-numbers-come-from" data-toc>Where the load-bearing numbers come from</h2>
 
     <p>Named rather than linked. Publisher URLs move, and a citation that resolves to a
       404 two years from now is worse than one you can search for by name &mdash; every entry
@@ -583,6 +608,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <a href="/app?utm_source=tools&amp;utm_medium=web&amp;utm_campaign=compound-kpv"
          id="tl-cta" data-campaign="compound-kpv">Save this dose to your log</a>
     </div><!--/tl:c-->
+</div><aside class="ref-side" aria-label="On this page and related"><div class="shared"><nav class="ref-box ref-toc" aria-label="On this page"><p class="ref-label">On this page</p><ul><li><a href="#a-fragment-that-skips-the-receptor">A fragment that skips the receptor</a></li><li><a href="#the-gut-evidence-and-the-ceiling-on-it">The gut evidence, and the ceiling on it</a></li><li><a href="#practical-points-and-the-caution-that-matters">Practical points, and the caution that matters</a></li><li><a href="#the-dosing-rows-the-app-records">The dosing rows the app records</a></li><li><a href="#what-the-app-monitors-alongside-it">What the app monitors alongside it</a></li><li><a href="#drawbacks-and-risks-the-app-records">Drawbacks and risks the app records</a></li><li><a href="#questions-people-actually-ask">Questions people actually ask</a></li><li><a href="#where-the-load-bearing-numbers-come-from">Where the load-bearing numbers come from</a></li></ul></nav><div class="ref-box ref-track"><p class="ref-track-h">Track it in TherapyLog</p><p>Log doses and sites, see the estimated level, and check it against your stack.</p><a class="ref-btn" href="/app">Open the app</a></div></div></aside></div>
     <div class="byline">
       <p><strong>Built by Joel Gonzales, founder of TherapyLog.</strong> Not a clinician.
       Last reviewed 8 September 2026. The calculator on this page runs the same code as the app;

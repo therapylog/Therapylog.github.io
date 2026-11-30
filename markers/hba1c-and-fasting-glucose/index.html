@@ -425,6 +425,30 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
 /* The share card (?og=1) in the one face. */
 .og h2{font-family:var(--font-ui);font-weight:500;font-size:58px;letter-spacing:-0.03em;line-height:1.08}
 .og-kicker{font-weight:500;letter-spacing:0.08em}
+
+/* W3: an article page's column and its sidebar. Below 960 the sidebar goes:
+   the page's own call to open the app stays in the article. */
+main.wrap>.ref-grid{max-width:none;display:grid;grid-template-columns:minmax(0,720px) minmax(260px,300px);gap:56px;align-items:start}
+.ref-main{min-width:0}
+.ref-main>*{max-width:720px}
+.ref-side{position:sticky;top:24px;display:flex;flex-direction:column;gap:14px;font-size:14.5px;line-height:1.5}
+.ref-side .shared{display:flex;flex-direction:column;gap:14px}
+.ref-box{padding:16px 18px;border-radius:var(--radius-lg);background:var(--color-surface);border:1px solid var(--color-divider)}
+.ref-label{font-size:13px;font-weight:500;color:var(--color-accent-300);margin:0 0 8px}
+.ref-toc ul,.ref-related ul{list-style:none;margin:0;padding:0}
+.ref-toc li{margin:0}
+.ref-toc a{display:block;padding:6px 0;color:var(--color-text);text-decoration:none;font-size:14px;line-height:1.4}
+.ref-toc a:hover{color:var(--color-accent)}
+.ref-track{border-color:color-mix(in srgb,var(--color-accent) 40%,transparent)}
+.ref-track-h{font-size:17px;font-weight:500;color:var(--color-text);margin:0 0 6px}
+.ref-track p{font-size:14px;color:var(--text2);margin:0 0 14px}
+.ref-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-accent);color:var(--color-accent);font-weight:500;text-decoration:none}
+.ref-btn:hover{background:color-mix(in srgb,var(--color-accent) 12%,transparent);text-decoration:none}
+.ref-related{padding:2px 4px}
+.ref-related a{display:block;padding:5px 0;color:var(--color-text);text-decoration:none}
+.ref-related a:hover{color:var(--color-accent)}
+h2[data-toc]{scroll-margin-top:16px}
+@media (max-width:960px){main.wrap>.ref-grid{display:block}.ref-side{display:none}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script></head>
 <body>
@@ -441,27 +465,28 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
   </div></header>
   <main class="wrap">
     <div class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/markers/">Lab markers</a> &rsaquo; HbA1c and fasting glucose</div>
+<div class="ref-grid"><div class="ref-main">
 <!--tl:c-->    <h1>HbA1c and fasting glucose: the conversion, and why donating blood distorts one of them</h1>
 
     <p class="lede">HbA1c is an average, and averages have assumptions. The main one is that your red cells live about as long as everyone else's — which is exactly the assumption that routine phlebotomy breaks.</p>
 
     <div class="updated">Last reviewed: 8 September 2026</div>
 
-    <h2>What each of the three measures</h2>
+    <h2 id="what-each-of-the-three-measures" data-toc>What each of the three measures</h2>
     <p><strong>Fasting glucose</strong> is a single point: what your blood glucose was at the moment of the draw, after a fast. It is sensitive to the previous day, to sleep, to stress and to whether the fast was real.</p>
     <p><strong>HbA1c</strong> is glycated haemoglobin, and it reflects average glucose exposure over the lifespan of the circulating red cells — conventionally described as two to three months, weighted towards the most recent weeks. It is stable and needs no fast.</p>
     <p><strong>Fasting insulin</strong> is the one most often left off and often the most informative here. Glucose can sit in range for years while insulin climbs to keep it there. A normal glucose with a high fasting insulin is a different metabolic picture from a normal glucose with a low one, and only one of them is reassuring.</p>
 
-    <h2>The unit conversion</h2>
+    <h2 id="the-unit-conversion" data-toc>The unit conversion</h2>
     <p>HbA1c is reported as a percentage (NGSP) in the United States and as mmol/mol (IFCC) in much of the rest of the world, and the two are related by a non-linear master equation rather than a simple factor. The converter above runs the app's own formula, which is exactly why it is worth using: it is one of the conversions people most often do wrong by reaching for a multiplier.</p>
     <p>As a sanity check, 48 mmol/mol is about 6.5%, and 42 mmol/mol is about 6.0%. Fasting glucose converts more simply — mmol/L times 18.02 gives mg/dL — and 5.5 mmol/L is about 99 mg/dL.</p>
 
-    <h2>Why HbA1c can mislead this audience specifically</h2>
+    <h2 id="why-hba1c-can-mislead-this-audience-specifically" data-toc>Why HbA1c can mislead this audience specifically</h2>
     <p><span class="ev ev-est">Established clinical use</span> HbA1c assumes a normal red cell lifespan. Anything that shortens it — haemolysis, some haemoglobinopathies, recent blood loss, transfusion — means the average cell has had less time to glycate, and the result reads <strong>falsely low</strong>.<sup class="cite"><a href="#src-1">1</a></sup><sup class="cite"><a href="#src-2">2</a></sup> The reverse is true of anything that lengthens it.</p>
     <p>That is not an exotic caveat here. Anyone managing testosterone-driven erythrocytosis with regular therapeutic phlebotomy or blood donation is deliberately and repeatedly shortening the average age of their circulating red cells,<sup class="cite"><a href="#src-3">3</a></sup> and the expected consequence is an HbA1c that understates true glucose exposure — potentially by enough to make a deteriorating metabolic picture look stable.</p>
     <p><span class="ev ev-off">Off-label or community practice</span> If you donate or undergo phlebotomy on a schedule, treat HbA1c as the weaker of your two glucose markers and lean on fasting glucose and fasting insulin, which do not depend on red cell lifespan. Where the question is important, fructosamine measures glycated serum protein over a shorter window and is unaffected by red cell turnover.<sup class="cite"><a href="#src-2">2</a></sup> Which to use is worth raising with your clinician rather than deciding alone — and the <a href="/markers/hematocrit-on-trt/">hematocrit page</a> covers the other half of that trade.</p>
 
-    <h2>What moves these on protocol</h2>
+    <h2 id="what-moves-these-on-protocol" data-toc>What moves these on protocol</h2>
     <div class="sfx">
       <h3>GH secretagogue effects</h3>
       <p><strong>What drives it:</strong> MK-677, GHRP-2/6, ipamorelin, CJC — water retention and blood-sugar drift come with the territory.</p>
@@ -475,7 +500,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
     <p><span class="ev ev-off">Off-label or community practice</span> Growth hormone antagonises insulin, so GH secretagogues run for months are the compounds in this space most likely to move fasting glucose in the wrong direction. The app's guidance is to check fasting glucose and HbA1c on anything run long term, and to treat a rising fasting glucose as the signal to reconsider rather than as noise. The <a href="/markers/igf-1/">IGF-1 page</a> covers the other side of that.</p>
     <p>GLP-1 receptor agonists move these markers in the opposite direction, and substantially. A falling HbA1c on semaglutide or tirzepatide is the expected effect rather than a surprise. What that means for anything else you are taking, and for how often these are worth measuring, is a question for the prescriber.</p>
 
-    <h2>What the app records for this marker</h2>
+    <h2 id="what-the-app-records-for-this-marker" data-toc>What the app records for this marker</h2>
 
     <div class="facts">
       <dl>
@@ -505,7 +530,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
     </div>
 
     <div class="shared">
-    <h2>Your lab's range wins</h2>
+    <h2 id="your-lab-s-range-wins" data-toc>Your lab's range wins</h2>
     <p>The reference interval printed on your own report is the one that counts, and it is the
     one TherapyLog flags against when your report carries it. That is not deference for its own
     sake: a reference interval belongs to the assay, the instrument and the population the lab
@@ -519,7 +544,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
     chart.</p>
     </div>
 
-    <h2>Compounds whose monitoring panel includes this marker</h2>
+    <h2 id="compounds-whose-monitoring-panel-includes-this-marker" data-toc>Compounds whose monitoring panel includes this marker</h2>
 
     <p>Generated by matching this marker's own aliases against the monitoring note on every
       compound in the app's reference, so the list is the app's, not an author's.</p>
@@ -542,7 +567,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <li>5-Amino-1MQ <span class="src">Body composition; Fasting glucose / insulin; HbA1c; Energy levels</span></li>
     </ul>
 
-    <h2>Questions people actually ask</h2>
+    <h2 id="questions-people-actually-ask" data-toc>Questions people actually ask</h2>
 
     <h3>My HbA1c is great but my fasting glucose is creeping up. Which do I believe?</h3>
     <p>Look at whether anything is shortening your red cell lifespan — regular donation or
@@ -559,7 +584,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
           the NGSP-to-IFCC relationship is non-linear and approximating it with a single factor is a
           common source of error.</p>
 
-    <h2>Sources</h2>
+    <h2 id="sources" data-toc>Sources</h2>
 
     <p>Every claim above that is not a definition is either labelled by evidence tier or
     carries a numbered reference to one of these.</p>
@@ -584,6 +609,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <a href="/app?utm_source=tools&amp;utm_medium=web&amp;utm_campaign=hba1c-and-fasting-glucose"
          id="tl-cta" data-campaign="hba1c-and-fasting-glucose">Log your bloodwork</a>
     </div><!--/tl:c-->
+</div><aside class="ref-side" aria-label="On this page and related"><div class="shared"><nav class="ref-box ref-toc" aria-label="On this page"><p class="ref-label">On this page</p><ul><li><a href="#what-each-of-the-three-measures">What each of the three measures</a></li><li><a href="#the-unit-conversion">The unit conversion</a></li><li><a href="#why-hba1c-can-mislead-this-audience-specifically">Why HbA1c can mislead this audience specifically</a></li><li><a href="#what-moves-these-on-protocol">What moves these on protocol</a></li><li><a href="#what-the-app-records-for-this-marker">What the app records for this marker</a></li><li><a href="#your-lab-s-range-wins">Your lab's range wins</a></li><li><a href="#compounds-whose-monitoring-panel-includes-this-marker">Compounds whose monitoring panel includes this marker</a></li><li><a href="#questions-people-actually-ask">Questions people actually ask</a></li><li><a href="#sources">Sources</a></li></ul></nav><div class="ref-box ref-track"><p class="ref-track-h">Track it in TherapyLog</p><p>Log your panels and see this marker on its reference band, panel after panel.</p><a class="ref-btn" href="/app">Open the app</a></div><div class="ref-related"><p class="ref-label">Related tools</p><ul><li><a href="/tools/half-life/semaglutide/">Semaglutide</a></li><li><a href="/tools/half-life/tirzepatide/">Tirzepatide</a></li><li><a href="/tools/half-life/tesamorelin/">Tesamorelin</a></li></ul></div></div></aside></div>
     <div class="byline">
       <p><strong>Built by Joel Gonzales, founder of TherapyLog.</strong> Not a clinician.
       Last reviewed 8 September 2026. The calculator on this page runs the same code as the app;

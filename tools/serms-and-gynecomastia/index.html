@@ -425,6 +425,30 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
 /* The share card (?og=1) in the one face. */
 .og h2{font-family:var(--font-ui);font-weight:500;font-size:58px;letter-spacing:-0.03em;line-height:1.08}
 .og-kicker{font-weight:500;letter-spacing:0.08em}
+
+/* W3: an article page's column and its sidebar. Below 960 the sidebar goes:
+   the page's own call to open the app stays in the article. */
+main.wrap>.ref-grid{max-width:none;display:grid;grid-template-columns:minmax(0,720px) minmax(260px,300px);gap:56px;align-items:start}
+.ref-main{min-width:0}
+.ref-main>*{max-width:720px}
+.ref-side{position:sticky;top:24px;display:flex;flex-direction:column;gap:14px;font-size:14.5px;line-height:1.5}
+.ref-side .shared{display:flex;flex-direction:column;gap:14px}
+.ref-box{padding:16px 18px;border-radius:var(--radius-lg);background:var(--color-surface);border:1px solid var(--color-divider)}
+.ref-label{font-size:13px;font-weight:500;color:var(--color-accent-300);margin:0 0 8px}
+.ref-toc ul,.ref-related ul{list-style:none;margin:0;padding:0}
+.ref-toc li{margin:0}
+.ref-toc a{display:block;padding:6px 0;color:var(--color-text);text-decoration:none;font-size:14px;line-height:1.4}
+.ref-toc a:hover{color:var(--color-accent)}
+.ref-track{border-color:color-mix(in srgb,var(--color-accent) 40%,transparent)}
+.ref-track-h{font-size:17px;font-weight:500;color:var(--color-text);margin:0 0 6px}
+.ref-track p{font-size:14px;color:var(--text2);margin:0 0 14px}
+.ref-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-accent);color:var(--color-accent);font-weight:500;text-decoration:none}
+.ref-btn:hover{background:color-mix(in srgb,var(--color-accent) 12%,transparent);text-decoration:none}
+.ref-related{padding:2px 4px}
+.ref-related a{display:block;padding:5px 0;color:var(--color-text);text-decoration:none}
+.ref-related a:hover{color:var(--color-accent)}
+h2[data-toc]{scroll-margin-top:16px}
+@media (max-width:960px){main.wrap>.ref-grid{display:block}.ref-side{display:none}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script></head>
 <body>
@@ -441,6 +465,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
   </div></header>
   <main class="wrap">
     <div class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/tools/">Tools</a> &rsaquo; SERMs and gynecomastia in men</div>
+<div class="ref-grid"><div class="ref-main">
 <!--tl:c-->
     <h1>SERMs and gynecomastia in men</h1>
     <p class="lede">Tamoxifen and raloxifene are both used for breast tissue in men, and both are off-label for it. Unusually for this subject, there is real randomised evidence here — and it points clearly in one direction.</p>
@@ -449,7 +474,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <strong>The short version.</strong> In a double-blind placebo-controlled trial, tamoxifen 20 mg/day cut gynecomastia from 73% to 10% while anastrozole 1 mg/day did not beat placebo. A 2025 meta-analysis of nine randomised trials put tamoxifen at an 82% reduction in breast events and aromatase inhibition at nothing meaningful. Every one of those trials was run in men on androgen-deprivation therapy, not in this population.
     </div>
 
-    <h2>What the evidence shows</h2>
+    <h2 id="what-the-evidence-shows" data-toc>What the evidence shows</h2>
     <p>Findings are grouped by what kind of evidence each one is. That ordering is the point: a sentence from an FDA label and a sentence from a forum are not the same claim, and this page will not present them as though they were.</p>
 
     <h3>Regulator-reviewed (FDA label)</h3>
@@ -484,7 +509,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <li><p>Even the observational picture of AAS-related gynecomastia is distorted by non-disclosure. When patients were re-interviewed after surgery, true AAS-associated prevalence was 39% versus the 4% recorded before the operation - a nearly tenfold under-report. Any published estimate of how AAS users respond to medical therapy is built on a base that under-counts them. <a href="#src-17" class="ref">[17]</a></p><p class="pop"><strong>Studied in:</strong> All gynecomastia patients treated in a tertiary burns and plastic surgery department, June 2019 to June 2022, re-questioned 3 months post-surgery. Surgical cohort, not a medical-therapy cohort.</p></li>
     </ul>
 
-    <h2>What the regulator approved</h2>
+    <h2 id="what-the-regulator-approved" data-toc>What the regulator approved</h2>
     <p>Where a drug on this page has a US label, this is what it was approved for and at what dose. Anything else is off-label — which is not the same as unsafe, but does mean no regulator has reviewed it for that use.</p>
         <div class="tbl">
       <table>
@@ -496,7 +521,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </table>
     </div>
 
-    <h2>What nobody knows</h2>
+    <h2 id="what-nobody-knows" data-toc>What nobody knows</h2>
     <p>These are the questions the literature does not answer. They are listed because on this subject the gaps are load-bearing: most of what circulates as settled practice sits in one of them.</p>
     <ul class="gaps">
       <li>There is no randomised trial of tamoxifen or raloxifene for gynecomastia in AAS users or in men on TRT. A ClinicalTrials.gov search for gynecomastia returned only two registered tamoxifen trials, both in prostate cancer patients on bicalutamide and both sponsored by the bicalutamide manufacturer (NCT00233610, NCT00637871), and zero registered raloxifene trials for gynecomastia of any cause. Every dose and duration in this dossier is transferred from a different population.</li>
@@ -514,7 +539,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <li>Nothing in this evidence base addresses distinguishing glandular gynecomastia from pseudogynecomastia or from male breast cancer before starting a drug, which is the step every guideline places ahead of pharmacotherapy. Self-treatment without that assessment risks delaying diagnosis of a malignancy that the SERM would partially mask.</li>
     </ul>
 
-    <h2>Sources</h2>
+    <h2 id="sources" data-toc>Sources</h2>
     <p>Every identifier below was checked to resolve to a real record before publication. Citations retrieved from PubMed and DailyMed.</p>
     <ol class="sources">
       <li id="src-1">
@@ -610,6 +635,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
     }
   } catch (e) {}
 })();</p><!--/tl:c-->
+</div><aside class="ref-side" aria-label="On this page and related"><div class="shared"><nav class="ref-box ref-toc" aria-label="On this page"><p class="ref-label">On this page</p><ul><li><a href="#what-the-evidence-shows">What the evidence shows</a></li><li><a href="#what-the-regulator-approved">What the regulator approved</a></li><li><a href="#what-nobody-knows">What nobody knows</a></li><li><a href="#sources">Sources</a></li></ul></nav><div class="ref-box ref-track"><p class="ref-track-h">Track it in TherapyLog</p><p>The same maths sits in the app, next to your log and your protocol.</p><a class="ref-btn" href="/app">Open the app</a></div></div></aside></div>
     <div class="byline">
       <p><strong>Built by Joel Gonzales, founder of TherapyLog.</strong> Not a clinician.
       Last reviewed 8 September 2026. The calculator on this page runs the same code as the app;

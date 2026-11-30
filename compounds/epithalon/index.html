@@ -425,6 +425,30 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
 /* The share card (?og=1) in the one face. */
 .og h2{font-family:var(--font-ui);font-weight:500;font-size:58px;letter-spacing:-0.03em;line-height:1.08}
 .og-kicker{font-weight:500;letter-spacing:0.08em}
+
+/* W3: an article page's column and its sidebar. Below 960 the sidebar goes:
+   the page's own call to open the app stays in the article. */
+main.wrap>.ref-grid{max-width:none;display:grid;grid-template-columns:minmax(0,720px) minmax(260px,300px);gap:56px;align-items:start}
+.ref-main{min-width:0}
+.ref-main>*{max-width:720px}
+.ref-side{position:sticky;top:24px;display:flex;flex-direction:column;gap:14px;font-size:14.5px;line-height:1.5}
+.ref-side .shared{display:flex;flex-direction:column;gap:14px}
+.ref-box{padding:16px 18px;border-radius:var(--radius-lg);background:var(--color-surface);border:1px solid var(--color-divider)}
+.ref-label{font-size:13px;font-weight:500;color:var(--color-accent-300);margin:0 0 8px}
+.ref-toc ul,.ref-related ul{list-style:none;margin:0;padding:0}
+.ref-toc li{margin:0}
+.ref-toc a{display:block;padding:6px 0;color:var(--color-text);text-decoration:none;font-size:14px;line-height:1.4}
+.ref-toc a:hover{color:var(--color-accent)}
+.ref-track{border-color:color-mix(in srgb,var(--color-accent) 40%,transparent)}
+.ref-track-h{font-size:17px;font-weight:500;color:var(--color-text);margin:0 0 6px}
+.ref-track p{font-size:14px;color:var(--text2);margin:0 0 14px}
+.ref-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-accent);color:var(--color-accent);font-weight:500;text-decoration:none}
+.ref-btn:hover{background:color-mix(in srgb,var(--color-accent) 12%,transparent);text-decoration:none}
+.ref-related{padding:2px 4px}
+.ref-related a{display:block;padding:5px 0;color:var(--color-text);text-decoration:none}
+.ref-related a:hover{color:var(--color-accent)}
+h2[data-toc]{scroll-margin-top:16px}
+@media (max-width:960px){main.wrap>.ref-grid{display:block}.ref-side{display:none}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script></head>
 <body>
@@ -441,6 +465,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
   </div></header>
   <main class="wrap">
     <div class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/compounds/">Compounds</a> &rsaquo; Epithalon</div>
+<div class="ref-grid"><div class="ref-main">
 <!--tl:c-->    <h1>Epithalon: a four-amino-acid peptide and a single-lineage evidence base</h1>
 
     <p class="lede">Four amino acids, a pulse schedule of ten days twice a year, and a set of claims about telomerase and lifespan that rest almost entirely on the work of one research lineage. That last fact is the most useful thing to know before reading anything else about it.</p>
@@ -473,21 +498,21 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </dl>
     </div>
 
-    <h2>Where it comes from</h2>
+    <h2 id="where-it-comes-from" data-toc>Where it comes from</h2>
     <p>Epithalon is a synthetic tetrapeptide &mdash; alanine, glutamate, aspartate, glycine &mdash; developed as the synthetic counterpart of epithalamin, a peptide preparation extracted from pineal tissue. Both belong to a family of short peptide preparations developed in Russian gerontology research from the 1970s onward, and the app groups them under that programme's name.</p>
     <p><span class="ev ev-theo">Animal-only or theoretical</span> The claims associated with it are unusually specific: activation of telomerase and consequent telomere elongation in cell culture, normalisation of melatonin rhythm, antioxidant effects, reduced tumour incidence in animal models, and increased lifespan in rodents. The reported experiments exist and are published. What is thin is replication outside the group that produced them, which is a different criticism from saying the work is wrong and a more important one.</p>
     <p>The human evidence most often cited is a long-running cohort followed over several years with reported reductions in mortality. The design of that work &mdash; its allocation, its controls and its outcome ascertainment &mdash; does not meet the standard a contemporary trial would be held to, and the effect sizes reported are large enough that the design question is not a technicality.</p>
 
-    <h2>Why telomerase activation is not the reassuring claim it sounds like</h2>
+    <h2 id="why-telomerase-activation-is-not-the-reassuring-claim-it-sou" data-toc>Why telomerase activation is not the reassuring claim it sounds like</h2>
     <p><span class="ev ev-theo">Animal-only or theoretical</span> Telomere shortening is a real feature of cell ageing and telomerase is the enzyme that counteracts it, so "activates telomerase" reads as straightforwardly good. The biology is less tidy. Telomerase activity is also a hallmark of most cancers, which reactivate it precisely to escape the replicative limit that telomere shortening imposes. A compound proposed to raise telomerase activity systemically is proposing to alter a mechanism that works in both directions.</p>
     <p>Whether epithalon does this in humans at all is unestablished; the telomerase findings are in cell culture. The point is not that the compound is dangerous &mdash; there is no human evidence either way &mdash; but that the mechanism is not self-evidently beneficial, and articles that present telomerase activation as an unmixed good are skipping the part that would make it worth discussing with a clinician.</p>
 
-    <h2>The pulse schedule, and what is not known</h2>
+    <h2 id="the-pulse-schedule-and-what-is-not-known" data-toc>The pulse schedule, and what is not known</h2>
     <p>The dosing pattern the app records is distinctive: a short course of daily administration &mdash; ten to twenty days &mdash; repeated once or twice a year, rather than continuous use. That pattern comes from the original research protocols rather than from pharmacokinetic reasoning, and the app holds no half-life or time-to-peak for this compound, which is why the fact box above has no pharmacokinetic rows. Nobody has published the characterisation those rows would come from.</p>
     <p>There is no approved product outside the jurisdiction where the underlying research was done, no controlled Western trial, and no established human dose. Identity and purity rest with whoever produced the vial, as with every research compound, and this site names no vendor or testing service. The peptide ships lyophilised and becomes a refrigerated, time-limited solution once reconstituted; the storage rule above is the app's own.</p>
     <p>The honest position is that this is a compound with an interesting and genuinely published research programme behind it, concentrated in a way that makes independent replication the thing to wait for, and with a mechanism whose desirability is not obvious. Anyone using it or considering it should raise it with a clinician who knows their history, including their cancer screening history.</p>
 
-    <h2>The dosing rows the app records</h2>
+    <h2 id="the-dosing-rows-the-app-records" data-toc>The dosing rows the app records</h2>
 
     <p><span class="ev ev-off">Off-label or community practice</span> Reproduced from the app&rsquo;s reference so you can
       see what it holds, not as a recommendation. Which row applies to a particular person, if
@@ -505,7 +530,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </table>
     </div>
 
-    <h2>What the app monitors alongside it</h2>
+    <h2 id="what-the-app-monitors-alongside-it" data-toc>What the app monitors alongside it</h2>
 
     <p>The panel below is the app&rsquo;s own monitoring note for Epithalon,
       verbatim. None of the analytes it names has a page here yet.</p>
@@ -516,7 +541,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </dl>
     </div>
 
-    <h2>Drawbacks and risks the app records</h2>
+    <h2 id="drawbacks-and-risks-the-app-records" data-toc>Drawbacks and risks the app records</h2>
 
     <p>From the app's own entry, and unusually candid — the first three items describe the state of the evidence rather than an adverse effect, which is the correct emphasis here.</p>
 
@@ -539,7 +564,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       weigh it against your history, your other medications and your bloodwork.</p>
     </div>
 
-    <h2>Questions people actually ask</h2>
+    <h2 id="questions-people-actually-ask" data-toc>Questions people actually ask</h2>
 
     <h3>Is there any Western trial evidence?</h3>
     <p>No controlled Western trial has been published. The research base is the Russian gerontology
@@ -559,7 +584,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
          normalisation of melatonin rhythm — which is the basis for the sleep and circadian claims
          attached to it. That link is from the same research lineage as everything else here.</p>
 
-    <h2>Where the load-bearing numbers come from</h2>
+    <h2 id="where-the-load-bearing-numbers-come-from" data-toc>Where the load-bearing numbers come from</h2>
 
     <p>Named rather than linked. Publisher URLs move, and a citation that resolves to a
       404 two years from now is worse than one you can search for by name &mdash; every entry
@@ -580,6 +605,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <a href="/app?utm_source=tools&amp;utm_medium=web&amp;utm_campaign=compound-epithalon"
          id="tl-cta" data-campaign="compound-epithalon">Save this dose to your log</a>
     </div><!--/tl:c-->
+</div><aside class="ref-side" aria-label="On this page and related"><div class="shared"><nav class="ref-box ref-toc" aria-label="On this page"><p class="ref-label">On this page</p><ul><li><a href="#where-it-comes-from">Where it comes from</a></li><li><a href="#why-telomerase-activation-is-not-the-reassuring-claim-it-sou">Why telomerase activation is not the reassuring claim it sounds like</a></li><li><a href="#the-pulse-schedule-and-what-is-not-known">The pulse schedule, and what is not known</a></li><li><a href="#the-dosing-rows-the-app-records">The dosing rows the app records</a></li><li><a href="#what-the-app-monitors-alongside-it">What the app monitors alongside it</a></li><li><a href="#drawbacks-and-risks-the-app-records">Drawbacks and risks the app records</a></li><li><a href="#questions-people-actually-ask">Questions people actually ask</a></li><li><a href="#where-the-load-bearing-numbers-come-from">Where the load-bearing numbers come from</a></li></ul></nav><div class="ref-box ref-track"><p class="ref-track-h">Track it in TherapyLog</p><p>Log doses and sites, see the estimated level, and check it against your stack.</p><a class="ref-btn" href="/app">Open the app</a></div></div></aside></div>
     <div class="byline">
       <p><strong>Built by Joel Gonzales, founder of TherapyLog.</strong> Not a clinician.
       Last reviewed 8 September 2026. The calculator on this page runs the same code as the app;

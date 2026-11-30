@@ -425,6 +425,30 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
 /* The share card (?og=1) in the one face. */
 .og h2{font-family:var(--font-ui);font-weight:500;font-size:58px;letter-spacing:-0.03em;line-height:1.08}
 .og-kicker{font-weight:500;letter-spacing:0.08em}
+
+/* W3: an article page's column and its sidebar. Below 960 the sidebar goes:
+   the page's own call to open the app stays in the article. */
+main.wrap>.ref-grid{max-width:none;display:grid;grid-template-columns:minmax(0,720px) minmax(260px,300px);gap:56px;align-items:start}
+.ref-main{min-width:0}
+.ref-main>*{max-width:720px}
+.ref-side{position:sticky;top:24px;display:flex;flex-direction:column;gap:14px;font-size:14.5px;line-height:1.5}
+.ref-side .shared{display:flex;flex-direction:column;gap:14px}
+.ref-box{padding:16px 18px;border-radius:var(--radius-lg);background:var(--color-surface);border:1px solid var(--color-divider)}
+.ref-label{font-size:13px;font-weight:500;color:var(--color-accent-300);margin:0 0 8px}
+.ref-toc ul,.ref-related ul{list-style:none;margin:0;padding:0}
+.ref-toc li{margin:0}
+.ref-toc a{display:block;padding:6px 0;color:var(--color-text);text-decoration:none;font-size:14px;line-height:1.4}
+.ref-toc a:hover{color:var(--color-accent)}
+.ref-track{border-color:color-mix(in srgb,var(--color-accent) 40%,transparent)}
+.ref-track-h{font-size:17px;font-weight:500;color:var(--color-text);margin:0 0 6px}
+.ref-track p{font-size:14px;color:var(--text2);margin:0 0 14px}
+.ref-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-accent);color:var(--color-accent);font-weight:500;text-decoration:none}
+.ref-btn:hover{background:color-mix(in srgb,var(--color-accent) 12%,transparent);text-decoration:none}
+.ref-related{padding:2px 4px}
+.ref-related a{display:block;padding:5px 0;color:var(--color-text);text-decoration:none}
+.ref-related a:hover{color:var(--color-accent)}
+h2[data-toc]{scroll-margin-top:16px}
+@media (max-width:960px){main.wrap>.ref-grid{display:block}.ref-side{display:none}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script></head>
 <body>
@@ -441,6 +465,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
   </div></header>
   <main class="wrap">
     <div class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/compounds/">Compounds</a> &rsaquo; Natural Desiccated Thyroid</div>
+<div class="ref-grid"><div class="ref-main">
 <!--tl:c-->    <h1>Natural desiccated thyroid: a fixed ratio, and a regulatory status worth knowing</h1>
 
     <p class="lede">Thyroid extract from pig glands, in clinical use since before the FDA existed &mdash; which turns out to be the key to its regulatory status. It supplies both hormones in a ratio you cannot change, and that constraint shapes everything about how it reads on a panel.</p>
@@ -459,22 +484,22 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </dl>
     </div>
 
-    <h2>A fixed ratio you do not control</h2>
+    <h2 id="a-fixed-ratio-you-do-not-control" data-toc>A fixed ratio you do not control</h2>
     <p><span class="ev ev-est">Established clinical use</span> Desiccated thyroid is standardised by content and supplies both T4 and T3 in roughly a four-to-one ratio by weight. Human thyroid output is closer to fourteen to one. That difference is the central pharmacological fact about NDT: relative to what a human gland secretes, it is a T3-heavy preparation, and the consequences follow from that.</p>
     <p>Because the ratio is fixed, dose is one dial rather than two. Raising the T4 raises the T3 proportionally, so someone who needs more of one and not the other cannot get there from here &mdash; which is exactly the situation combination therapy with separate <a href="/compounds/levothyroxine-t4/">levothyroxine</a> and <a href="/compounds/liothyronine-t3/">liothyronine</a> exists to address. NDT is simpler and less adjustable; separate hormones are more work and fully titratable.</p>
     <p>The T3 fraction also carries T3&rsquo;s measurement problem. It has a day-long half-life against thyroxine&rsquo;s week, so the level moves across the day, and a free T3 drawn without a recorded interval since the dose is hard to place. The <a href="/markers/thyroid-panel/">thyroid panel page</a> covers what each value means.</p>
 
-    <h2>The approval question</h2>
+    <h2 id="the-approval-question" data-toc>The approval question</h2>
     <p><span class="ev ev-est">Established clinical use</span> Desiccated thyroid products are not FDA-approved drugs. They predate the 1938 legislation that created the modern approval pathway and have been marketed ever since under enforcement discretion rather than through an application. No manufacturer has taken one through approval, and the agency has periodically said so.</p>
     <p>That matters more than a regulatory footnote usually does, because approval is what forces a manufacturer to demonstrate potency, purity and bioequivalence to a regulator before a product reaches a pharmacy. Nobody has done that for these. Unapproved is not the same as unavailable, though &mdash; these are ordinary prescription drugs dispensed by ordinary pharmacies, which is why the distinction gets lost.</p>
     <p>The practical consequence is the one the app&rsquo;s drawbacks list already names: potency consistency between batches and between brands is a real historical problem for these products, and there have been recalls over it. Switching brand or batch is a reason to recheck rather than assume equivalence &mdash; more so than with levothyroxine, where the same caution applies for a narrower reason.</p>
 
-    <h2>Reading the panel</h2>
+    <h2 id="reading-the-panel" data-toc>Reading the panel</h2>
     <p><span class="ev ev-off">Off-label or community practice</span> TSH suppresses on adequate NDT, as it does on any preparation containing T3, and that is expected rather than a finding. It also means the marker that titrates levothyroxine stops being the one to steer by, which is what the app&rsquo;s own note says &mdash; guide by free T3 rather than TSH.</p>
     <p>The argument about whether people do better on NDT than on levothyroxine is the same argument the T3 page covers, with the same unsettled evidence: randomised trials of combination therapy have mostly not shown consistent benefit on measured outcomes, and some blinded preference work has found patients choosing the T3-containing option. Neither finding closes it, and anyone presenting it as closed in either direction is overstating.</p>
     <p><span class="ev ev-est">Established clinical use</span> The risk that accrues quietly is the same too: sustained excess thyroid hormone reduces bone mineral density and raises atrial fibrillation incidence, neither of which announces itself. That is why resting heart rate sits on the app&rsquo;s monitoring list beside the hormones, and why this is a prescribing decision rather than a self-titration. Anything on the drawbacks list below belongs with the clinician who prescribes.</p>
 
-    <h2>The dosing rows the app records</h2>
+    <h2 id="the-dosing-rows-the-app-records" data-toc>The dosing rows the app records</h2>
 
     <p><span class="ev ev-off">Off-label or community practice</span> Reproduced from the app&rsquo;s reference so you can
       see what it holds, not as a recommendation. Which row applies to a particular person, if
@@ -492,7 +517,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </table>
     </div>
 
-    <h2>What the app monitors alongside it</h2>
+    <h2 id="what-the-app-monitors-alongside-it" data-toc>What the app monitors alongside it</h2>
 
     <p>The panel below is the app&rsquo;s own monitoring note for Natural Desiccated Thyroid,
       verbatim. The analytes in it that have a page here are linked; those pages cover what each one measures, which assay produced it and how to read a trend.</p>
@@ -508,7 +533,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <li><a href="/markers/thyroid-panel/">Thyroid panel</a></li>
     </ul>
 
-    <h2>Drawbacks and risks the app records</h2>
+    <h2 id="drawbacks-and-risks-the-app-records" data-toc>Drawbacks and risks the app records</h2>
 
     <p>From the app&rsquo;s own entry, and the potency-variation item is the one with a real history behind it rather than a theoretical one.</p>
 
@@ -528,7 +553,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       weigh it against your history, your other medications and your bloodwork.</p>
     </div>
 
-    <h2>Interaction rules that name Natural Desiccated Thyroid</h2>
+    <h2 id="interaction-rules-that-name-natural-desiccated-thyroid" data-toc>Interaction rules that name Natural Desiccated Thyroid</h2>
 
     <p>From the app&rsquo;s interaction data, filtered so no rule naming a compound this
       site does not publish appears. Not exhaustive, and not a safety clearance: a combination
@@ -544,7 +569,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </div>
     </div>
 
-    <h2>Questions people actually ask</h2>
+    <h2 id="questions-people-actually-ask" data-toc>Questions people actually ask</h2>
 
     <h3>Is NDT FDA approved?</h3>
     <p>No. These products predate the 1938 approval pathway and are marketed under enforcement
@@ -565,7 +590,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
          in a fixed ratio, which is simpler but not adjustable — where separate T4 and T3 are more work
          and fully titratable. Which suits a person is a prescribing conversation.</p>
 
-    <h2>Where the load-bearing numbers come from</h2>
+    <h2 id="where-the-load-bearing-numbers-come-from" data-toc>Where the load-bearing numbers come from</h2>
 
     <p>Named rather than linked. Publisher URLs move, and a citation that resolves to a
       404 two years from now is worse than one you can search for by name &mdash; every entry
@@ -586,6 +611,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <a href="/app?utm_source=tools&amp;utm_medium=web&amp;utm_campaign=compound-natural-desiccated-thyroid"
          id="tl-cta" data-campaign="compound-natural-desiccated-thyroid">Save this dose to your log</a>
     </div><!--/tl:c-->
+</div><aside class="ref-side" aria-label="On this page and related"><div class="shared"><nav class="ref-box ref-toc" aria-label="On this page"><p class="ref-label">On this page</p><ul><li><a href="#a-fixed-ratio-you-do-not-control">A fixed ratio you do not control</a></li><li><a href="#the-approval-question">The approval question</a></li><li><a href="#reading-the-panel">Reading the panel</a></li><li><a href="#the-dosing-rows-the-app-records">The dosing rows the app records</a></li><li><a href="#what-the-app-monitors-alongside-it">What the app monitors alongside it</a></li><li><a href="#drawbacks-and-risks-the-app-records">Drawbacks and risks the app records</a></li><li><a href="#interaction-rules-that-name-natural-desiccated-thyroid">Interaction rules that name Natural Desiccated Thyroid</a></li><li><a href="#questions-people-actually-ask">Questions people actually ask</a></li><li><a href="#where-the-load-bearing-numbers-come-from">Where the load-bearing numbers come from</a></li></ul></nav><div class="ref-box ref-track"><p class="ref-track-h">Track it in TherapyLog</p><p>Log doses and sites, see the estimated level, and check it against your stack.</p><a class="ref-btn" href="/app">Open the app</a></div><div class="ref-related"><p class="ref-label">Related tools</p><ul><li><a href="/tools/stack-checker/">Combination checker</a></li></ul></div></div></aside></div>
     <div class="byline">
       <p><strong>Built by Joel Gonzales, founder of TherapyLog.</strong> Not a clinician.
       Last reviewed 8 September 2026. The calculator on this page runs the same code as the app;

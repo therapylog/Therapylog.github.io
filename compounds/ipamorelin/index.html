@@ -425,6 +425,30 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
 /* The share card (?og=1) in the one face. */
 .og h2{font-family:var(--font-ui);font-weight:500;font-size:58px;letter-spacing:-0.03em;line-height:1.08}
 .og-kicker{font-weight:500;letter-spacing:0.08em}
+
+/* W3: an article page's column and its sidebar. Below 960 the sidebar goes:
+   the page's own call to open the app stays in the article. */
+main.wrap>.ref-grid{max-width:none;display:grid;grid-template-columns:minmax(0,720px) minmax(260px,300px);gap:56px;align-items:start}
+.ref-main{min-width:0}
+.ref-main>*{max-width:720px}
+.ref-side{position:sticky;top:24px;display:flex;flex-direction:column;gap:14px;font-size:14.5px;line-height:1.5}
+.ref-side .shared{display:flex;flex-direction:column;gap:14px}
+.ref-box{padding:16px 18px;border-radius:var(--radius-lg);background:var(--color-surface);border:1px solid var(--color-divider)}
+.ref-label{font-size:13px;font-weight:500;color:var(--color-accent-300);margin:0 0 8px}
+.ref-toc ul,.ref-related ul{list-style:none;margin:0;padding:0}
+.ref-toc li{margin:0}
+.ref-toc a{display:block;padding:6px 0;color:var(--color-text);text-decoration:none;font-size:14px;line-height:1.4}
+.ref-toc a:hover{color:var(--color-accent)}
+.ref-track{border-color:color-mix(in srgb,var(--color-accent) 40%,transparent)}
+.ref-track-h{font-size:17px;font-weight:500;color:var(--color-text);margin:0 0 6px}
+.ref-track p{font-size:14px;color:var(--text2);margin:0 0 14px}
+.ref-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-accent);color:var(--color-accent);font-weight:500;text-decoration:none}
+.ref-btn:hover{background:color-mix(in srgb,var(--color-accent) 12%,transparent);text-decoration:none}
+.ref-related{padding:2px 4px}
+.ref-related a{display:block;padding:5px 0;color:var(--color-text);text-decoration:none}
+.ref-related a:hover{color:var(--color-accent)}
+h2[data-toc]{scroll-margin-top:16px}
+@media (max-width:960px){main.wrap>.ref-grid{display:block}.ref-side{display:none}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script></head>
 <body>
@@ -441,6 +465,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
   </div></header>
   <main class="wrap">
     <div class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/compounds/">Compounds</a> &rsaquo; Ipamorelin</div>
+<div class="ref-grid"><div class="ref-main">
 <!--tl:c-->    <h1>Ipamorelin: a ghrelin receptor agonist selected for what it does not do</h1>
 
     <p class="lede">A five-amino-acid peptide developed to release growth hormone without the cortisol and prolactin rise that earlier compounds in its class produced. The selectivity is the reason it displaced them, and it is also the clearest thing anyone can say about it.</p>
@@ -476,16 +501,16 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </dl>
     </div>
 
-    <h2>Two receptors, one growth hormone pulse</h2>
+    <h2 id="two-receptors-one-growth-hormone-pulse" data-toc>Two receptors, one growth hormone pulse</h2>
     <p>Growth hormone release is governed by two opposing hypothalamic signals: GHRH, which stimulates it, and somatostatin, which suppresses it. Ghrelin &mdash; the stomach hormone associated with hunger &mdash; acts at a third site, the growth hormone secretagogue receptor, where it both stimulates release and reduces somatostatin tone. Ipamorelin is a synthetic agonist at that receptor. It is not a GHRH analogue and does not work the same way one does.</p>
     <p>That is the pharmacological basis for pairing it with a GHRH analogue such as modified GRF(1-29). Two different receptors, two complementary actions on the same pulse: the release signal is raised while the brake is eased. The combined effect on a GH pulse is reported as greater than either produces alone, and that finding comes from human physiology studies of the mechanism rather than from trials of the specific products people use.</p>
 
-    <h2>What &quot;selective&quot; actually refers to</h2>
+    <h2 id="what-selective-actually-refers-to" data-toc>What &quot;selective&quot; actually refers to</h2>
     <p>The earlier compounds in this class &mdash; GHRP-6, GHRP-2, hexarelin &mdash; release growth hormone effectively and also raise cortisol and prolactin to varying degrees, because the receptor's signalling is not confined to the GH axis. <span class="ev ev-est">Established clinical use</span> Ipamorelin was characterised as producing GH release with minimal effect on ACTH, cortisol and prolactin at effective amounts, and that separation is the property it was selected for and the reason it is preferred.</p>
     <p>Selectivity is dose-dependent rather than absolute, and the appetite effect is not eliminated. Stimulating a ghrelin receptor does what stimulating a ghrelin receptor does; the app's own drawbacks list notes mild hunger stimulation, and that is a predictable consequence of the mechanism rather than a surprise. It is markedly less pronounced than with an orally active agonist that occupies the receptor continuously.</p>
     <p><span class="ev ev-theo">Animal-only or theoretical</span> What is not established is anything downstream. Ipamorelin was developed by a pharmaceutical company and taken into human study before being discontinued; there is no approval and no controlled trial supporting the uses it is put to now. The GH pulse is real and measurable. Whether repeatedly amplifying pulses in a person with a normal axis changes body composition, recovery or sleep in a way that matters is not something the literature answers.</p>
 
-    <h2>Timing, monitoring and what the numbers mean</h2>
+    <h2 id="timing-monitoring-and-what-the-numbers-mean" data-toc>Timing, monitoring and what the numbers mean</h2>
     <p>The app models a two-hour half-life, which is long enough to cover a pulse and short enough that the compound is gone well before morning. Administration is described in the fasted state, usually before sleep, because insulin and glucose blunt GH release and the largest natural pulse occurs in slow-wave sleep. Those constraints come from the physiology of the axis rather than from this peptide.</p>
     <p>IGF-1 is the marker on the app's panel and the only practical way to see whether anything happened, since a serum growth hormone drawn at an arbitrary time reports mostly where in a pulse the needle went. IGF-1 integrates exposure over a longer window &mdash; the <a href="/markers/igf-1/">IGF-1 page</a> covers why the reference range is age-dependent and what a change in it does and does not mean. Fasting glucose sits beside it because raising growth hormone reduces insulin sensitivity.</p>
     <p>There is no approved product, so identity, purity and concentration rest entirely with whoever made the vial, and no vendor or testing service is named anywhere on this site. Anything experienced while using it &mdash; and a rising fasting glucose in particular &mdash; belongs with a clinician who has the whole picture.</p>
@@ -494,7 +519,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       peak-to-trough figures have a page of their own: <a href="/tools/half-life/ipamorelin/">Ipamorelin
       half-life and steady state</a>.</p>
 
-    <h2>The dosing rows the app records</h2>
+    <h2 id="the-dosing-rows-the-app-records" data-toc>The dosing rows the app records</h2>
 
     <p><span class="ev ev-off">Off-label or community practice</span> Reproduced from the app&rsquo;s reference so you can
       see what it holds, not as a recommendation. Which row applies to a particular person, if
@@ -512,7 +537,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </table>
     </div>
 
-    <h2>What the app monitors alongside it</h2>
+    <h2 id="what-the-app-monitors-alongside-it" data-toc>What the app monitors alongside it</h2>
 
     <p>The panel below is the app&rsquo;s own monitoring note for Ipamorelin,
       verbatim. The analytes in it that have a page here are linked; those pages cover what each one measures, which assay produced it and how to read a trend.</p>
@@ -528,7 +553,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <li><a href="/markers/hba1c-and-fasting-glucose/">HbA1c and fasting glucose</a></li>
     </ul>
 
-    <h2>Drawbacks and risks the app records</h2>
+    <h2 id="drawbacks-and-risks-the-app-records" data-toc>Drawbacks and risks the app records</h2>
 
     <p>From the app's own entry. The hunger item is mechanism rather than side effect, and the monitoring items are the ones that show up on paper rather than in how someone feels.</p>
 
@@ -547,7 +572,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       weigh it against your history, your other medications and your bloodwork.</p>
     </div>
 
-    <h2>Interaction rules that name Ipamorelin</h2>
+    <h2 id="interaction-rules-that-name-ipamorelin" data-toc>Interaction rules that name Ipamorelin</h2>
 
     <p>From the app&rsquo;s interaction data, filtered so no rule naming a compound this
       site does not publish appears. Not exhaustive, and not a safety clearance: a combination
@@ -569,7 +594,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </div>
     </div>
 
-    <h2>Questions people actually ask</h2>
+    <h2 id="questions-people-actually-ask" data-toc>Questions people actually ask</h2>
 
     <h3>How is it different from MK-677?</h3>
     <p>Both act at the ghrelin receptor. Ipamorelin is an injected peptide with a two-hour
@@ -592,7 +617,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
          pulse it triggers and the IGF-1 response that follows outlast it considerably. The
          <a href="/tools/half-life/ipamorelin/">half-life page</a> has the curve.</p>
 
-    <h2>Where the load-bearing numbers come from</h2>
+    <h2 id="where-the-load-bearing-numbers-come-from" data-toc>Where the load-bearing numbers come from</h2>
 
     <p>Named rather than linked. Publisher URLs move, and a citation that resolves to a
       404 two years from now is worse than one you can search for by name &mdash; every entry
@@ -613,6 +638,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <a href="/app?utm_source=tools&amp;utm_medium=web&amp;utm_campaign=compound-ipamorelin"
          id="tl-cta" data-campaign="compound-ipamorelin">Save this dose to your log</a>
     </div><!--/tl:c-->
+</div><aside class="ref-side" aria-label="On this page and related"><div class="shared"><nav class="ref-box ref-toc" aria-label="On this page"><p class="ref-label">On this page</p><ul><li><a href="#two-receptors-one-growth-hormone-pulse">Two receptors, one growth hormone pulse</a></li><li><a href="#what-selective-actually-refers-to">What &quot;selective&quot; actually refers to</a></li><li><a href="#timing-monitoring-and-what-the-numbers-mean">Timing, monitoring and what the numbers mean</a></li><li><a href="#the-dosing-rows-the-app-records">The dosing rows the app records</a></li><li><a href="#what-the-app-monitors-alongside-it">What the app monitors alongside it</a></li><li><a href="#drawbacks-and-risks-the-app-records">Drawbacks and risks the app records</a></li><li><a href="#interaction-rules-that-name-ipamorelin">Interaction rules that name Ipamorelin</a></li><li><a href="#questions-people-actually-ask">Questions people actually ask</a></li><li><a href="#where-the-load-bearing-numbers-come-from">Where the load-bearing numbers come from</a></li></ul></nav><div class="ref-box ref-track"><p class="ref-track-h">Track it in TherapyLog</p><p>Log doses and sites, see the estimated level, and check it against your stack.</p><a class="ref-btn" href="/app">Open the app</a></div><div class="ref-related"><p class="ref-label">Related tools</p><ul><li><a href="/tools/half-life/ipamorelin/">Ipamorelin half-life and steady state</a></li><li><a href="/tools/stack-checker/">Combination checker</a></li></ul></div></div></aside></div>
     <div class="byline">
       <p><strong>Built by Joel Gonzales, founder of TherapyLog.</strong> Not a clinician.
       Last reviewed 8 September 2026. The calculator on this page runs the same code as the app;

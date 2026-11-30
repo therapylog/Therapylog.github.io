@@ -425,6 +425,30 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
 /* The share card (?og=1) in the one face. */
 .og h2{font-family:var(--font-ui);font-weight:500;font-size:58px;letter-spacing:-0.03em;line-height:1.08}
 .og-kicker{font-weight:500;letter-spacing:0.08em}
+
+/* W3: an article page's column and its sidebar. Below 960 the sidebar goes:
+   the page's own call to open the app stays in the article. */
+main.wrap>.ref-grid{max-width:none;display:grid;grid-template-columns:minmax(0,720px) minmax(260px,300px);gap:56px;align-items:start}
+.ref-main{min-width:0}
+.ref-main>*{max-width:720px}
+.ref-side{position:sticky;top:24px;display:flex;flex-direction:column;gap:14px;font-size:14.5px;line-height:1.5}
+.ref-side .shared{display:flex;flex-direction:column;gap:14px}
+.ref-box{padding:16px 18px;border-radius:var(--radius-lg);background:var(--color-surface);border:1px solid var(--color-divider)}
+.ref-label{font-size:13px;font-weight:500;color:var(--color-accent-300);margin:0 0 8px}
+.ref-toc ul,.ref-related ul{list-style:none;margin:0;padding:0}
+.ref-toc li{margin:0}
+.ref-toc a{display:block;padding:6px 0;color:var(--color-text);text-decoration:none;font-size:14px;line-height:1.4}
+.ref-toc a:hover{color:var(--color-accent)}
+.ref-track{border-color:color-mix(in srgb,var(--color-accent) 40%,transparent)}
+.ref-track-h{font-size:17px;font-weight:500;color:var(--color-text);margin:0 0 6px}
+.ref-track p{font-size:14px;color:var(--text2);margin:0 0 14px}
+.ref-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-accent);color:var(--color-accent);font-weight:500;text-decoration:none}
+.ref-btn:hover{background:color-mix(in srgb,var(--color-accent) 12%,transparent);text-decoration:none}
+.ref-related{padding:2px 4px}
+.ref-related a{display:block;padding:5px 0;color:var(--color-text);text-decoration:none}
+.ref-related a:hover{color:var(--color-accent)}
+h2[data-toc]{scroll-margin-top:16px}
+@media (max-width:960px){main.wrap>.ref-grid{display:block}.ref-side{display:none}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script></head>
 <body>
@@ -441,40 +465,41 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
   </div></header>
   <main class="wrap">
     <div class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/markers/">Lab markers</a> &rsaquo; Lipoprotein(a)</div>
+<div class="ref-grid"><div class="ref-main">
 <!--tl:c-->    <h1>Lipoprotein(a): nmol/L, mg/dL, and why the two do not convert</h1>
 
     <p class="lede">Lp(a) is the only marker in TherapyLog that the app flatly refuses to convert. That refusal is not fussiness: mg/dL and nmol/L measure two different physical things, and the factor that translates one into the other is different in you than it is in the person standing next to you.</p>
 
     <div class="updated">Last reviewed: 8 September 2026</div>
 
-    <h2>The one result this app will not convert</h2>
+    <h2 id="the-one-result-this-app-will-not-convert" data-toc>The one result this app will not convert</h2>
     <p>Lipoprotein(a) is an LDL particle with a second protein bolted on. Apolipoprotein B-100 sits inside it exactly as it does in ordinary LDL, and a molecule of apolipoprotein(a) — apo(a) — is joined to that by a disulphide bond. Labs report the result in one of two units. Milligrams per decilitre is a <strong>mass</strong>: how much lipoprotein(a) material is in the sample. Nanomoles per litre is a <strong>count</strong>: how many apo(a) molecules, and so how many Lp(a) particles, are in it. Those are different quantities, not two scales for the same quantity.</p>
     <p><span class="ev ev-est">Established clinical use</span> Turning one into the other requires knowing what a single particle weighs, and that weight is not the same in everyone. The apo(a) protein contains a segment called kringle IV type 2 which is present as a variable number of identical copies — one to more than forty per allele — so apo(a) exists in over forty sizes across the population, and a large-isoform particle is simply heavier than a small-isoform one. The European Atherosclerosis Society's 2022 consensus statement therefore declines to endorse any fixed conversion factor and asks that results be reported in molar units wherever the assay allows it.<sup class="cite"><a href="#src-1">1</a></sup> When molar and mass results were measured head to head in 1,635 samples across five commercial assays, the ratio between them was not a constant: it ran from roughly 1.8 in samples below 75 nmol/L to roughly 3.6 in the highest samples, and varied by method as well as by isoform size.<sup class="cite"><a href="#src-2">2</a></sup></p>
     <p>That is the entire argument for the refusal. Every "multiply by 2.5" table online applies a population average to an individual, and the error is not random noise — it is systematically largest at the top of the range, where decisions actually get made, because high Lp(a) travels with small apo(a) isoforms. Run it in the direction people actually do. A mass result of 45 mg/dL, multiplied by the usual 2.5, reads 113 nmol/L — inside the grey zone and comfortably below the 125 nmol/L line. But at the ratios genuinely observed near and above that line, the same sample can be anywhere from about 85 to 126 nmol/L depending on the assay pair and the isoform, and the top of that spread is over the threshold rather than under it. The conversion did not tell you where you stand; it told you where an average person with your mass result would stand. So TherapyLog’s Lp(a) field is nmol/L only. Hand its converter an mg/dL value and it answers <em>no valid conversion</em> and declines to store a number, rather than approximating one. That is deliberate: two results in different units are two facts, and they are not a trend.</p>
 
-    <h2>The assay is part of the result</h2>
+    <h2 id="the-assay-is-part-of-the-result" data-toc>The assay is part of the result</h2>
     <p>Ask which assay produced the number. Mass assays measure the whole particle and report mg/dL. Molar assays are calibrated to count apo(a) and report nmol/L. Nearly all routine assays are immunoassays, and nearly all of them use polyclonal antibodies raised against apo(a) — which means part of the antibody population binds the repeated kringle IV epitopes, the very feature that differs in number between people.</p>
     <p><span class="ev ev-est">Established clinical use</span> This is a measurement problem, not a theoretical one. Work published in Clinical Chemistry in 1995 built three ELISAs differing only in the detecting antibody, calibrated them against a single serum containing apo(a) with 21 kringle 4 domains, and ran them across 723 people typed for apo(a) size. Assays whose antibody bound the repeated domain read high in carriers of large isoforms and low in carriers of small ones.<sup class="cite"><a href="#src-3">3</a></sup> Since small isoforms are the ones found in people with high Lp(a), a size-sensitive assay is least reliable in precisely the group whose result matters most.</p>
     <p>The fix is to measure something that does not repeat. An IFCC-endorsed reference measurement procedure quantifies apo(a) by mass spectrometry using proteotypic peptides drawn from the kringle 5, kringle 9 and protease domains — regions present once per molecule — with calibrators traceable to the former WHO/IFCC reference material SRM 2B, which makes it independent of the size polymorphism.<sup class="cite"><a href="#src-4">4</a></sup> Almost no routine lab runs it, but it is what molar assays are increasingly standardised against. The practical version for you is short. Record the assay and the lab beside the number, and treat a result from a different lab as a different measurement rather than a change in you. A printout that says nmol/L has not, by itself, told you the assay was calibrated in molar units; the consensus asks labs to report in the units their assay was actually calibrated in.<sup class="cite"><a href="#src-1">1</a></sup></p>
 
-    <h2>Why one number is worth having at all</h2>
+    <h2 id="why-one-number-is-worth-having-at-all" data-toc>Why one number is worth having at all</h2>
     <p><span class="ev ev-est">Established clinical use</span> Lp(a) concentration is among the most strongly inherited quantitative traits in humans. Something close to 90% of its variance is controlled at the LPA locus, and the kringle IV type 2 copy number alone accounts for roughly 40 to 70% of it, with larger isoforms tracking lower concentrations.<sup class="cite"><a href="#src-5">5</a></sup> Adult levels are reached early and are broadly stable for the rest of adult life. Nothing you eat, lift or inject was ever going to be the main determinant of this one.</p>
     <p>The reason to know it is that the association with cardiovascular disease looks causal rather than incidental. Because apo(a) size variants are allocated at conception and independently of how anyone lives, they function as a natural randomisation. In three Copenhagen cohorts, genetically raised Lp(a) carried a hazard ratio of about 1.22 for myocardial infarction per doubling of Lp(a) on instrumental-variable analysis, closely matching the observational estimate — which is the signature of a causal exposure rather than a bystander marker.<sup class="cite"><a href="#src-6">6</a></sup> That is also why Lp(a) sits outside the panels the app tracks for any compound: it is not something a protocol moves, so nothing in the app monitors it.</p>
     <p>Guidelines have followed the genetics. The National Lipid Association's 2024 focused update asks for Lp(a) to be measured at least once in all adults and treats the result as a continuum, with below 75 nmol/L low risk, 75 to 125 nmol/L an intermediate grey zone, and 125 nmol/L or above high.<sup class="cite"><a href="#src-7">7</a></sup> TherapyLog's generic 0–75 nmol/L range is a fallback for reports that carry no range of their own. <strong>Your own lab's stated range wins</strong>, because it belongs to the assay that produced your number. There is no optimal band for Lp(a) and this page will not invent one — a result of 80 nmol/L is not a finding, it is a reason to look harder at everything else.</p>
 
-    <h2>Does TRT or a GLP-1 move it?</h2>
+    <h2 id="does-trt-or-a-glp-1-move-it" data-toc>Does TRT or a GLP-1 move it?</h2>
     <p><span class="ev ev-off">Off-label or community practice</span> Testosterone does move Lp(a), and this is the part the general Lp(a) pages leave out. In a study in normal men published in the American Journal of Cardiology in 1996, average Lp(a) fell by 37% on testosterone alone and by 28% when an aromatase inhibitor was given alongside it, which the authors read as an androgenic effect rather than one mediated by conversion to oestradiol.<sup class="cite"><a href="#src-8">8</a></sup> The studies are small, short and decades old, they used a surrogate endpoint, and no trial has asked whether lowering Lp(a) with an androgen lowers anybody's risk of anything. Lowering Lp(a) is not an indication for testosterone and should not be treated as one. What it does mean is concrete: <em>if you were already on TRT when your first Lp(a) was drawn, that number may not be your untreated baseline</em>, and a fall after starting therapy is not evidence your arteries are safer.</p>
     <p><span class="ev ev-theo">Animal-only or theoretical</span> GLP-1 receptor agonists are a different case, mostly because there is not yet a case. I could not find published Lp(a) data from the large semaglutide or tirzepatide outcome trials. The nearest human evidence points the wrong way: across four cohorts of people with and without type 2 diabetes, three to four months of energy-restricted dieting improved almost every conventional risk factor while Lp(a) rose, by about 15 nmol/L on average, with the rise correlating with the amount of weight lost.<sup class="cite"><a href="#src-9">9</a></sup> Extrapolating from diet-induced weight loss to drug-induced weight loss is exactly that, an extrapolation, but it is the only direction the data currently point. Expecting a GLP-1 to fix an Lp(a) result is not supported by anything published.</p>
     <p>Statins deserve a paragraph because the community is confident about something the literature is not. A 2020 analysis in the European Heart Journal pooled six randomised trials, 5,256 patients, and found statin therapy raised Lp(a) by around 11% relative to placebo, with supporting cell work showing increased apo(a) production.<sup class="cite"><a href="#src-10">10</a></sup> A network meta-analysis of 39 randomised trials and 24,448 patients, published two years later, found no clinically important difference between any statin and placebo.<sup class="cite"><a href="#src-11">11</a></sup> Both are real analyses and they disagree. What they agree on is the point that matters here: statins do not lower Lp(a), so an Lp(a) problem is not one that LDL therapy has quietly solved for you already.</p>
 
-    <h2>What to do with a number you cannot change</h2>
+    <h2 id="what-to-do-with-a-number-you-cannot-change" data-toc>What to do with a number you cannot change</h2>
     <p>Log it once, properly. The unit exactly as printed, the assay if the report names it, the lab, the date. Do not convert it, do not average it against a result in the other unit, and do not read a trend across units — the app will not draw one for you, and that is the point.</p>
     <p>The measure-once advice is guideline consensus, and it is being questioned. A 2025 study of 1,263 patients with two Lp(a) measurements taken at least a year apart found a median intra-individual change of 16.7%, with 44% shifting by 20% or more and 14% by 50% or more, and its authors argue the measure-once recommendation should be revised.<sup class="cite"><a href="#src-12">12</a></sup> Read that as a caution about precision rather than a licence to trend. A repeat that differs by a fifth is telling you about assay and biological variation, not about something you did last quarter.</p>
     <p><span class="ev ev-theo">Animal-only or theoretical</span> There is at present no approved drug whose purpose is to lower Lp(a), and no completed outcome trial showing that lowering it prevents events. Pelacarsen, an antisense oligonucleotide directed at apo(a), is being tested for exactly that question in a phase 3 trial of 8,323 people with established cardiovascular disease and elevated Lp(a), running monthly injections against placebo over roughly six years, with a primary endpoint of cardiovascular death, non-fatal myocardial infarction, non-fatal stroke or urgent coronary revascularisation.<sup class="cite"><a href="#src-13">13</a></sup> At the time of writing, follow-up has finished and no outcome result has been published. Until one is, the case for lowering Lp(a) rests on genetics — a strong argument, and not a proven one.</p>
     <p>None of this is a reason to do anything on your own. A high Lp(a) is a reason to look harder at every risk factor you <em>can</em> move, and to do that with the clinician who manages your care rather than against a threshold read off a web page.</p>
     <p>So the honest use of a high Lp(a) is as a multiplier on the things you can actually change: apoB and LDL cholesterol, blood pressure, smoking, and — if you are on testosterone — the haematocrit and blood pressure effects that come with it. Every one of those alters what someone might prescribe, and none of them is a decision to make from a number on a screen, least of all one whose meaning depends on which machine measured it. Take the printed report, with its unit, its range and its assay named, to the clinician who prescribes for you, and let the number change that conversation rather than your protocol.</p>
 
-    <h2>What the app records for this marker</h2>
+    <h2 id="what-the-app-records-for-this-marker" data-toc>What the app records for this marker</h2>
 
     <div class="facts">
       <dl>
@@ -504,7 +529,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
     </div>
 
     <div class="shared">
-    <h2>Your lab's range wins</h2>
+    <h2 id="your-lab-s-range-wins" data-toc>Your lab's range wins</h2>
     <p>The reference interval printed on your own report is the one that counts, and it is the
     one TherapyLog flags against when your report carries it. That is not deference for its own
     sake: a reference interval belongs to the assay, the instrument and the population the lab
@@ -518,7 +543,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
     chart.</p>
     </div>
 
-    <h2>Questions people actually ask</h2>
+    <h2 id="questions-people-actually-ask" data-toc>Questions people actually ask</h2>
 
     <h3>Can I convert my Lp(a) from mg/dL to nmol/L?</h3>
     <p>Not reliably, and TherapyLog will not do it for you. mg/dL measures the mass of Lp(a)
@@ -568,7 +593,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
            produced your number. A result in the grey zone is a reason to take your other, modifiable
            risk factors more seriously — a conversation for the clinician who prescribes for you.</p>
 
-    <h2>Sources</h2>
+    <h2 id="sources" data-toc>Sources</h2>
 
     <p>Every claim above that is not a definition is either labelled by evidence tier or
     carries a numbered reference to one of these.</p>
@@ -633,6 +658,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <a href="/app?utm_source=tools&amp;utm_medium=web&amp;utm_campaign=lipoprotein-a"
          id="tl-cta" data-campaign="lipoprotein-a">Log your bloodwork</a>
     </div><!--/tl:c-->
+</div><aside class="ref-side" aria-label="On this page and related"><div class="shared"><nav class="ref-box ref-toc" aria-label="On this page"><p class="ref-label">On this page</p><ul><li><a href="#the-one-result-this-app-will-not-convert">The one result this app will not convert</a></li><li><a href="#the-assay-is-part-of-the-result">The assay is part of the result</a></li><li><a href="#why-one-number-is-worth-having-at-all">Why one number is worth having at all</a></li><li><a href="#does-trt-or-a-glp-1-move-it">Does TRT or a GLP-1 move it?</a></li><li><a href="#what-to-do-with-a-number-you-cannot-change">What to do with a number you cannot change</a></li><li><a href="#what-the-app-records-for-this-marker">What the app records for this marker</a></li><li><a href="#your-lab-s-range-wins">Your lab's range wins</a></li><li><a href="#questions-people-actually-ask">Questions people actually ask</a></li><li><a href="#sources">Sources</a></li></ul></nav><div class="ref-box ref-track"><p class="ref-track-h">Track it in TherapyLog</p><p>Log your panels and see this marker on its reference band, panel after panel.</p><a class="ref-btn" href="/app">Open the app</a></div></div></aside></div>
     <div class="byline">
       <p><strong>Built by Joel Gonzales, founder of TherapyLog.</strong> Not a clinician.
       Last reviewed 8 September 2026. The calculator on this page runs the same code as the app;

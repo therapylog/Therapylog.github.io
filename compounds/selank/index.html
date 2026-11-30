@@ -425,6 +425,30 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
 /* The share card (?og=1) in the one face. */
 .og h2{font-family:var(--font-ui);font-weight:500;font-size:58px;letter-spacing:-0.03em;line-height:1.08}
 .og-kicker{font-weight:500;letter-spacing:0.08em}
+
+/* W3: an article page's column and its sidebar. Below 960 the sidebar goes:
+   the page's own call to open the app stays in the article. */
+main.wrap>.ref-grid{max-width:none;display:grid;grid-template-columns:minmax(0,720px) minmax(260px,300px);gap:56px;align-items:start}
+.ref-main{min-width:0}
+.ref-main>*{max-width:720px}
+.ref-side{position:sticky;top:24px;display:flex;flex-direction:column;gap:14px;font-size:14.5px;line-height:1.5}
+.ref-side .shared{display:flex;flex-direction:column;gap:14px}
+.ref-box{padding:16px 18px;border-radius:var(--radius-lg);background:var(--color-surface);border:1px solid var(--color-divider)}
+.ref-label{font-size:13px;font-weight:500;color:var(--color-accent-300);margin:0 0 8px}
+.ref-toc ul,.ref-related ul{list-style:none;margin:0;padding:0}
+.ref-toc li{margin:0}
+.ref-toc a{display:block;padding:6px 0;color:var(--color-text);text-decoration:none;font-size:14px;line-height:1.4}
+.ref-toc a:hover{color:var(--color-accent)}
+.ref-track{border-color:color-mix(in srgb,var(--color-accent) 40%,transparent)}
+.ref-track-h{font-size:17px;font-weight:500;color:var(--color-text);margin:0 0 6px}
+.ref-track p{font-size:14px;color:var(--text2);margin:0 0 14px}
+.ref-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-accent);color:var(--color-accent);font-weight:500;text-decoration:none}
+.ref-btn:hover{background:color-mix(in srgb,var(--color-accent) 12%,transparent);text-decoration:none}
+.ref-related{padding:2px 4px}
+.ref-related a{display:block;padding:5px 0;color:var(--color-text);text-decoration:none}
+.ref-related a:hover{color:var(--color-accent)}
+h2[data-toc]{scroll-margin-top:16px}
+@media (max-width:960px){main.wrap>.ref-grid{display:block}.ref-side{display:none}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script></head>
 <body>
@@ -441,6 +465,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
   </div></header>
   <main class="wrap">
     <div class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/compounds/">Compounds</a> &rsaquo; Selank</div>
+<div class="ref-grid"><div class="ref-main">
 <!--tl:c-->    <h1>Selank: an anxiolytic peptide that is not a benzodiazepine, on evidence from one country</h1>
 
     <p class="lede">An anxiolytic with a mechanism that is not the usual one, a clinical history in a country whose research rarely gets replicated elsewhere, and the same evidence gap that applies to everything in that category.</p>
@@ -473,21 +498,21 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </dl>
     </div>
 
-    <h2>Derived from an immune peptide, acting on anxiety</h2>
+    <h2 id="derived-from-an-immune-peptide-acting-on-anxiety" data-toc>Derived from an immune peptide, acting on anxiety</h2>
     <p><span class="ev ev-est">Established clinical use</span> Tuftsin is a naturally occurring tetrapeptide fragment of an immunoglobulin, with immune-modulating activity. Selank is a synthetic heptapeptide analogue of it, stabilised with a proline-glycine-proline tail &mdash; the same stabilising trick used on <a href="/compounds/semax/">semax</a>, from the same research programme.</p>
     <p><span class="ev ev-theo">Animal-only or theoretical</span> Its reported mechanism is not the benzodiazepine one. Rather than binding the GABA-A receptor directly, it is described as modulating GABA-A subunit expression and affecting serotonin and dopamine turnover, alongside raising brain-derived neurotrophic factor. The claimed consequence is the profile that makes it interesting: anxiolysis without sedation, without cognitive dulling, and without the tolerance and dependence that define the benzodiazepines.</p>
     <p>That is an appealing profile and it is exactly the kind of claim that needs independent confirmation, because "works like a benzodiazepine without any of the drawbacks" is what every anxiolytic in development has claimed. The app records no half-life for it &mdash; none has been published &mdash; which is why the fact box above has no pharmacokinetic rows.</p>
 
-    <h2>Approved there, unstudied here</h2>
+    <h2 id="approved-there-unstudied-here" data-toc>Approved there, unstudied here</h2>
     <p><span class="ev ev-off">Off-label or community practice</span> Selank is an approved medicine in Russia for anxiety and asthenic conditions, with clinical use behind it. That is more than most compounds in this reference have. What does not exist is a published randomised controlled trial from investigators outside the research tradition that produced it, which is the same limitation that applies to semax, epithalon and the Khavinson peptides.</p>
     <p>The criticism is not that the work is wrong. It is that a finding concentrated in one research lineage is weaker evidence than the same finding from several, and independent replication is what is missing rather than what has failed. A reader outside Russia cannot obtain the approved product in any case, so what is available is research-supply material with identity and purity resting on whoever made it. This site names no vendor or testing service.</p>
 
-    <h2>What people report, and the caution that matters</h2>
+    <h2 id="what-people-report-and-the-caution-that-matters" data-toc>What people report, and the caution that matters</h2>
     <p>Reported effects are subtle rather than dramatic: reduced anxiety without a sedative feel, and some report better verbal fluency and mood. Nasal irritation is the common local effect of the intranasal route. The app records no bloodwork, honestly &mdash; nothing on a routine panel reflects this, so assessment is entirely subjective, which makes it easy to attribute a good fortnight to the peptide.</p>
     <p><span class="ev ev-theo">Animal-only or theoretical</span> The caution worth stating is about what anxiety is. It is a diagnosable condition with treatments that work, and treating it with an unstudied peptide instead of seeking care is the specific harm available here &mdash; more so than with most compounds in this reference, because the symptom itself discourages people from going. Anyone using this alongside psychiatric medication, or instead of seeking help for anxiety that is affecting their life, should be having that conversation with a clinician.</p>
     <p>The <a href="/compounds/semax/">semax page</a> covers the other peptide from the same programme, which is described as stimulating where this one is described as calming. Both carry the same replication gap and the same sourcing problem.</p>
 
-    <h2>The dosing rows the app records</h2>
+    <h2 id="the-dosing-rows-the-app-records" data-toc>The dosing rows the app records</h2>
 
     <p><span class="ev ev-off">Off-label or community practice</span> Reproduced from the app&rsquo;s reference so you can
       see what it holds, not as a recommendation. Which row applies to a particular person, if
@@ -507,7 +532,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </table>
     </div>
 
-    <h2>What the app monitors alongside it</h2>
+    <h2 id="what-the-app-monitors-alongside-it" data-toc>What the app monitors alongside it</h2>
 
     <p>The panel below is the app&rsquo;s own monitoring note for Selank,
       verbatim. None of the analytes it names has a page here yet.</p>
@@ -518,7 +543,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </dl>
     </div>
 
-    <h2>Drawbacks and risks the app records</h2>
+    <h2 id="drawbacks-and-risks-the-app-records" data-toc>Drawbacks and risks the app records</h2>
 
     <p>From the app&rsquo;s own entry. The limited-Western-data item and the source-quality item are the two that actually constrain what can be said here.</p>
 
@@ -542,7 +567,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       weigh it against your history, your other medications and your bloodwork.</p>
     </div>
 
-    <h2>Questions people actually ask</h2>
+    <h2 id="questions-people-actually-ask" data-toc>Questions people actually ask</h2>
 
     <h3>Is it like a benzodiazepine?</h3>
     <p>Not mechanistically. It is described as modulating GABA-A subunit expression rather than binding
@@ -559,7 +584,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
     <p>No, and that is the one thing on this page worth being direct about. Anxiety has treatments with
          evidence behind them, and substituting an unstudied peptide is the specific risk here.</p>
 
-    <h2>Where the load-bearing numbers come from</h2>
+    <h2 id="where-the-load-bearing-numbers-come-from" data-toc>Where the load-bearing numbers come from</h2>
 
     <p>Named rather than linked. Publisher URLs move, and a citation that resolves to a
       404 two years from now is worse than one you can search for by name &mdash; every entry
@@ -580,6 +605,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <a href="/app?utm_source=tools&amp;utm_medium=web&amp;utm_campaign=compound-selank"
          id="tl-cta" data-campaign="compound-selank">Save this dose to your log</a>
     </div><!--/tl:c-->
+</div><aside class="ref-side" aria-label="On this page and related"><div class="shared"><nav class="ref-box ref-toc" aria-label="On this page"><p class="ref-label">On this page</p><ul><li><a href="#derived-from-an-immune-peptide-acting-on-anxiety">Derived from an immune peptide, acting on anxiety</a></li><li><a href="#approved-there-unstudied-here">Approved there, unstudied here</a></li><li><a href="#what-people-report-and-the-caution-that-matters">What people report, and the caution that matters</a></li><li><a href="#the-dosing-rows-the-app-records">The dosing rows the app records</a></li><li><a href="#what-the-app-monitors-alongside-it">What the app monitors alongside it</a></li><li><a href="#drawbacks-and-risks-the-app-records">Drawbacks and risks the app records</a></li><li><a href="#questions-people-actually-ask">Questions people actually ask</a></li><li><a href="#where-the-load-bearing-numbers-come-from">Where the load-bearing numbers come from</a></li></ul></nav><div class="ref-box ref-track"><p class="ref-track-h">Track it in TherapyLog</p><p>Log doses and sites, see the estimated level, and check it against your stack.</p><a class="ref-btn" href="/app">Open the app</a></div></div></aside></div>
     <div class="byline">
       <p><strong>Built by Joel Gonzales, founder of TherapyLog.</strong> Not a clinician.
       Last reviewed 8 September 2026. The calculator on this page runs the same code as the app;

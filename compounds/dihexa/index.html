@@ -425,6 +425,30 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
 /* The share card (?og=1) in the one face. */
 .og h2{font-family:var(--font-ui);font-weight:500;font-size:58px;letter-spacing:-0.03em;line-height:1.08}
 .og-kicker{font-weight:500;letter-spacing:0.08em}
+
+/* W3: an article page's column and its sidebar. Below 960 the sidebar goes:
+   the page's own call to open the app stays in the article. */
+main.wrap>.ref-grid{max-width:none;display:grid;grid-template-columns:minmax(0,720px) minmax(260px,300px);gap:56px;align-items:start}
+.ref-main{min-width:0}
+.ref-main>*{max-width:720px}
+.ref-side{position:sticky;top:24px;display:flex;flex-direction:column;gap:14px;font-size:14.5px;line-height:1.5}
+.ref-side .shared{display:flex;flex-direction:column;gap:14px}
+.ref-box{padding:16px 18px;border-radius:var(--radius-lg);background:var(--color-surface);border:1px solid var(--color-divider)}
+.ref-label{font-size:13px;font-weight:500;color:var(--color-accent-300);margin:0 0 8px}
+.ref-toc ul,.ref-related ul{list-style:none;margin:0;padding:0}
+.ref-toc li{margin:0}
+.ref-toc a{display:block;padding:6px 0;color:var(--color-text);text-decoration:none;font-size:14px;line-height:1.4}
+.ref-toc a:hover{color:var(--color-accent)}
+.ref-track{border-color:color-mix(in srgb,var(--color-accent) 40%,transparent)}
+.ref-track-h{font-size:17px;font-weight:500;color:var(--color-text);margin:0 0 6px}
+.ref-track p{font-size:14px;color:var(--text2);margin:0 0 14px}
+.ref-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-accent);color:var(--color-accent);font-weight:500;text-decoration:none}
+.ref-btn:hover{background:color-mix(in srgb,var(--color-accent) 12%,transparent);text-decoration:none}
+.ref-related{padding:2px 4px}
+.ref-related a{display:block;padding:5px 0;color:var(--color-text);text-decoration:none}
+.ref-related a:hover{color:var(--color-accent)}
+h2[data-toc]{scroll-margin-top:16px}
+@media (max-width:960px){main.wrap>.ref-grid{display:block}.ref-side{display:none}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script></head>
 <body>
@@ -441,6 +465,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
   </div></header>
   <main class="wrap">
     <div class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/compounds/">Compounds</a> &rsaquo; Dihexa</div>
+<div class="ref-grid"><div class="ref-main">
 <!--tl:c-->    <h1>Dihexa: the potency figure everyone quotes, and what it was measured against</h1>
 
     <p class="lede">Almost every description of this compound leads with a number in the millions. The number is real and it comes from a published experiment, but it describes a specific measurement in cell culture rather than anything observed in a person. Understanding what was measured is most of what there is to understand here.</p>
@@ -467,22 +492,22 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </dl>
     </div>
 
-    <h2>Where the compound came from</h2>
+    <h2 id="where-the-compound-came-from" data-toc>Where the compound came from</h2>
     <p><span class="ev ev-est">Established clinical use</span> Dihexa is a small synthetic molecule derived from angiotensin IV, developed in academic laboratories at Washington State University. Angiotensin IV had been observed to improve performance in rodent memory tasks, and the derivative was built to survive metabolism, cross into the brain and retain the activity. Its proposed mechanism is potentiation of hepatocyte growth factor signalling at its receptor, c-Met, which is involved in synapse formation.</p>
     <p><span class="ev ev-theo">Animal-only or theoretical</span> The potency figure comes from a cell-culture assay of spine and synapse formation, in which the concentration producing an effect was compared with that of brain- derived neurotrophic factor in the same system. A ratio between two concentrations in a dish is a statement about relative potency in that assay. It is not a statement about effect size, about the brain, or about anyone&rsquo;s memory, and it is quoted as though it were all three.</p>
     <p>The animal work is more informative and still preclinical: improvement on water-maze performance in rodent models of cognitive impairment, including scopolamine-induced deficits and lesion models. That is a real body of published work. It is the same stage at which a great many compounds have looked convincing and then not translated.</p>
 
-    <h2>The human gap, and the dose problem</h2>
+    <h2 id="the-human-gap-and-the-dose-problem" data-toc>The human gap, and the dose problem</h2>
     <p><span class="ev ev-theo">Animal-only or theoretical</span> No published controlled human trial exists. The app records a research range of 1&ndash;10mg by oral or intranasal route in short runs, which reflects community practice rather than a study, and the tenfold width of that range is itself informative: nobody knows what the right amount is because nobody has measured it in a person.</p>
     <p>That width matters more than usual for this compound. A molecule described as extremely potent, dosed in milligrams by a route with variable absorption, gives no basis for judging whether an effect or an absence of one reflects the compound or the delivery. Intranasal and oral administration of the same substance are not interchangeable, and no bioavailability data settles which the range refers to.</p>
     <p>Assessment is a further problem. The app records cognitive and mood self-assessment and no blood monitoring, which is accurate &mdash; there is no marker. Self-assessed cognition is the measurement most vulnerable to expectation in the whole of this field, and it is the only one available here. A structured, timed task repeated on the same schedule is weak evidence but is better than a recollection.</p>
 
-    <h2>The risk that follows from the mechanism</h2>
+    <h2 id="the-risk-that-follows-from-the-mechanism" data-toc>The risk that follows from the mechanism</h2>
     <p><span class="ev ev-theo">Animal-only or theoretical</span> The HGF/c-Met axis is not a neurological curiosity. It is a growth factor pathway that is amplified or activated in several cancers, and it is an active oncology drug target &mdash; approved medicines exist that inhibit c-Met precisely because that signalling drives tumour growth. A compound designed to potentiate the same axis raises an obvious question in the opposite direction, and no human data addresses it.</p>
     <p>The app lists this among the drawbacks and it deserves the emphasis. There is no test that would detect the concern, no dose known to be below it, and no duration established as safe. This is the reason the page carries no recommendation and the reason anyone considering it, particularly with any personal or family cancer history, should be raising it with a doctor first.</p>
     <p>Compared with the other compounds on this site discussed for cognition &mdash; <a href="/compounds/semax/">semax</a> and <a href="/compounds/cerebrolysin/">cerebrolysin</a> both have decades of human use and published trials in their countries of origin, whatever the quality of those trials &mdash; dihexa is earlier by a wide margin. It is a preclinical academic compound, and material sold under the name comes with no verified identity. This site names no vendor.</p>
 
-    <h2>The dosing rows the app records</h2>
+    <h2 id="the-dosing-rows-the-app-records" data-toc>The dosing rows the app records</h2>
 
     <p><span class="ev ev-off">Off-label or community practice</span> Reproduced from the app&rsquo;s reference so you can
       see what it holds, not as a recommendation. Which row applies to a particular person, if
@@ -499,7 +524,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </table>
     </div>
 
-    <h2>What the app monitors alongside it</h2>
+    <h2 id="what-the-app-monitors-alongside-it" data-toc>What the app monitors alongside it</h2>
 
     <p>The panel below is the app&rsquo;s own monitoring note for Dihexa,
       verbatim. None of the analytes it names has a page here yet.</p>
@@ -510,7 +535,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </dl>
     </div>
 
-    <h2>Drawbacks and risks the app records</h2>
+    <h2 id="drawbacks-and-risks-the-app-records" data-toc>Drawbacks and risks the app records</h2>
 
     <p>From the app&rsquo;s own entry. The tumour item and the dosing-accuracy item are connected: an extremely potent compound with no established range is hard to keep below a threshold nobody has located.</p>
 
@@ -530,7 +555,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       weigh it against your history, your other medications and your bloodwork.</p>
     </div>
 
-    <h2>Questions people actually ask</h2>
+    <h2 id="questions-people-actually-ask" data-toc>Questions people actually ask</h2>
 
     <h3>Is dihexa really millions of times stronger than BDNF?</h3>
     <p>That ratio comes from a cell-culture assay comparing the concentrations at which each promoted
@@ -547,7 +572,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
          is the target of approved inhibitors. Potentiating it has not been studied in humans, and it is
          a question for a doctor rather than a message board.</p>
 
-    <h2>Where the load-bearing numbers come from</h2>
+    <h2 id="where-the-load-bearing-numbers-come-from" data-toc>Where the load-bearing numbers come from</h2>
 
     <p>Named rather than linked. Publisher URLs move, and a citation that resolves to a
       404 two years from now is worse than one you can search for by name &mdash; every entry
@@ -570,6 +595,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <a href="/app?utm_source=tools&amp;utm_medium=web&amp;utm_campaign=compound-dihexa"
          id="tl-cta" data-campaign="compound-dihexa">Save this dose to your log</a>
     </div><!--/tl:c-->
+</div><aside class="ref-side" aria-label="On this page and related"><div class="shared"><nav class="ref-box ref-toc" aria-label="On this page"><p class="ref-label">On this page</p><ul><li><a href="#where-the-compound-came-from">Where the compound came from</a></li><li><a href="#the-human-gap-and-the-dose-problem">The human gap, and the dose problem</a></li><li><a href="#the-risk-that-follows-from-the-mechanism">The risk that follows from the mechanism</a></li><li><a href="#the-dosing-rows-the-app-records">The dosing rows the app records</a></li><li><a href="#what-the-app-monitors-alongside-it">What the app monitors alongside it</a></li><li><a href="#drawbacks-and-risks-the-app-records">Drawbacks and risks the app records</a></li><li><a href="#questions-people-actually-ask">Questions people actually ask</a></li><li><a href="#where-the-load-bearing-numbers-come-from">Where the load-bearing numbers come from</a></li></ul></nav><div class="ref-box ref-track"><p class="ref-track-h">Track it in TherapyLog</p><p>Log doses and sites, see the estimated level, and check it against your stack.</p><a class="ref-btn" href="/app">Open the app</a></div></div></aside></div>
     <div class="byline">
       <p><strong>Built by Joel Gonzales, founder of TherapyLog.</strong> Not a clinician.
       Last reviewed 8 September 2026. The calculator on this page runs the same code as the app;

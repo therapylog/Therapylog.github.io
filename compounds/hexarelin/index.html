@@ -425,6 +425,30 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
 /* The share card (?og=1) in the one face. */
 .og h2{font-family:var(--font-ui);font-weight:500;font-size:58px;letter-spacing:-0.03em;line-height:1.08}
 .og-kicker{font-weight:500;letter-spacing:0.08em}
+
+/* W3: an article page's column and its sidebar. Below 960 the sidebar goes:
+   the page's own call to open the app stays in the article. */
+main.wrap>.ref-grid{max-width:none;display:grid;grid-template-columns:minmax(0,720px) minmax(260px,300px);gap:56px;align-items:start}
+.ref-main{min-width:0}
+.ref-main>*{max-width:720px}
+.ref-side{position:sticky;top:24px;display:flex;flex-direction:column;gap:14px;font-size:14.5px;line-height:1.5}
+.ref-side .shared{display:flex;flex-direction:column;gap:14px}
+.ref-box{padding:16px 18px;border-radius:var(--radius-lg);background:var(--color-surface);border:1px solid var(--color-divider)}
+.ref-label{font-size:13px;font-weight:500;color:var(--color-accent-300);margin:0 0 8px}
+.ref-toc ul,.ref-related ul{list-style:none;margin:0;padding:0}
+.ref-toc li{margin:0}
+.ref-toc a{display:block;padding:6px 0;color:var(--color-text);text-decoration:none;font-size:14px;line-height:1.4}
+.ref-toc a:hover{color:var(--color-accent)}
+.ref-track{border-color:color-mix(in srgb,var(--color-accent) 40%,transparent)}
+.ref-track-h{font-size:17px;font-weight:500;color:var(--color-text);margin:0 0 6px}
+.ref-track p{font-size:14px;color:var(--text2);margin:0 0 14px}
+.ref-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-accent);color:var(--color-accent);font-weight:500;text-decoration:none}
+.ref-btn:hover{background:color-mix(in srgb,var(--color-accent) 12%,transparent);text-decoration:none}
+.ref-related{padding:2px 4px}
+.ref-related a{display:block;padding:5px 0;color:var(--color-text);text-decoration:none}
+.ref-related a:hover{color:var(--color-accent)}
+h2[data-toc]{scroll-margin-top:16px}
+@media (max-width:960px){main.wrap>.ref-grid{display:block}.ref-side{display:none}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script></head>
 <body>
@@ -441,6 +465,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
   </div></header>
   <main class="wrap">
     <div class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/compounds/">Compounds</a> &rsaquo; Hexarelin</div>
+<div class="ref-grid"><div class="ref-main">
 <!--tl:c-->    <h1>Hexarelin: the strongest pulse in the family, and the fastest to stop working</h1>
 
     <p class="lede">The end of the potency scale that starts with ipamorelin. It produces the largest acute growth hormone pulse of the family and loses that ability faster than any of them, which makes it the one compound in this class where the schedule is the whole design.</p>
@@ -476,21 +501,21 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </dl>
     </div>
 
-    <h2>Potency and tolerance are the same property</h2>
+    <h2 id="potency-and-tolerance-are-the-same-property" data-toc>Potency and tolerance are the same property</h2>
     <p><span class="ev ev-est">Established clinical use</span> Hexarelin is a hexapeptide agonist at the ghrelin receptor, and across the growth hormone releasing peptides it produces the largest single GH pulse. It is also the least selective: cortisol and prolactin rise more than with <a href="/compounds/ghrp-2/">GHRP-2</a> and considerably more than with <a href="/compounds/ipamorelin/">ipamorelin</a>.</p>
     <p>Desensitisation is the defining practical limit. Strong, sustained agonism at a receptor reliably reduces its response, and hexarelin does this faster than any other compound in the family &mdash; measurably, within weeks of continuous use. That is why the app&rsquo;s own dosing rows specify two to three times weekly rather than daily, with explicit breaks. Unlike most on-and-off schedules in this reference, this one has a pharmacological reason behind it rather than a convention.</p>
     <p>The consequence for anyone comparing the class: hexarelin&rsquo;s advantage is acute rather than sustained. If what you want is the biggest possible pulse from a single administration it wins; if what you want is a raised IGF-1 held over months, the more selective compounds get there and stay there.</p>
 
-    <h2>The cardiac receptor is a genuinely separate story</h2>
+    <h2 id="the-cardiac-receptor-is-a-genuinely-separate-story" data-toc>The cardiac receptor is a genuinely separate story</h2>
     <p><span class="ev ev-theo">Animal-only or theoretical</span> Hexarelin binds CD36 in cardiac tissue, a receptor unrelated to the growth hormone axis, and the cardioprotective effects reported in animal work &mdash; improved left ventricular function, protection against ischaemia-reperfusion injury &mdash; appear to run through that binding rather than through growth hormone at all. GH receptor knockout models still show the cardiac effect, which is the evidence that separates the two.</p>
     <p>That is one of the more interesting findings attached to any research peptide, and it has not been translated. There is no human trial of hexarelin for a cardiac indication, no approved use, and the app&rsquo;s own cardiac dosing row is a research protocol rather than a therapy. Anyone with a cardiac condition reading that as a treatment option is reading it wrong, and it belongs with a cardiologist rather than as a self-directed decision.</p>
 
-    <h2>What to measure</h2>
+    <h2 id="what-to-measure" data-toc>What to measure</h2>
     <p>IGF-1 is the marker that tells you whether the axis moved, as across this whole class, and on this compound it doubles as the desensitisation check: a falling IGF-1 on an unchanged protocol is what tolerance looks like, and it does not announce itself as a symptom. The <a href="/markers/igf-1/">IGF-1 page</a> covers the age-dependent reference interval.</p>
     <p>Prolactin and cortisol are on this compound&rsquo;s panel for a reason that does not apply to the selective ones &mdash; the <a href="/markers/prolactin/">prolactin page</a> covers how easily that particular hormone is elevated by the draw itself, which matters when looking for a drug effect. Water retention is reported more here than elsewhere in the class, consistent with the size of the GH response.</p>
     <p><span class="ev ev-theo">Animal-only or theoretical</span> There is no approved product and no controlled trial for the uses this is put to. Identity and purity rest with whoever made the vial, and this site names no vendor. Anything experienced while using it belongs with a clinician who has the full picture.</p>
 
-    <h2>How long one dose lasts</h2>
+    <h2 id="how-long-one-dose-lasts" data-toc>How long one dose lasts</h2>
 
     <figure class="curve">
 <svg viewBox="0 0 720 300" role="img" aria-label="Modelled serum level after a single dose of Hexarelin: rising to a peak at 30 min and falling to half the peak roughly one half-life (1.2 h) after that, shown as a percentage of the peak." xmlns="http://www.w3.org/2000/svg">
@@ -513,7 +538,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       steady-state calculator</a>, which runs the same function against whatever cadence you
       type.</p>
 
-    <h2>The dosing rows the app records</h2>
+    <h2 id="the-dosing-rows-the-app-records" data-toc>The dosing rows the app records</h2>
 
     <p><span class="ev ev-off">Off-label or community practice</span> Reproduced from the app&rsquo;s reference so you can
       see what it holds, not as a recommendation. Which row applies to a particular person, if
@@ -531,7 +556,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </table>
     </div>
 
-    <h2>What the app monitors alongside it</h2>
+    <h2 id="what-the-app-monitors-alongside-it" data-toc>What the app monitors alongside it</h2>
 
     <p>The panel below is the app&rsquo;s own monitoring note for Hexarelin,
       verbatim. The analytes in it that have a page here are linked; those pages cover what each one measures, which assay produced it and how to read a trend.</p>
@@ -547,7 +572,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <li><a href="/markers/igf-1/">IGF-1</a></li>
     </ul>
 
-    <h2>Drawbacks and risks the app records</h2>
+    <h2 id="drawbacks-and-risks-the-app-records" data-toc>Drawbacks and risks the app records</h2>
 
     <p>From the app&rsquo;s own entry, and it reads as a coherent description of one property seen from six angles: this compound is the potent, unselective, fast-tolerating end of a family.</p>
 
@@ -567,7 +592,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       weigh it against your history, your other medications and your bloodwork.</p>
     </div>
 
-    <h2>Interaction rules that name Hexarelin</h2>
+    <h2 id="interaction-rules-that-name-hexarelin" data-toc>Interaction rules that name Hexarelin</h2>
 
     <p>From the app&rsquo;s interaction data, filtered so no rule naming a compound this
       site does not publish appears. Not exhaustive, and not a safety clearance: a combination
@@ -589,7 +614,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </div>
     </div>
 
-    <h2>Questions people actually ask</h2>
+    <h2 id="questions-people-actually-ask" data-toc>Questions people actually ask</h2>
 
     <h3>Why not use it daily?</h3>
     <p>Because it desensitises faster than anything else in the class — within weeks of continuous
@@ -606,7 +631,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
     <p>IGF-1 falling on an unchanged protocol. Tolerance does not produce a symptom, which is the
          argument for measuring rather than judging by feel.</p>
 
-    <h2>Where the load-bearing numbers come from</h2>
+    <h2 id="where-the-load-bearing-numbers-come-from" data-toc>Where the load-bearing numbers come from</h2>
 
     <p>Named rather than linked. Publisher URLs move, and a citation that resolves to a
       404 two years from now is worse than one you can search for by name &mdash; every entry
@@ -627,6 +652,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <a href="/app?utm_source=tools&amp;utm_medium=web&amp;utm_campaign=compound-hexarelin"
          id="tl-cta" data-campaign="compound-hexarelin">Save this dose to your log</a>
     </div><!--/tl:c-->
+</div><aside class="ref-side" aria-label="On this page and related"><div class="shared"><nav class="ref-box ref-toc" aria-label="On this page"><p class="ref-label">On this page</p><ul><li><a href="#potency-and-tolerance-are-the-same-property">Potency and tolerance are the same property</a></li><li><a href="#the-cardiac-receptor-is-a-genuinely-separate-story">The cardiac receptor is a genuinely separate story</a></li><li><a href="#what-to-measure">What to measure</a></li><li><a href="#how-long-one-dose-lasts">How long one dose lasts</a></li><li><a href="#the-dosing-rows-the-app-records">The dosing rows the app records</a></li><li><a href="#what-the-app-monitors-alongside-it">What the app monitors alongside it</a></li><li><a href="#drawbacks-and-risks-the-app-records">Drawbacks and risks the app records</a></li><li><a href="#interaction-rules-that-name-hexarelin">Interaction rules that name Hexarelin</a></li><li><a href="#questions-people-actually-ask">Questions people actually ask</a></li><li><a href="#where-the-load-bearing-numbers-come-from">Where the load-bearing numbers come from</a></li></ul></nav><div class="ref-box ref-track"><p class="ref-track-h">Track it in TherapyLog</p><p>Log doses and sites, see the estimated level, and check it against your stack.</p><a class="ref-btn" href="/app">Open the app</a></div><div class="ref-related"><p class="ref-label">Related tools</p><ul><li><a href="/tools/half-life-calculator/">Half-life and steady-state calculator</a></li><li><a href="/tools/stack-checker/">Combination checker</a></li></ul></div></div></aside></div>
     <div class="byline">
       <p><strong>Built by Joel Gonzales, founder of TherapyLog.</strong> Not a clinician.
       Last reviewed 8 September 2026. The calculator on this page runs the same code as the app;

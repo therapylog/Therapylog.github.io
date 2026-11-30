@@ -425,6 +425,30 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
 /* The share card (?og=1) in the one face. */
 .og h2{font-family:var(--font-ui);font-weight:500;font-size:58px;letter-spacing:-0.03em;line-height:1.08}
 .og-kicker{font-weight:500;letter-spacing:0.08em}
+
+/* W3: an article page's column and its sidebar. Below 960 the sidebar goes:
+   the page's own call to open the app stays in the article. */
+main.wrap>.ref-grid{max-width:none;display:grid;grid-template-columns:minmax(0,720px) minmax(260px,300px);gap:56px;align-items:start}
+.ref-main{min-width:0}
+.ref-main>*{max-width:720px}
+.ref-side{position:sticky;top:24px;display:flex;flex-direction:column;gap:14px;font-size:14.5px;line-height:1.5}
+.ref-side .shared{display:flex;flex-direction:column;gap:14px}
+.ref-box{padding:16px 18px;border-radius:var(--radius-lg);background:var(--color-surface);border:1px solid var(--color-divider)}
+.ref-label{font-size:13px;font-weight:500;color:var(--color-accent-300);margin:0 0 8px}
+.ref-toc ul,.ref-related ul{list-style:none;margin:0;padding:0}
+.ref-toc li{margin:0}
+.ref-toc a{display:block;padding:6px 0;color:var(--color-text);text-decoration:none;font-size:14px;line-height:1.4}
+.ref-toc a:hover{color:var(--color-accent)}
+.ref-track{border-color:color-mix(in srgb,var(--color-accent) 40%,transparent)}
+.ref-track-h{font-size:17px;font-weight:500;color:var(--color-text);margin:0 0 6px}
+.ref-track p{font-size:14px;color:var(--text2);margin:0 0 14px}
+.ref-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-accent);color:var(--color-accent);font-weight:500;text-decoration:none}
+.ref-btn:hover{background:color-mix(in srgb,var(--color-accent) 12%,transparent);text-decoration:none}
+.ref-related{padding:2px 4px}
+.ref-related a{display:block;padding:5px 0;color:var(--color-text);text-decoration:none}
+.ref-related a:hover{color:var(--color-accent)}
+h2[data-toc]{scroll-margin-top:16px}
+@media (max-width:960px){main.wrap>.ref-grid{display:block}.ref-side{display:none}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script></head>
 <body>
@@ -441,26 +465,27 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
   </div></header>
   <main class="wrap">
     <div class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/markers/">Lab markers</a> &rsaquo; ApoB versus LDL cholesterol</div>
+<div class="ref-grid"><div class="ref-main">
 <!--tl:c-->    <h1>ApoB versus LDL cholesterol: counting particles instead of cargo</h1>
 
     <p class="lede">LDL cholesterol and ApoB usually agree, and the interesting cases are the ones where they do not. Knowing which number your report actually gave you — and how it was arrived at — is most of the work.</p>
 
     <div class="updated">Last reviewed: 8 September 2026</div>
 
-    <h2>The difference in one paragraph</h2>
+    <h2 id="the-difference-in-one-paragraph" data-toc>The difference in one paragraph</h2>
     <p>LDL cholesterol measures the <em>cholesterol carried inside</em> LDL particles. ApoB counts the <em>particles</em>: each atherogenic particle carries exactly one apolipoprotein B molecule, so an ApoB concentration is a particle count in all but name. LDL-P, measured by NMR or ion mobility, counts the same thing a different way.</p>
     <p><span class="ev ev-est">Established clinical use</span> They diverge when particles are unusually cholesterol-poor or cholesterol-rich. Someone with many small dense particles can carry a reassuring LDL-C and a high ApoB — more particles, less cargo in each. Where the two disagree, meta-analysis has found ApoB the better marker of risk.<sup class="cite"><a href="#src-2">2</a></sup> That discordant pattern travels with insulin resistance and high triglycerides, which makes it relevant to a good part of this audience.</p>
 
-    <h2>Which LDL number did your lab actually give you?</h2>
+    <h2 id="which-ldl-number-did-your-lab-actually-give-you" data-toc>Which LDL number did your lab actually give you?</h2>
     <p><span class="ev ev-est">Established clinical use</span> Most LDL-C is not measured at all — it is calculated. The classic Friedewald equation derives it from total cholesterol, HDL and triglycerides, and it is unreliable when triglycerides are high, which is the app's own note on this marker. The Martin-Hopkins method uses an adjustable factor instead of a fixed one and misclassifies substantially fewer people, particularly at low LDL and high triglycerides.<sup class="cite"><a href="#src-1">1</a></sup> Direct LDL assays measure it, and are less common.</p>
     <p>The registry tracks all three because they are not interchangeable, and because the case where they disagree most — high triglycerides — is exactly the case where someone is most likely to be looking. If your LDL-C came from Friedewald with high triglycerides, it is not a usable number, and that is a laboratory fact rather than an opinion.</p>
     <p><span class="ev ev-off">Off-label or community practice</span> Non-HDL cholesterol sidesteps the calculation problem: it is total cholesterol minus HDL, requires no fast and no equation, and captures cholesterol in all atherogenic particles. It is the cheapest sensible answer to "my LDL number looks odd", and it sits in guideline practice alongside ApoB.<sup class="cite"><a href="#src-3">3</a></sup></p>
 
-    <h2>Particle counts do not travel between platforms</h2>
+    <h2 id="particle-counts-do-not-travel-between-platforms" data-toc>Particle counts do not travel between platforms</h2>
     <p><span class="ev ev-est">Established clinical use</span> LDL-P measured by NMR and LDL-P measured by ion mobility are not interchangeable, and the app's registry says so explicitly: do not trend across platforms. The absolute numbers differ, so a change of laboratory can produce an apparent change in you that is entirely a change of method.</p>
     <p>ApoB is the more portable of the two. It is a standardised immunoassay, widely available, inexpensive, and does not require a fast — which is a large part of why it has been gaining ground as the preferred single measure of atherogenic burden.<sup class="cite"><a href="#src-3">3</a></sup></p>
 
-    <h2>What moves these on protocol</h2>
+    <h2 id="what-moves-these-on-protocol" data-toc>What moves these on protocol</h2>
     <div class="sfx">
       <h3>Lipid strain</h3>
       <p><strong>What drives it:</strong> Orals and DHT-derivatives crush HDL; injectables strain lipids less.</p>
@@ -474,7 +499,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
     <p><span class="ev ev-off">Off-label or community practice</span> The lipid effects of androgens are dose- and route-dependent and are not uniform: oral 17-alpha-alkylated compounds are the ones associated with the sharpest HDL suppression, while injectable testosterone at replacement doses has a more modest effect. What the community reports and what the literature describes agree that the effect is real and that it is worth measuring rather than assuming.</p>
     <p>GLP-1 receptor agonists generally move lipids favourably, largely through weight loss. A lipid panel that improves on semaglutide or tirzepatide is expected. Neither direction is a reason to change anything on your own — an atherogenic burden that is genuinely elevated is a long-horizon cardiovascular question, and the person to have it with is a clinician who can see your whole risk picture rather than one line of a panel.</p>
 
-    <h2>What the app records for this marker</h2>
+    <h2 id="what-the-app-records-for-this-marker" data-toc>What the app records for this marker</h2>
 
     <div class="facts">
       <dl>
@@ -504,7 +529,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
     </div>
 
     <div class="shared">
-    <h2>Your lab's range wins</h2>
+    <h2 id="your-lab-s-range-wins" data-toc>Your lab's range wins</h2>
     <p>The reference interval printed on your own report is the one that counts, and it is the
     one TherapyLog flags against when your report carries it. That is not deference for its own
     sake: a reference interval belongs to the assay, the instrument and the population the lab
@@ -518,7 +543,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
     chart.</p>
     </div>
 
-    <h2>Questions people actually ask</h2>
+    <h2 id="questions-people-actually-ask" data-toc>Questions people actually ask</h2>
 
     <h3>Should I ask for ApoB instead of a standard lipid panel?</h3>
     <p>ApoB is inexpensive, standardised, needs no fast and answers the particle question directly,
@@ -535,7 +560,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
           factor. ApoB converts from g/L. LDL-P is reported in nmol/L only, and the app refuses to
           convert particle counts between platforms because there is no valid conversion.</p>
 
-    <h2>Sources</h2>
+    <h2 id="sources" data-toc>Sources</h2>
 
     <p>Every claim above that is not a definition is either labelled by evidence tier or
     carries a numbered reference to one of these.</p>
@@ -560,6 +585,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <a href="/app?utm_source=tools&amp;utm_medium=web&amp;utm_campaign=apob-vs-ldl"
          id="tl-cta" data-campaign="apob-vs-ldl">Log your bloodwork</a>
     </div><!--/tl:c-->
+</div><aside class="ref-side" aria-label="On this page and related"><div class="shared"><nav class="ref-box ref-toc" aria-label="On this page"><p class="ref-label">On this page</p><ul><li><a href="#the-difference-in-one-paragraph">The difference in one paragraph</a></li><li><a href="#which-ldl-number-did-your-lab-actually-give-you">Which LDL number did your lab actually give you?</a></li><li><a href="#particle-counts-do-not-travel-between-platforms">Particle counts do not travel between platforms</a></li><li><a href="#what-moves-these-on-protocol">What moves these on protocol</a></li><li><a href="#what-the-app-records-for-this-marker">What the app records for this marker</a></li><li><a href="#your-lab-s-range-wins">Your lab's range wins</a></li><li><a href="#questions-people-actually-ask">Questions people actually ask</a></li><li><a href="#sources">Sources</a></li></ul></nav><div class="ref-box ref-track"><p class="ref-track-h">Track it in TherapyLog</p><p>Log your panels and see this marker on its reference band, panel after panel.</p><a class="ref-btn" href="/app">Open the app</a></div></div></aside></div>
     <div class="byline">
       <p><strong>Built by Joel Gonzales, founder of TherapyLog.</strong> Not a clinician.
       Last reviewed 8 September 2026. The calculator on this page runs the same code as the app;

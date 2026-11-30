@@ -425,6 +425,30 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
 /* The share card (?og=1) in the one face. */
 .og h2{font-family:var(--font-ui);font-weight:500;font-size:58px;letter-spacing:-0.03em;line-height:1.08}
 .og-kicker{font-weight:500;letter-spacing:0.08em}
+
+/* W3: an article page's column and its sidebar. Below 960 the sidebar goes:
+   the page's own call to open the app stays in the article. */
+main.wrap>.ref-grid{max-width:none;display:grid;grid-template-columns:minmax(0,720px) minmax(260px,300px);gap:56px;align-items:start}
+.ref-main{min-width:0}
+.ref-main>*{max-width:720px}
+.ref-side{position:sticky;top:24px;display:flex;flex-direction:column;gap:14px;font-size:14.5px;line-height:1.5}
+.ref-side .shared{display:flex;flex-direction:column;gap:14px}
+.ref-box{padding:16px 18px;border-radius:var(--radius-lg);background:var(--color-surface);border:1px solid var(--color-divider)}
+.ref-label{font-size:13px;font-weight:500;color:var(--color-accent-300);margin:0 0 8px}
+.ref-toc ul,.ref-related ul{list-style:none;margin:0;padding:0}
+.ref-toc li{margin:0}
+.ref-toc a{display:block;padding:6px 0;color:var(--color-text);text-decoration:none;font-size:14px;line-height:1.4}
+.ref-toc a:hover{color:var(--color-accent)}
+.ref-track{border-color:color-mix(in srgb,var(--color-accent) 40%,transparent)}
+.ref-track-h{font-size:17px;font-weight:500;color:var(--color-text);margin:0 0 6px}
+.ref-track p{font-size:14px;color:var(--text2);margin:0 0 14px}
+.ref-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-accent);color:var(--color-accent);font-weight:500;text-decoration:none}
+.ref-btn:hover{background:color-mix(in srgb,var(--color-accent) 12%,transparent);text-decoration:none}
+.ref-related{padding:2px 4px}
+.ref-related a{display:block;padding:5px 0;color:var(--color-text);text-decoration:none}
+.ref-related a:hover{color:var(--color-accent)}
+h2[data-toc]{scroll-margin-top:16px}
+@media (max-width:960px){main.wrap>.ref-grid{display:block}.ref-side{display:none}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script></head>
 <body>
@@ -441,6 +465,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
   </div></header>
   <main class="wrap">
     <div class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/compounds/">Compounds</a> &rsaquo; Clomiphene</div>
+<div class="ref-grid"><div class="ref-main">
 <!--tl:c-->    <h1>Clomiphene: two isomers in one tablet, and why that matters more than the dose</h1>
 
     <p class="lede">A selective oestrogen receptor modulator approved for female infertility and used off-label to raise testosterone by removing the brake on the pituitary. The thing most articles omit is that the tablet contains two different molecules.</p>
@@ -462,21 +487,21 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </dl>
     </div>
 
-    <h2>How blocking a receptor raises testosterone</h2>
+    <h2 id="how-blocking-a-receptor-raises-testosterone" data-toc>How blocking a receptor raises testosterone</h2>
     <p>Testosterone production is governed by a feedback loop: the hypothalamus releases GnRH in pulses, the pituitary responds with luteinising hormone and FSH, the testis produces testosterone, and testosterone &mdash; largely after conversion to estradiol &mdash; feeds back to slow the hypothalamus down. <span class="ev ev-est">Established clinical use</span> Clomiphene occupies oestrogen receptors in the hypothalamus without activating them, so the brake is not applied, GnRH pulse frequency rises, and LH and FSH follow. The testis is being asked to work harder rather than being replaced.</p>
     <p>That is a structurally different intervention from testosterone therapy, and the practical differences follow from it: LH and FSH rise rather than fall, testicular volume is preserved, spermatogenesis is preserved or improved, and it is taken as a tablet. It also means it only works if the testis and pituitary can respond, which is why LH, FSH and testosterone are measured before rather than after.</p>
 
-    <h2>Enclomiphene and zuclomiphene are not the same drug</h2>
+    <h2 id="enclomiphene-and-zuclomiphene-are-not-the-same-drug" data-toc>Enclomiphene and zuclomiphene are not the same drug</h2>
     <p><span class="ev ev-est">Established clinical use</span> Clomiphene citrate is a mixture of two geometric isomers. Enclomiphene is the trans isomer and carries the antioestrogenic activity that raises LH; zuclomiphene is the cis isomer, has oestrogenic activity, and has a half-life measured in days to weeks rather than hours. Because zuclomiphene clears so slowly, it accumulates over weeks of daily administration while enclomiphene does not.</p>
     <p>That accumulation is the most likely explanation for the effects people report after several weeks that were absent at the start &mdash; mood changes and visual disturbance among them &mdash; and it is the reason a purified enclomiphene preparation has been pursued as a cleaner alternative. The app models clomiphene at a five-day half-life, which is a blended figure across a mixture whose two components differ by more than an order of magnitude; treat it as an approximation rather than a property of a single molecule.</p>
     <p>Visual symptoms deserve a specific mention because they are the one adverse effect with a conventional instruction attached: blurring, scintillations or persistent after-images are a recognised effect of this drug class and are a reason to stop and contact the prescriber rather than to continue and monitor.</p>
 
-    <h2>What the off-label male use looks like in practice</h2>
+    <h2 id="what-the-off-label-male-use-looks-like-in-practice" data-toc>What the off-label male use looks like in practice</h2>
     <p><span class="ev ev-off">Off-label or community practice</span> Use in men with secondary hypogonadism who want to preserve fertility is well described in the urology literature and is not an approved indication anywhere. Reported testosterone responses vary widely, the response depends on an intact hypothalamic-pituitary-testicular axis, and it is not a treatment for primary testicular failure. Long-term data in men is thinner than the frequency of use suggests, since the approved indication is a short course in women.</p>
     <p>The monitoring panel reflects what the drug does rather than what it treats: LH and FSH to confirm the axis responded, total testosterone to see the result, and estradiol because raising testosterone raises the substrate for aromatisation and clomiphene's own oestrogenic isomer complicates the picture. The dosing rows reproduced above are the app's, filtered &mdash; the post-cycle rows it holds are not published here.</p>
     <p>Whether any of this applies to a particular person, and at what amount, is a prescribing decision made from measurements. Anyone experiencing the effects described above should be raising them with the clinician who prescribed it.</p>
 
-    <h2>How long one dose lasts</h2>
+    <h2 id="how-long-one-dose-lasts" data-toc>How long one dose lasts</h2>
 
     <figure class="curve">
 <svg viewBox="0 0 720 300" role="img" aria-label="Modelled serum level after a single dose of Clomiphene: rising to a peak at 6 h and falling to half the peak roughly one half-life (5 days) after that, shown as a percentage of the peak." xmlns="http://www.w3.org/2000/svg">
@@ -499,7 +524,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       steady-state calculator</a>, which runs the same function against whatever cadence you
       type.</p>
 
-    <h2>The dosing rows the app records</h2>
+    <h2 id="the-dosing-rows-the-app-records" data-toc>The dosing rows the app records</h2>
 
     <p><span class="ev ev-est">Established clinical use</span> Reproduced from the app&rsquo;s reference so you can
       see what it holds, not as a recommendation. Which row applies to a particular person, if
@@ -516,7 +541,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </table>
     </div>
 
-    <h2>What the app monitors alongside it</h2>
+    <h2 id="what-the-app-monitors-alongside-it" data-toc>What the app monitors alongside it</h2>
 
     <p>The panel below is the app&rsquo;s own monitoring note for Clomiphene,
       verbatim. The analytes in it that have a page here are linked; those pages cover what each one measures, which assay produced it and how to read a trend.</p>
@@ -533,7 +558,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <li><a href="/markers/lh-fsh/">LH and FSH</a></li>
     </ul>
 
-    <h2>Drawbacks and risks the app records</h2>
+    <h2 id="drawbacks-and-risks-the-app-records" data-toc>Drawbacks and risks the app records</h2>
 
     <p>From the app's own entry. The isomer issue above is the mechanism behind several of these, which is worth knowing before attributing them to the amount.</p>
 
@@ -552,7 +577,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       weigh it against your history, your other medications and your bloodwork.</p>
     </div>
 
-    <h2>Interaction rules that name Clomiphene</h2>
+    <h2 id="interaction-rules-that-name-clomiphene" data-toc>Interaction rules that name Clomiphene</h2>
 
     <p>From the app&rsquo;s interaction data, filtered so no rule naming a compound this
       site does not publish appears. Not exhaustive, and not a safety clearance: a combination
@@ -580,7 +605,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </div>
     </div>
 
-    <h2>Questions people actually ask</h2>
+    <h2 id="questions-people-actually-ask" data-toc>Questions people actually ask</h2>
 
     <h3>Is enclomiphene simply better?</h3>
     <p>It isolates the isomer that does the intended work and removes the one that accumulates,
@@ -603,7 +628,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
          The measured number and the receptor-level effect can move in different directions, which
          is exactly why the number alone is not the whole picture.</p>
 
-    <h2>Where the load-bearing numbers come from</h2>
+    <h2 id="where-the-load-bearing-numbers-come-from" data-toc>Where the load-bearing numbers come from</h2>
 
     <p>Named rather than linked. Publisher URLs move, and a citation that resolves to a
       404 two years from now is worse than one you can search for by name &mdash; every entry
@@ -624,6 +649,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <a href="/app?utm_source=tools&amp;utm_medium=web&amp;utm_campaign=compound-clomiphene"
          id="tl-cta" data-campaign="compound-clomiphene">Save this dose to your log</a>
     </div><!--/tl:c-->
+</div><aside class="ref-side" aria-label="On this page and related"><div class="shared"><nav class="ref-box ref-toc" aria-label="On this page"><p class="ref-label">On this page</p><ul><li><a href="#how-blocking-a-receptor-raises-testosterone">How blocking a receptor raises testosterone</a></li><li><a href="#enclomiphene-and-zuclomiphene-are-not-the-same-drug">Enclomiphene and zuclomiphene are not the same drug</a></li><li><a href="#what-the-off-label-male-use-looks-like-in-practice">What the off-label male use looks like in practice</a></li><li><a href="#how-long-one-dose-lasts">How long one dose lasts</a></li><li><a href="#the-dosing-rows-the-app-records">The dosing rows the app records</a></li><li><a href="#what-the-app-monitors-alongside-it">What the app monitors alongside it</a></li><li><a href="#drawbacks-and-risks-the-app-records">Drawbacks and risks the app records</a></li><li><a href="#interaction-rules-that-name-clomiphene">Interaction rules that name Clomiphene</a></li><li><a href="#questions-people-actually-ask">Questions people actually ask</a></li><li><a href="#where-the-load-bearing-numbers-come-from">Where the load-bearing numbers come from</a></li></ul></nav><div class="ref-box ref-track"><p class="ref-track-h">Track it in TherapyLog</p><p>Log doses and sites, see the estimated level, and check it against your stack.</p><a class="ref-btn" href="/app">Open the app</a></div><div class="ref-related"><p class="ref-label">Related tools</p><ul><li><a href="/tools/half-life-calculator/">Half-life and steady-state calculator</a></li><li><a href="/tools/stack-checker/">Combination checker</a></li></ul></div></div></aside></div>
     <div class="byline">
       <p><strong>Built by Joel Gonzales, founder of TherapyLog.</strong> Not a clinician.
       Last reviewed 8 September 2026. The calculator on this page runs the same code as the app;

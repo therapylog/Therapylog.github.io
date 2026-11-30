@@ -425,6 +425,30 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
 /* The share card (?og=1) in the one face. */
 .og h2{font-family:var(--font-ui);font-weight:500;font-size:58px;letter-spacing:-0.03em;line-height:1.08}
 .og-kicker{font-weight:500;letter-spacing:0.08em}
+
+/* W3: an article page's column and its sidebar. Below 960 the sidebar goes:
+   the page's own call to open the app stays in the article. */
+main.wrap>.ref-grid{max-width:none;display:grid;grid-template-columns:minmax(0,720px) minmax(260px,300px);gap:56px;align-items:start}
+.ref-main{min-width:0}
+.ref-main>*{max-width:720px}
+.ref-side{position:sticky;top:24px;display:flex;flex-direction:column;gap:14px;font-size:14.5px;line-height:1.5}
+.ref-side .shared{display:flex;flex-direction:column;gap:14px}
+.ref-box{padding:16px 18px;border-radius:var(--radius-lg);background:var(--color-surface);border:1px solid var(--color-divider)}
+.ref-label{font-size:13px;font-weight:500;color:var(--color-accent-300);margin:0 0 8px}
+.ref-toc ul,.ref-related ul{list-style:none;margin:0;padding:0}
+.ref-toc li{margin:0}
+.ref-toc a{display:block;padding:6px 0;color:var(--color-text);text-decoration:none;font-size:14px;line-height:1.4}
+.ref-toc a:hover{color:var(--color-accent)}
+.ref-track{border-color:color-mix(in srgb,var(--color-accent) 40%,transparent)}
+.ref-track-h{font-size:17px;font-weight:500;color:var(--color-text);margin:0 0 6px}
+.ref-track p{font-size:14px;color:var(--text2);margin:0 0 14px}
+.ref-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--color-accent);color:var(--color-accent);font-weight:500;text-decoration:none}
+.ref-btn:hover{background:color-mix(in srgb,var(--color-accent) 12%,transparent);text-decoration:none}
+.ref-related{padding:2px 4px}
+.ref-related a{display:block;padding:5px 0;color:var(--color-text);text-decoration:none}
+.ref-related a:hover{color:var(--color-accent)}
+h2[data-toc]{scroll-margin-top:16px}
+@media (max-width:960px){main.wrap>.ref-grid{display:block}.ref-side{display:none}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script></head>
 <body>
@@ -441,6 +465,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
   </div></header>
   <main class="wrap">
     <div class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/compounds/">Compounds</a> &rsaquo; Creatine Monohydrate</div>
+<div class="ref-grid"><div class="ref-main">
 <!--tl:c-->    <h1>Creatine monohydrate: the most studied supplement there is, and the lab result it ruins</h1>
 
     <p class="lede">Almost everything about creatine is settled, which is rare enough to be worth saying plainly. The part worth a page is the one nobody mentions: it changes a routine blood result in a way that gets misread as kidney damage.</p>
@@ -459,22 +484,22 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </dl>
     </div>
 
-    <h2>What it does, and what the evidence actually supports</h2>
+    <h2 id="what-it-does-and-what-the-evidence-actually-supports" data-toc>What it does, and what the evidence actually supports</h2>
     <p><span class="ev ev-est">Established clinical use</span> Creatine is stored in muscle as phosphocreatine, which donates a phosphate to regenerate ATP during short, maximal efforts. Supplementation raises muscle phosphocreatine stores by roughly twenty per cent, and the downstream effect &mdash; improved performance in repeated high-intensity efforts, and greater training adaptation over time &mdash; is among the best-replicated findings in sports science. Several hundred trials, decades of use, consistent direction.</p>
     <p><span class="ev ev-off">Off-label or community practice</span> The newer claims are less settled but not baseless. Cognitive effects appear in trials under conditions of stress &mdash; sleep deprivation, hypoxia, mental fatigue &mdash; more consistently than in rested healthy people. Effects in vegetarians, who start with lower stores, tend to be larger across the board. Preservation of lean mass during a caloric deficit has reasonable support. None of these are on the same footing as the performance data, and describing them as if they were is the usual overreach.</p>
     <p>Loading is optional. Twenty grams a day for a week saturates muscle faster; three to five grams a day gets to the same saturation in three or four weeks with far less gastrointestinal upset. The app&rsquo;s own rows say exactly that.</p>
 
-    <h2>The creatinine problem</h2>
+    <h2 id="the-creatinine-problem" data-toc>The creatinine problem</h2>
     <p><span class="ev ev-est">Established clinical use</span> Creatine degrades to creatinine at a steady rate, and serum creatinine is what laboratories use to estimate kidney function. Supplementing creatine therefore raises serum creatinine and lowers a calculated eGFR &mdash; without anything having happened to the kidney. The rise is real; the interpretation is wrong.</p>
     <p>This is not a curiosity. It is one of the more common ways a healthy person gets referred for renal workup, and it is entirely avoidable by telling whoever ordered the test. The app puts it on the monitoring note for this compound specifically, and it is the single most useful thing on this page: if you supplement creatine, say so before a metabolic panel, and say it again if anyone raises an eGFR with you. Cystatin C is a kidney marker that creatine does not disturb, and it is the usual way to settle the question if it arises.</p>
     <p>The kidney concern itself &mdash; that creatine harms renal function &mdash; has been examined repeatedly in people with healthy kidneys and has not been found. Existing kidney disease is a different conversation and one for the clinician managing it.</p>
 
-    <h2>The rest of the practical detail</h2>
+    <h2 id="the-rest-of-the-practical-detail" data-toc>The rest of the practical detail</h2>
     <p>The initial weight gain is intramuscular water, not fat and not subcutaneous fluid, and it arrives in the first week or two. Anyone tracking body composition through a scale will see it and misread it, which is worth knowing in advance rather than discovering.</p>
     <p>Monohydrate is the form with the evidence. The alternatives &mdash; hydrochloride, ethyl ester, buffered preparations &mdash; are sold on solubility or absorption claims and none has demonstrated superiority on an outcome. Paying more for one is paying for marketing. Since these are supplements rather than drugs, content varies with the manufacturer; this site names no brand and no testing service.</p>
     <p>Non-responders exist &mdash; people whose muscle stores are already near saturated from diet get little further benefit &mdash; and that is a real phenomenon rather than an excuse. Anyone with kidney disease, or on medication that affects renal function, should be having this conversation with their clinician rather than treating it as a consumer-goods decision.</p>
 
-    <h2>The dosing rows the app records</h2>
+    <h2 id="the-dosing-rows-the-app-records" data-toc>The dosing rows the app records</h2>
 
     <p><span class="ev ev-off">Off-label or community practice</span> Reproduced from the app&rsquo;s reference so you can
       see what it holds, not as a recommendation. Which row applies to a particular person, if
@@ -492,7 +517,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </table>
     </div>
 
-    <h2>What the app monitors alongside it</h2>
+    <h2 id="what-the-app-monitors-alongside-it" data-toc>What the app monitors alongside it</h2>
 
     <p>The panel below is the app&rsquo;s own monitoring note for Creatine Monohydrate,
       verbatim. None of the analytes it names has a page here yet.</p>
@@ -503,7 +528,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       </dl>
     </div>
 
-    <h2>Drawbacks and risks the app records</h2>
+    <h2 id="drawbacks-and-risks-the-app-records" data-toc>Drawbacks and risks the app records</h2>
 
     <p>From the app&rsquo;s own entry, and unusually mild: for a compound this well studied, the drawback list is mostly about measurement artefacts and expectations.</p>
 
@@ -523,7 +548,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       weigh it against your history, your other medications and your bloodwork.</p>
     </div>
 
-    <h2>Questions people actually ask</h2>
+    <h2 id="questions-people-actually-ask" data-toc>Questions people actually ask</h2>
 
     <h3>Does creatine damage the kidneys?</h3>
     <p>Not in people with healthy kidneys — that has been looked at repeatedly. What it does is raise
@@ -539,7 +564,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
     <p>That you supplement creatine, before the draw. If an eGFR has already come back low, cystatin
          C is a kidney marker creatine does not affect and is the usual way to settle it.</p>
 
-    <h2>Where the load-bearing numbers come from</h2>
+    <h2 id="where-the-load-bearing-numbers-come-from" data-toc>Where the load-bearing numbers come from</h2>
 
     <p>Named rather than linked. Publisher URLs move, and a citation that resolves to a
       404 two years from now is worse than one you can search for by name &mdash; every entry
@@ -560,6 +585,7 @@ body.og-card .site-head,body.og-card .site-foot{display:none}
       <a href="/app?utm_source=tools&amp;utm_medium=web&amp;utm_campaign=compound-creatine-monohydrate"
          id="tl-cta" data-campaign="compound-creatine-monohydrate">Save this dose to your log</a>
     </div><!--/tl:c-->
+</div><aside class="ref-side" aria-label="On this page and related"><div class="shared"><nav class="ref-box ref-toc" aria-label="On this page"><p class="ref-label">On this page</p><ul><li><a href="#what-it-does-and-what-the-evidence-actually-supports">What it does, and what the evidence actually supports</a></li><li><a href="#the-creatinine-problem">The creatinine problem</a></li><li><a href="#the-rest-of-the-practical-detail">The rest of the practical detail</a></li><li><a href="#the-dosing-rows-the-app-records">The dosing rows the app records</a></li><li><a href="#what-the-app-monitors-alongside-it">What the app monitors alongside it</a></li><li><a href="#drawbacks-and-risks-the-app-records">Drawbacks and risks the app records</a></li><li><a href="#questions-people-actually-ask">Questions people actually ask</a></li><li><a href="#where-the-load-bearing-numbers-come-from">Where the load-bearing numbers come from</a></li></ul></nav><div class="ref-box ref-track"><p class="ref-track-h">Track it in TherapyLog</p><p>Log doses and sites, see the estimated level, and check it against your stack.</p><a class="ref-btn" href="/app">Open the app</a></div></div></aside></div>
     <div class="byline">
       <p><strong>Built by Joel Gonzales, founder of TherapyLog.</strong> Not a clinician.
       Last reviewed 8 September 2026. The calculator on this page runs the same code as the app;
