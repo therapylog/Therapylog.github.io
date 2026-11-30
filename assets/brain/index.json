@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated": "1c5a6cc3400d1e40",
+ "generated": "3967779a0734f8d7",
  "counts": {
   "compound": 131,
   "marker": 100,
@@ -10,7 +10,7 @@
   "referral": 3,
   "storage": 6,
   "interaction": 53,
-  "template": 17
+  "template": 20
  },
  "entries": [
   {
@@ -9564,7 +9564,7 @@
     "tb500",
     "tb 500"
    ],
-   "text": "Injury Recovery Protocol — Beginner, 8-12 weeks\n\nThe most validated peptide protocol for accelerating healing from tendon, ligament, muscle, or gut injury. No hormones required.\n\nCompounds:\n• BPC-157: 500mcg/day — 250mcg AM + 250mcg PM SubQ near injury (For gut issues use oral route. For musculoskeletal inject near the injury site.)\n• TB-500: 2.5mg loading — Twice weekly for 4-6 weeks, then once weekly (Systemic complement to BPC-157. Promotes cell migration throughout the body.)\n\nPCT: No PCT needed — no hormonal suppression.\n\nBloodwork: No specific labs required. Optional: inflammatory markers (CRP, ESR) to track progress.\n\nNotes: This stack is the most studied peptide combination for injury healing. Allow 2-4 weeks for initial response. Can run longer than most protocols given low risk profile.",
+   "text": "Injury Recovery Protocol — Beginner, 8-12 weeks\n\nA peptide-only protocol reported in clinic and community practice for tendon, ligament, muscle or gut injury. Almost all of the evidence for both peptides comes from animal studies; human data are very limited. No hormones.\n\nCompounds:\n• BPC-157: 500mcg/day — 250mcg AM + 250mcg PM SubQ near injury (For gut issues use oral route. For musculoskeletal inject near the injury site.)\n• TB-500: 2.5mg loading — Twice weekly for 4-6 weeks, then once weekly (Systemic complement to BPC-157. Promotes cell migration throughout the body.)\n\nPCT: No PCT needed — no hormonal suppression.\n\nBloodwork: No specific labs required. Optional: inflammatory markers (CRP, ESR) to track progress.\n\nNotes: The doses are those reported in the literature and in clinic protocols, not from a drug label: neither peptide is FDA-approved. Allow 2-4 weeks before judging any response. Your physician decides whether and how you take them.",
    "route": {
     "view": "protocol",
     "template": "peptide-recovery"
@@ -9615,7 +9615,7 @@
     "bpc157",
     "bpc 157"
    ],
-   "text": "Body Recomposition Stack — Intermediate, 12-16 weeks\n\nComprehensive fat loss and muscle building protocol combining hormonal optimization, GH axis support, and metabolic enhancement.\n\nCompounds:\n• Testosterone Cypionate: 200mg/week — 100mg twice weekly (Mon/Thu) (Supraphysiological dose to support muscle during caloric deficit.)\n• CJC-1295: 200mcg — Twice daily fasted (AM + pre-bed) (GH optimization for fat oxidation and recovery.)\n• Ipamorelin: 200mcg — Twice daily fasted with CJC-1295 (Pair with CJC-1295 always.)\n• Tirzepatide: Start 2.5mg/week — Weekly SubQ — titrate by 2.5mg every 4 weeks (Appetite control and insulin sensitization. Titrate slowly.)\n• BPC-157: 250mcg twice daily — SubQ — helps gut during GLP-1 initiation (Reduces GI side effects during Tirzepatide titration.)\n\nPCT: HCG 500IU 3x/week final 2 weeks of cycle, then Nolvadex 40/40/20/20/20/20mg + Clomid 50/50/25/25mg.\n\nBloodwork: Baseline, 6-8 weeks, end of cycle. Add IGF-1, HbA1c, fasting glucose for GLP-1 monitoring.\n\nNotes: Minimum 1g protein per lb body weight. Resistance training essential — GLP-1 without training causes significant muscle loss.",
+   "text": "Body Recomposition Stack — Intermediate, 12-16 weeks\n\nComprehensive fat loss and muscle building protocol combining hormonal optimization, GH axis support, and metabolic enhancement.\n\nCompounds:\n• Testosterone Cypionate: 200mg/week — 100mg twice weekly (Mon/Thu) (Supraphysiological dose to support muscle during caloric deficit.)\n• CJC-1295: 200mcg — Twice daily fasted (AM + pre-bed) (GH optimization for fat oxidation and recovery.)\n• Ipamorelin: 200mcg — Twice daily fasted with CJC-1295 (Pair with CJC-1295 always.)\n• Tirzepatide: 2.5mg/week to start — Weekly SubQ — label titration: 2.5 mg for 4 weeks, then up 2.5 mg no sooner than every 4 weeks; maintenance 5, 10 or 15 mg (max 15 mg) (The steps on the FDA label (Zepbound, Mounjaro): 2.5 mg is a starting dose, not a maintenance dose. Your physician sets the steps.)\n• BPC-157: 250mcg twice daily — SubQ — helps gut during GLP-1 initiation (Reduces GI side effects during Tirzepatide titration.)\n\nPCT: HCG 500IU 3x/week final 2 weeks of cycle, then Nolvadex 40/40/20/20/20/20mg + Clomid 50/50/25/25mg.\n\nBloodwork: Baseline, 6-8 weeks, end of cycle. Add IGF-1, HbA1c, fasting glucose for GLP-1 monitoring.\n\nNotes: Minimum 1g protein per lb body weight. Resistance training essential — GLP-1 without training causes significant muscle loss.",
    "route": {
     "view": "protocol",
     "template": "recomp-full"
@@ -9668,7 +9668,7 @@
     "cjc 1295",
     "ipamorelin"
    ],
-   "text": "Aggressive Fat Loss — Intermediate, 6-12 months\n\nMaximum fat loss protocol with muscle preservation. GLP-1 agent as primary driver with hormonal and GH support.\n\nCompounds:\n• Tirzepatide: Start 2.5mg/week — Weekly SubQ — titrate to 10-15mg over 3 months (Best-in-class fat loss. Slow titration minimizes nausea.)\n• Testosterone Cypionate: 150-200mg/week — Twice weekly (Critical for muscle preservation during aggressive deficit.)\n• CJC-1295: 200mcg — Twice daily fasted (GH directly stimulates lipolysis — amplifies fat loss.)\n• Ipamorelin: 200mcg — Twice daily fasted with CJC-1295 (Pair with CJC-1295.)\n\nPCT: Nolvadex 40/40/20/20/20/20mg + Clomid 50/50/25/25mg if running performance-level testosterone.\n\nBloodwork: HbA1c, fasting glucose, lipids, liver enzymes, body composition monthly for first 3 months.\n\nNotes: GLP-1 results compound over 6-12 months. Minimum 1g protein per lb body weight. Resistance training 3-4x per week non-negotiable.",
+   "text": "Aggressive Fat Loss — Intermediate, 6-12 months\n\nMaximum fat loss protocol with muscle preservation. GLP-1 agent as primary driver with hormonal and GH support.\n\nCompounds:\n• Tirzepatide: 2.5mg/week to start — Weekly SubQ — label titration: 2.5 mg for 4 weeks, then up 2.5 mg no sooner than every 4 weeks; maintenance 5, 10 or 15 mg (max 15 mg) (The steps on the FDA label (Zepbound, Mounjaro): reaching 15 mg takes at least 20 weeks. Slow steps reduce nausea. Your physician sets the steps.)\n• Testosterone Cypionate: 150-200mg/week — Twice weekly (Critical for muscle preservation during aggressive deficit.)\n• CJC-1295: 200mcg — Twice daily fasted (GH directly stimulates lipolysis — amplifies fat loss.)\n• Ipamorelin: 200mcg — Twice daily fasted with CJC-1295 (Pair with CJC-1295.)\n\nPCT: Nolvadex 40/40/20/20/20/20mg + Clomid 50/50/25/25mg if running performance-level testosterone.\n\nBloodwork: HbA1c, fasting glucose, lipids, liver enzymes, body composition monthly for first 3 months.\n\nNotes: GLP-1 results compound over 6-12 months. Minimum 1g protein per lb body weight. Resistance training 3-4x per week non-negotiable.",
    "route": {
     "view": "protocol",
     "template": "fat-loss"
@@ -9812,6 +9812,68 @@
    }
   },
   {
+   "id": "template:sema-label",
+   "kind": "template",
+   "title": "Semaglutide: label titration",
+   "subtitle": "Prescription · 16 weeks to the maintenance dose",
+   "terms": [
+    "semaglutide: label titration",
+    "semaglutidelabeltitration",
+    "semaglutide label titration",
+    "sema-label",
+    "semalabel",
+    "sema label",
+    "semaglutide"
+   ],
+   "text": "Semaglutide: label titration — Prescription, 16 weeks to the maintenance dose\n\nThe weekly steps on the Wegovy (semaglutide) label for chronic weight management. A prescription drug: your physician prescribes it and decides the steps.\n\nCompounds:\n• Semaglutide: 0.25mg/week to start — Weekly SubQ — label titration: 0.25 → 0.5 → 1 → 1.7 → 2.4 mg, 4 weeks at each step (From the FDA label: 2.4 mg weekly from week 17 is the maintenance dose; if a step is not tolerated, the label allows waiting 4 weeks before the next. Same day each week.)\n\nPCT: N/A.\n\nBloodwork: As your physician orders; commonly HbA1c, fasting glucose, lipids and kidney function.\n\nNotes: Source: Wegovy (semaglutide) injection, FDA prescribing information. TherapyLog records the steps; it does not prescribe them.",
+   "route": {
+    "view": "protocol",
+    "template": "sema-label"
+   }
+  },
+  {
+   "id": "template:tirz-label",
+   "kind": "template",
+   "title": "Tirzepatide: label titration",
+   "subtitle": "Prescription · 4 weeks per step, 20 weeks to 15 mg",
+   "terms": [
+    "tirzepatide: label titration",
+    "tirzepatidelabeltitration",
+    "tirzepatide label titration",
+    "tirz-label",
+    "tirzlabel",
+    "tirz label",
+    "tirzepatide"
+   ],
+   "text": "Tirzepatide: label titration — Prescription, 4 weeks per step, 20 weeks to 15 mg\n\nThe weekly steps on the Zepbound and Mounjaro (tirzepatide) labels. A prescription drug: your physician prescribes it and decides the steps.\n\nCompounds:\n• Tirzepatide: 2.5mg/week to start — Weekly SubQ — label titration: 2.5 mg for 4 weeks, then up 2.5 mg no sooner than every 4 weeks; maintenance 5, 10 or 15 mg (max 15 mg) (From the FDA label: 2.5 mg is a starting dose, not a maintenance dose. Same day each week.)\n\nPCT: N/A.\n\nBloodwork: As your physician orders; commonly HbA1c, fasting glucose, lipids and kidney function.\n\nNotes: Source: Zepbound (tirzepatide) injection, FDA prescribing information. TherapyLog records the steps; it does not prescribe them.",
+   "route": {
+    "view": "protocol",
+    "template": "tirz-label"
+   }
+  },
+  {
+   "id": "template:bpc-reported",
+   "kind": "template",
+   "title": "BPC-157: reported starting protocol",
+   "subtitle": "Research · 4-6 weeks",
+   "terms": [
+    "bpc-157: reported starting protocol",
+    "bpc157reportedstartingprotocol",
+    "bpc 157 reported starting protocol",
+    "bpc-reported",
+    "bpcreported",
+    "bpc reported",
+    "bpc-157",
+    "bpc157",
+    "bpc 157"
+   ],
+   "text": "BPC-157: reported starting protocol — Research, 4-6 weeks\n\nBPC-157 alone, at the starting dose reported in the literature and clinic protocols. It is not FDA-approved, and almost all of the evidence comes from animal studies.\n\nCompounds:\n• BPC-157: 250mcg/day — SubQ daily (The Library's literature-reported starting row: 200-250 mcg once daily for 4-6 weeks. There is no drug label; human data are limited to small pilot studies.)\n\nPCT: No PCT needed: no hormonal suppression.\n\nBloodwork: No specific labs; ask your physician what to check.\n\nNotes: See BPC-157 in the Library for the evidence and its limits. TherapyLog records what you take; it does not recommend it.",
+   "route": {
+    "view": "protocol",
+    "template": "bpc-reported"
+   }
+  },
+  {
    "id": "template:female-trt",
    "kind": "template",
    "title": "Female Testosterone Optimization",
@@ -9877,7 +9939,7 @@
     "bpc157",
     "bpc 157"
    ],
-   "text": "Female GLP-1 + Hormone Protocol — Intermediate, 6-12 months\n\nGLP-1 agent combined with female hormone support for sustainable fat loss while preserving lean mass and hormonal balance.\n\nCompounds:\n• Semaglutide: Start 0.25mg/week — Weekly SubQ — titrate by 0.25mg every 4 weeks to max 2.4mg (Slow titration essential. Female patients often achieve good results at lower doses than male patients.)\n• Testosterone Cypionate: 10-15mg/week — Weekly SubQ (Critical for muscle preservation during GLP-1 weight loss. Low female dose.)\n• BPC-157: 250mcg/day — SubQ daily (Reduces GI side effects during GLP-1 titration and supports gut healing.)\n\nPCT: N/A — ongoing protocols.\n\nBloodwork: HbA1c, fasting glucose, lipids, liver enzymes, Free T, E2 every 6-8 weeks. Body composition monthly.\n\nNotes: Minimum 1g protein per lb body weight. Resistance training essential — GLP-1 without training causes significant muscle loss in women. Monitor hair loss — GLP-1 agents can cause telogen effluvium in women.",
+   "text": "Female GLP-1 + Hormone Protocol — Intermediate, 6-12 months\n\nGLP-1 agent combined with female hormone support for sustainable fat loss while preserving lean mass and hormonal balance.\n\nCompounds:\n• Semaglutide: 0.25mg/week to start — Weekly SubQ — label titration: 0.25 → 0.5 → 1 → 1.7 → 2.4 mg, 4 weeks at each step (The steps on the FDA label (Wegovy, chronic weight management); 2.4 mg weekly is the maintenance dose, and the label allows a step to wait 4 weeks if it is not tolerated. Your physician sets the steps.)\n• Testosterone Cypionate: 10-15mg/week — Weekly SubQ (Critical for muscle preservation during GLP-1 weight loss. Low female dose.)\n• BPC-157: 250mcg/day — SubQ daily (Reduces GI side effects during GLP-1 titration and supports gut healing.)\n\nPCT: N/A — ongoing protocols.\n\nBloodwork: HbA1c, fasting glucose, lipids, liver enzymes, Free T, E2 every 6-8 weeks. Body composition monthly.\n\nNotes: Minimum 1g protein per lb body weight. Resistance training essential — GLP-1 without training causes significant muscle loss in women. Monitor hair loss — GLP-1 agents can cause telogen effluvium in women.",
    "route": {
     "view": "protocol",
     "template": "female-glp1"

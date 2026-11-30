@@ -261,6 +261,19 @@ const closeUpgrade = (page) => page.evaluate(() => { const o = document.getEleme
       'PCT builder', 'Body composition', 'Symptom patterns', 'Combined syringe', 'Stack builder', 'Side effects guide']), list.map((r) => r.title).join(', '));
     t('  with the counts from the app\'s own lists', list[0].sub === nIx + ' rules, checked against your stack' && list[1].sub === nTpl + ' starting points for a stack',
       list[0].sub + ' / ' + list[1].sub);
+    /* The templates: six peptide-only ones free, the three from a checkable
+       source among them, each reading as the schedule its line says. */
+    const tpl = await page.evaluate(() => {
+      const env = tlEnv(), rule = (id) => { const t = TEMPLATES.find((x) => x.id === id); const c = tlTemplateProtocol(t, '2026-11-01', env).compounds[0]; return JSON.stringify(c.rule) + ' ' + c.dose.text; };
+      return { free: TEMPLATES.filter((t) => t.free).map((t) => t.id), sema: rule('sema-label'), tirz: rule('tirz-label'), bpc: rule('bpc-reported'),
+        lines: TEMPLATES.flatMap((t) => t.compounds.map((c) => c.freq)).filter((f) => /Semaglutide|Tirzepatide|titrat/i.test(f)) };
+    });
+    t('six free templates, the peptide-only ones, the label and literature ones among them', JSON.stringify(tpl.free.slice().sort()) ===
+      JSON.stringify(['bpc-reported', 'female-peptides', 'gh-antiaging', 'peptide-recovery', 'sema-label', 'tirz-label']), JSON.stringify(tpl.free));
+    t('  semaglutide and tirzepatide read as weekly, BPC-157 as daily, at their starting doses', /^\{"weekdays":\[\d\]\} 0\.25mg\/week to start$/.test(tpl.sema) &&
+      /^\{"weekdays":\[\d\]\} 2\.5mg\/week to start$/.test(tpl.tirz) && tpl.bpc === '{"daily":true} 250mcg/day', JSON.stringify(tpl));
+    t('  and every titration line says the label\'s steps', tpl.lines.length >= 4 && tpl.lines.every((f) => /label titration/.test(f)) &&
+      !tpl.lines.some((f) => /by 0\.25mg every 4 weeks|over 3 months/.test(f)), JSON.stringify(tpl.lines));
     const tags = Object.fromEntries(list.map((r) => [r.title, r.tags.join(',')]));
     t('  Pro on the gated tools, "Some Pro" on templates, nothing on the free ones', tags['Steady state'] === 'Pro' && tags['Cost and supply'] === 'Pro' && tags['PCT builder'] === 'Pro' &&
       tags['Symptom patterns'] === 'Pro' && tags['Protocol templates'] === 'Some Pro' && ['Interaction checker', 'Body composition', 'Combined syringe', 'Stack builder', 'Side effects guide'].every((x) => tags[x] === ''),

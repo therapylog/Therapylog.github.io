@@ -23,7 +23,7 @@ var TL_PRO_FEATURES = [
   { icon: 'chart-line-up', title: 'Trends across panels', sub: 'Changes between panels, and a report PDF for your physician' },
   { icon: 'drop-half', title: 'Supply that counts itself', sub: 'Doses left per vial, refill alerts and monthly cost' },
   { icon: 'pulse', title: 'Patterns', sub: 'Symptom and blood pressure logs against dose changes' },
-  { icon: 'wave-sine', title: 'Planning tools', sub: 'Steady state, stacking and 17 protocol templates' },
+  { icon: 'wave-sine', title: 'Planning tools', sub: 'Steady state, stacking and the protocol templates' },
   { icon: 'sparkle', title: 'Assistant and lab scanner', sub: 'Questions about your own log; scan a printed report' }
 ];
 

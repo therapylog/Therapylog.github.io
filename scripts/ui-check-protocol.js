@@ -303,11 +303,13 @@ const fitDetail = (f) => JSON.stringify(f).slice(0, 300);
     const free = tpl.cards.filter((c) => c.tag === 'Free'), locked = tpl.cards.filter((c) => c.tag === 'Pro');
     t('free: templates open without the upgrade screen', tpl.route === 'library/templates' && !tpl.overlay, JSON.stringify([tpl.route, tpl.overlay]));
     t('  the peptide-only templates come first, marked Free, with their doses and a Load button',
-      free.length === 3 && tpl.cards.slice(0, 3).every((c) => c.tag === 'Free' && c.load && c.doses) &&
-      free.map((c) => c.name).join('|') === '🩹 Injury Recovery Protocol|⏳ Anti-Aging GH Protocol|🧬 Female Peptide Protocol', free.map((c) => c.name).join('|'));
-    t('  every other template says Pro, names its compounds, and shows no doses', locked.length === tpl.cards.length - 3 &&
+      free.length === 6 && tpl.cards.slice(0, 6).every((c) => c.tag === 'Free' && c.load && c.doses) &&
+      free.map((c) => c.name.replace(/^[^A-Za-z0-9]+/, '')).join('|') ===
+        'Injury Recovery Protocol|Anti-Aging GH Protocol|Semaglutide: label titration|Tirzepatide: label titration|BPC-157: reported starting protocol|Female Peptide Protocol',
+      free.map((c) => c.name).join('|'));
+    t('  every other template says Pro, names its compounds, and shows no doses', locked.length === tpl.cards.length - 6 &&
       locked.every((c) => !c.load && !c.doses), JSON.stringify(locked.filter((c) => c.load || c.doses)).slice(0, 200));
-    await page.click('#template-list .card:nth-child(4) button');
+    await page.click('#template-list .card:nth-child(7) button');
     await page.waitForTimeout(200);
     t('  and unlocking one opens the upgrade screen', await page.evaluate(() => !!document.getElementById('tl-upgrade-overlay')));
     await page.evaluate(() => { const o = document.getElementById('tl-upgrade-overlay'); if (o) o.remove(); });

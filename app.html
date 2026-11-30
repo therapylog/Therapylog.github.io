@@ -8757,7 +8757,7 @@ var TL_PRO_FEATURES = [
   { icon: 'chart-line-up', title: 'Trends across panels', sub: 'Changes between panels, and a report PDF for your physician' },
   { icon: 'drop-half', title: 'Supply that counts itself', sub: 'Doses left per vial, refill alerts and monthly cost' },
   { icon: 'pulse', title: 'Patterns', sub: 'Symptom and blood pressure logs against dose changes' },
-  { icon: 'wave-sine', title: 'Planning tools', sub: 'Steady state, stacking and 17 protocol templates' },
+  { icon: 'wave-sine', title: 'Planning tools', sub: 'Steady state, stacking and the protocol templates' },
   { icon: 'sparkle', title: 'Assistant and lab scanner', sub: 'Questions about your own log; scan a printed report' }
 ];
 
@@ -14739,14 +14739,14 @@ notes:"Do NOT add anastrozole until you have bloodwork showing elevated E2 AND s
 },
 { id:"peptide-recovery", free:true, icon:"🩹", name:"Injury Recovery Protocol", duration:"8-12 weeks", level:"Beginner",
 color:"#3bc4ff",
-desc:"The most validated peptide protocol for accelerating healing from tendon, ligament, muscle, or gut injury. No hormones required.",
+desc:"A peptide-only protocol reported in clinic and community practice for tendon, ligament, muscle or gut injury. Almost all of the evidence for both peptides comes from animal studies; human data are very limited. No hormones.",
 compounds:[
 {name:"BPC-157",dose:"500mcg/day",freq:"250mcg AM + 250mcg PM SubQ near injury",notes:"For gut issues use oral route. For musculoskeletal inject near the injury site."},
 {name:"TB-500",dose:"2.5mg loading",freq:"Twice weekly for 4-6 weeks, then once weekly",notes:"Systemic complement to BPC-157. Promotes cell migration throughout the body."},
 ],
 pct:"No PCT needed — no hormonal suppression.",
 bloodwork:"No specific labs required. Optional: inflammatory markers (CRP, ESR) to track progress.",
-notes:"This stack is the most studied peptide combination for injury healing. Allow 2-4 weeks for initial response. Can run longer than most protocols given low risk profile."
+notes:"The doses are those reported in the literature and in clinic protocols, not from a drug label: neither peptide is FDA-approved. Allow 2-4 weeks before judging any response. Your physician decides whether and how you take them."
 },
 { id:"gh-antiaging", free:true, icon:"⏳", name:"Anti-Aging GH Protocol", duration:"3 months on / 1 off", level:"Intermediate",
 color:"#a78bfa",
@@ -14766,7 +14766,7 @@ compounds:[
 {name:"Testosterone Cypionate",dose:"200mg/week",freq:"100mg twice weekly (Mon/Thu)",notes:"Supraphysiological dose to support muscle during caloric deficit."},
 {name:"CJC-1295",dose:"200mcg",freq:"Twice daily fasted (AM + pre-bed)",notes:"GH optimization for fat oxidation and recovery."},
 {name:"Ipamorelin",dose:"200mcg",freq:"Twice daily fasted with CJC-1295",notes:"Pair with CJC-1295 always."},
-{name:"Tirzepatide",dose:"Start 2.5mg/week",freq:"Weekly SubQ — titrate by 2.5mg every 4 weeks",notes:"Appetite control and insulin sensitization. Titrate slowly."},
+{name:"Tirzepatide",dose:"2.5mg/week to start",freq:"Weekly SubQ — label titration: 2.5 mg for 4 weeks, then up 2.5 mg no sooner than every 4 weeks; maintenance 5, 10 or 15 mg (max 15 mg)",notes:"The steps on the FDA label (Zepbound, Mounjaro): 2.5 mg is a starting dose, not a maintenance dose. Your physician sets the steps."},
 {name:"BPC-157",dose:"250mcg twice daily",freq:"SubQ — helps gut during GLP-1 initiation",notes:"Reduces GI side effects during Tirzepatide titration."},
 ],
 pct:"HCG 500IU 3x/week final 2 weeks of cycle, then Nolvadex 40/40/20/20/20/20mg + Clomid 50/50/25/25mg.",
@@ -14793,7 +14793,7 @@ notes:"Lifestyle fundamentals are non-negotiable: 7-9 hours sleep, resistance tr
 color:"#f472b6",
 desc:"Maximum fat loss protocol with muscle preservation. GLP-1 agent as primary driver with hormonal and GH support.",
 compounds:[
-{name:"Tirzepatide",dose:"Start 2.5mg/week",freq:"Weekly SubQ — titrate to 10-15mg over 3 months",notes:"Best-in-class fat loss. Slow titration minimizes nausea."},
+{name:"Tirzepatide",dose:"2.5mg/week to start",freq:"Weekly SubQ — label titration: 2.5 mg for 4 weeks, then up 2.5 mg no sooner than every 4 weeks; maintenance 5, 10 or 15 mg (max 15 mg)",notes:"The steps on the FDA label (Zepbound, Mounjaro): reaching 15 mg takes at least 20 weeks. Slow steps reduce nausea. Your physician sets the steps."},
 {name:"Testosterone Cypionate",dose:"150-200mg/week",freq:"Twice weekly",notes:"Critical for muscle preservation during aggressive deficit."},
 {name:"CJC-1295",dose:"200mcg",freq:"Twice daily fasted",notes:"GH directly stimulates lipolysis — amplifies fat loss."},
 {name:"Ipamorelin",dose:"200mcg",freq:"Twice daily fasted with CJC-1295",notes:"Pair with CJC-1295."},
@@ -18212,6 +18212,41 @@ compounds:[
 pct:"Nolvadex 40/40/20/20mg + Clomid 50/50/25/25mg if running above TRT dose.",
 bloodwork:"Baseline, 6 weeks, end of protocol. Focus on inflammatory markers (CRP, ESR), liver enzymes, hormone panel. Vitamin D levels (critical for tendon healing).",
 notes:"Follow a graduated loading protocol under physiotherapy guidance. Return to training too quickly is the most common mistake — peptides accelerate healing but do not eliminate the need for progressive rehabilitation. Ensure Vitamin D is optimal (60-80 ng/mL)."
+},
+/* Three templates whose steps come from a source anyone can check: the FDA
+   labels for semaglutide and tirzepatide, and for BPC-157 (no label exists)
+   the Library's own literature-reported starting row. Peptide-only, so free. */
+{ id:"sema-label", free:true, icon:"", name:"Semaglutide: label titration", duration:"16 weeks to the maintenance dose", level:"Prescription",
+color:"#fb923c",
+desc:"The weekly steps on the Wegovy (semaglutide) label for chronic weight management. A prescription drug: your physician prescribes it and decides the steps.",
+compounds:[
+{name:"Semaglutide",dose:"0.25mg/week to start",freq:"Weekly SubQ — label titration: 0.25 → 0.5 → 1 → 1.7 → 2.4 mg, 4 weeks at each step",notes:"From the FDA label: 2.4 mg weekly from week 17 is the maintenance dose; if a step is not tolerated, the label allows waiting 4 weeks before the next. Same day each week."},
+],
+pct:"N/A.",
+bloodwork:"As your physician orders; commonly HbA1c, fasting glucose, lipids and kidney function.",
+notes:"Source: Wegovy (semaglutide) injection, FDA prescribing information. TherapyLog records the steps; it does not prescribe them.",
+source:"https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=wegovy"
+},
+{ id:"tirz-label", free:true, icon:"", name:"Tirzepatide: label titration", duration:"4 weeks per step, 20 weeks to 15 mg", level:"Prescription",
+color:"#fb923c",
+desc:"The weekly steps on the Zepbound and Mounjaro (tirzepatide) labels. A prescription drug: your physician prescribes it and decides the steps.",
+compounds:[
+{name:"Tirzepatide",dose:"2.5mg/week to start",freq:"Weekly SubQ — label titration: 2.5 mg for 4 weeks, then up 2.5 mg no sooner than every 4 weeks; maintenance 5, 10 or 15 mg (max 15 mg)",notes:"From the FDA label: 2.5 mg is a starting dose, not a maintenance dose. Same day each week."},
+],
+pct:"N/A.",
+bloodwork:"As your physician orders; commonly HbA1c, fasting glucose, lipids and kidney function.",
+notes:"Source: Zepbound (tirzepatide) injection, FDA prescribing information. TherapyLog records the steps; it does not prescribe them.",
+source:"https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=zepbound"
+},
+{ id:"bpc-reported", free:true, icon:"", name:"BPC-157: reported starting protocol", duration:"4-6 weeks", level:"Research",
+color:"#3bc4ff",
+desc:"BPC-157 alone, at the starting dose reported in the literature and clinic protocols. It is not FDA-approved, and almost all of the evidence comes from animal studies.",
+compounds:[
+{name:"BPC-157",dose:"250mcg/day",freq:"SubQ daily",notes:"The Library's literature-reported starting row: 200-250 mcg once daily for 4-6 weeks. There is no drug label; human data are limited to small pilot studies."},
+],
+pct:"No PCT needed: no hormonal suppression.",
+bloodwork:"No specific labs; ask your physician what to check.",
+notes:"See BPC-157 in the Library for the evidence and its limits. TherapyLog records what you take; it does not recommend it."
 }
 ];
 TEMPLATES.push(...NEW_TEMPLATES);
@@ -20378,7 +20413,7 @@ notes:"All BHRT should be physician-supervised. Progestins (synthetic) are diffe
 color:"#fb923c",
 desc:"GLP-1 agent combined with female hormone support for sustainable fat loss while preserving lean mass and hormonal balance.",
 compounds:[
-{name:"Semaglutide",dose:"Start 0.25mg/week",freq:"Weekly SubQ — titrate by 0.25mg every 4 weeks to max 2.4mg",notes:"Slow titration essential. Female patients often achieve good results at lower doses than male patients."},
+{name:"Semaglutide",dose:"0.25mg/week to start",freq:"Weekly SubQ — label titration: 0.25 → 0.5 → 1 → 1.7 → 2.4 mg, 4 weeks at each step",notes:"The steps on the FDA label (Wegovy, chronic weight management); 2.4 mg weekly is the maintenance dose, and the label allows a step to wait 4 weeks if it is not tolerated. Your physician sets the steps."},
 {name:"Testosterone Cypionate",dose:"10-15mg/week",freq:"Weekly SubQ",notes:"Critical for muscle preservation during GLP-1 weight loss. Low female dose."},
 {name:"BPC-157",dose:"250mcg/day",freq:"SubQ daily",notes:"Reduces GI side effects during GLP-1 titration and supports gut healing."},
 ],

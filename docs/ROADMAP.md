@@ -120,3 +120,10 @@ The website does not depend on the app screens. It shares only the Phase 2 token
 ## 8. Parked
 
 - **iOS and Android store builds.** See `docs/STORE-BUILDS-NOTES.md`. Note: `therapylog-app/vendor/app.html` was last synced on **5 September**. It has none of #59's fixes, so the native apps run the September app until the store-build work syncs it.
+
+### Templates from a checkable source (done)
+
+- Semaglutide and tirzepatide titration lines now say the FDA label's steps (semaglutide 0.25 → 0.5 → 1 → 1.7 → 2.4 mg, 4 weeks each; tirzepatide 2.5 mg for 4 weeks, then up 2.5 mg no sooner than every 4 weeks, maintenance 5, 10 or 15 mg). The old lines ("titrate by 0.25mg every 4 weeks to max 2.4mg", "titrate to 10-15mg over 3 months") were wrong against the labels.
+- Three new free templates: semaglutide and tirzepatide label titrations (DailyMed links in each), and BPC-157 at the Library's literature-reported starting row. Six free templates in all, the peptide-only ones.
+- The injury-recovery template no longer calls itself "the most validated" or "low risk": almost all of its evidence is from animal studies, as the Library says.
+- Still open from the schedule work: a line the reader is unsure of should become a compound to check in the protocol model, and the every-N-days writer still writes a pulse.
