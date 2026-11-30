@@ -17,6 +17,10 @@ const SITE = 'https://therapylog.app';
 /* One review date for the whole generation. Passed in rather than computed, so
    the generator stays deterministic and --check can compare byte for byte. */
 
+/* The redesign's design tokens and Inter, from the app's own stylesheet, so
+   the site and the app cannot drift apart. */
+const TOKENS = require('fs').readFileSync(require('path').join(__dirname, '..', '..', 'src', 'ui', 'tokens.css'), 'utf8');
+
 const esc = (s) => String(s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
   .replace(/"/g, '&quot;');
@@ -180,16 +184,24 @@ const SITE_DISCLAIMER =
   'medical advice, diagnosis, or treatment. Always consult a qualified healthcare provider ' +
   'before starting, changing, or stopping any medical protocol.';
 
-function nav() {
-  return `    <nav class="topnav">
-      <a href="/">Home</a>
-      <a href="/tools/">Tools</a>
-      <a href="/markers/">Lab markers</a>
-      <a href="/compounds/">Compounds</a>
-      <a href="/guide">Guide</a>
-      <a class="cta" href="/app">Open the app</a>
-    </nav>`;
+/* The site's header: the five sections, the current one lit, chosen from the
+   page's canonical address. nav() stays for anything that still calls it. */
+const SECTIONS = [
+  { href: '/compounds/', label: 'Compounds' }, { href: '/markers/', label: 'Markers' },
+  { href: '/tools/', label: 'Tools' }, { href: '/guide', label: 'Guide' }, { href: '/pro', label: 'Pro' }
+];
+function siteHeader(canonical) {
+  const path = String(canonical || '').replace(SITE, '');
+  const links = SECTIONS.map((x) => `<a href="${x.href}"${path.indexOf(x.href) === 0 ? ' class="on" aria-current="true"' : ''}>${x.label}</a>`);
+  return `  <header class="site-head"><div class="site-head-in">
+    <a class="site-logo" href="/"><img src="/icons/logo-dark.svg" alt="TherapyLog" width="133" height="26"></a>
+    <nav class="site-nav" aria-label="Site">
+      ${links.join('\n      ')}
+    </nav>
+    <a class="site-cta" href="/app">Open the app</a>
+  </div></header>`;
 }
+function nav() { return siteHeader(''); }
 
 function crumbs(trail) {
   if (!trail || !trail.length) return '';
@@ -216,16 +228,25 @@ function disclaimer(includeCalc) {
     </div>`;
 }
 
-function legalFooter() {
-  return `    <div class="foot">
-      TherapyLog LLC &middot; Floresville, Texas &middot;
-      <a href="/privacy">Privacy Policy</a> &middot;
-      <a href="/health-data-privacy">Consumer Health Data</a> &middot;
-      <a href="/terms">Terms of Use</a> &middot;
-      <a href="/about/">About</a> &middot;
-      <a href="mailto:hello@therapylog.app">hello@therapylog.app</a>
-    </div>`;
+/* The site's footer. The legal links keep their words, which
+   validate-compliance checks on every public page. */
+function siteFooter() {
+  return `  <footer class="site-foot"><div class="site-foot-in">
+    <div class="site-foot-brand"><img src="/icons/logo-dark.svg" alt="TherapyLog" width="133" height="26">
+      <p>Records and presents. Not a medical device, and nothing here is medical advice. Your physician decides.</p></div>
+    <div><h2>Reference</h2><ul>
+      <li><a href="/compounds/">Compounds</a></li><li><a href="/markers/">Lab markers</a></li>
+      <li><a href="/tools/">Tools</a></li><li><a href="/sources/">Sources</a></li></ul></div>
+    <div><h2>Product</h2><ul>
+      <li><a href="/app">Open the app</a></li><li><a href="/pro">Pro</a></li><li><a href="/guide">Guide</a></li>
+      <li><a href="/download">Download</a></li><li><a href="/support">Support</a></li><li><a href="/about/">About</a></li></ul></div>
+    <div><h2>Legal</h2><ul>
+      <li><a href="/privacy">Privacy Policy</a></li><li><a href="/health-data-privacy">Consumer Health Data</a></li>
+      <li><a href="/terms">Terms of Use</a></li></ul></div>
+    <p class="site-foot-legal">&copy; 2026 TherapyLog LLC &middot; Floresville, Texas &middot; <a href="mailto:hello@therapylog.app">hello@therapylog.app</a></p>
+  </div></footer>`;
 }
+function legalFooter() { return siteFooter(); }
 
 /* "Save this dose to your log". The ?ref= forward exists because an affiliate
    can link to a tool page; a synthetic ref is never injected. */
@@ -252,13 +273,16 @@ function head(o) {
 <link rel="canonical" href="${o.canonical}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="TherapyLog"><meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta property="og:url" content="${o.canonical}"><meta property="og:image" content="${og}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="TherapyLog — hormone therapy and peptide protocol tracking"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${title}"><meta name="twitter:description" content="${desc}"><meta name="twitter:image" content="${og}">
 <link rel="icon" href="/icons/icon.svg?v=2026-08-30" type="image/svg+xml"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=2026-08-30"><meta name="theme-color" content="#0a0c0f">
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="/vendor/fonts/inter-latin-400.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* Lifted from app.html at build time by scripts/lib/app-source.js — do not edit
    here. Restyle the app and regenerate. */
 ${o.appCss}
 /* Page layout (scripts/page-templates/shell.js). */
 ${PAGE_CSS}
+/* The redesign: its tokens and Inter (src/ui/tokens.css), then the site's own layer. */
+${TOKENS}
+${SITE_CSS}
 </style>
 ${o.extraHead ? o.extraHead + '\n' : ''}<script defer src="/_vercel/insights/script.js"></script><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script></head>`;
 }
@@ -371,15 +395,14 @@ function page(o) {
   return [
     head(o),
     '<body>',
-    '  <div class="wrap">',
-    '    <div class="brand"><a href="/"><img src="/icons/logo-dark.svg" alt="TherapyLog"></a></div>',
-    nav(),
+    siteHeader(o.canonical),
+    '  <main class="wrap">',
     crumbs(o.trail && o.trail.length > 1 ? o.trail : null).replace(/\n$/, ''),
     mark(o.body.replace(/\s+$/, '')),
     byline(o.dateModified === undefined ? '' : o.reviewed),
     disclaimer(o.calcDisclaimer !== false),
-    legalFooter(),
-    '  </div>',
+    '  </main>',
+    siteFooter(),
     '  <script>',
     markScript(o.script),
     OG_SCRIPT,
@@ -391,9 +414,12 @@ function page(o) {
   ].filter((x) => x !== '').join('\n');
 }
 
+/* The site's own layer (src/site/site.css). */
+const SITE_CSS = require('fs').readFileSync(require('path').join(__dirname, '..', '..', 'src', 'site', 'site.css'), 'utf8').trim();
+
 module.exports = {
   AUTHOR, AUTHOR_ID, ORG_ID, SITE_ID, SITE, esc, PAGE_CSS,
   CALC_DISCLAIMER, SITE_DISCLAIMER,
-  nav, crumbs, byline, disclaimer, legalFooter, ctaBox, head, jsonLd, page, OG_SCRIPT,
+  nav, crumbs, byline, disclaimer, legalFooter, ctaBox, head, jsonLd, page, OG_SCRIPT, SITE_CSS, TOKENS, siteHeader, siteFooter,
   contentOf, withoutMarks
 };
