@@ -33,7 +33,7 @@ const CHECK = process.argv.includes('--check');
 /* The pages this covers. A hand-written page that should look like the site
    is added here; CI runs this script with --check. */
 const PAGES = [
-  'privacy.html', 'health-data-privacy.html', 'terms.html', 'support.html',
+  'index.html', 'privacy.html', 'health-data-privacy.html', 'terms.html', 'support.html',
   'partnership.html', '404.html', 'about/index.html', 'guide.html'
 ];
 

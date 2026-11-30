@@ -53,11 +53,27 @@ const markers = new Set([...regBlock.matchAll(/^\s*"?([a-zA-Z0-9_]+)"?\s*:\s*\{/
 
 const pkModeled = [...new Set([...app.matchAll(/"([a-z0-9_]+)":\{"hl":/g)].map((m) => m[1]))].length;
 
+/* The interaction rules: INTERACTIONS, plus NEW_INTERACTIONS pushed onto it. */
+function extractArray(source, marker) {
+  const i = source.indexOf(marker);
+  if (i < 0) return [];
+  let depth = 0;
+  for (let j = source.indexOf('[', i); j < source.length; j++) {
+    const c = source[j];
+    if (c === '[') depth++;
+    else if (c === ']') { depth--; if (!depth) return eval(source.slice(source.indexOf('[', i), j + 1)); }
+  }
+  return [];
+}
+const interactions = extractArray(app, 'const INTERACTIONS = [').length +
+  (/INTERACTIONS\.push\(\.\.\.NEW_INTERACTIONS\)/.test(app) ? extractArray(app, 'const NEW_INTERACTIONS = [').length : 0);
+
 t('found the encyclopedia', compounds.length > 100, compounds.length + ' compounds, ' + classCount + ' classes');
 t('found the marker registry', markers > 50, markers + ' markers');
 t('found the PK table', pkModeled > 40, pkModeled + ' modeled');
+t('found the interaction rules', interactions > 20, interactions + ' rules');
 
-const REAL = { compounds: compounds.length, markers, pkModeled, classes: classCount };
+const REAL = { compounds: compounds.length, markers, pkModeled, classes: classCount, interactions };
 
 /* ---- what the pages promise ---- */
 
@@ -90,12 +106,21 @@ const LABELS = [
   { re: /across\s+([0-9]+)\s+classifications/gi, key: 'classes' },
   { re: /([0-9]+)\s*<\/div><div class="[a-z-]*stat-label">Classifications</gi, key: 'classes' },
 ];
+/* The home page's stat band names what each number counts outright:
+   <span data-claim="markers">102</span>. */
+const CLAIMED = /data-claim="([a-zA-Z]+)">([0-9]+)</g;
 
 let claims = 0;
 PAGES.forEach((rel) => {
   const f = path.join(root, rel);
   if (!fs.existsSync(f)) return;
   const html = fs.readFileSync(f, 'utf8');
+  for (const m of html.matchAll(CLAIMED)) {
+    claims++;
+    const key = m[1], n = parseInt(m[2], 10);
+    t(`${rel}: claims ${n} ${key} (real ${REAL[key]})`, key in REAL && n <= REAL[key],
+      !(key in REAL) ? 'unknown claim ' + key : n > REAL[key] ? `OVER-CLAIM by ${n - REAL[key]}` : '');
+  }
   LABELS.forEach(({ re, key }) => {
     for (const m of html.matchAll(re)) {
       claims++;
