@@ -140,6 +140,11 @@ jobs:
       # assistant answer (stubbed) with where it came from; Clear; settings.
       - name: Ask
         run: node scripts/ui-check-ask.js
+      # Every screen, with a plan and without: no emoji icons, no browser
+      # dialogs or page errors, clickable elements usable by keyboard and
+      # screen reader; and no prompt/confirm/alert left in the source.
+      - name: Hardening
+        run: node scripts/ui-check-hardening.js
       # The schedule reader on the home screen: the one-time note on what now
       # reads differently, the "biweekly" question, the check on a schedule
       # nobody can read, the calendar file, and blood pressure validation.

@@ -402,6 +402,44 @@ function tlWrapLegacy(fnName) {
    (settings.js) and Tools (tools.js) are new screens now. */
 function tlDecorateLegacy() {}
 
+/* ---- old clickable elements ---------------------------------------------- */
+
+/* The old pages make some divs clickable (a drug in a list, a back arrow, a
+   card that opens the upgrade screen). A screen reader did not announce them
+   and a keyboard could not reach them. Under the shell each becomes a button
+   in all but tag: role="button", a tab stop, and Enter or Space clicks it,
+   including the ones the old code draws later. */
+var TL_CLICKABLE = 'div[onclick],span[onclick],li[onclick],td[onclick],tr[onclick],img[onclick]';
+function tlFixClickables(root) {
+  Array.prototype.forEach.call((root || document).querySelectorAll(TL_CLICKABLE), function (el) {
+    if (!el.hasAttribute('role')) el.setAttribute('role', 'button');
+    if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '0');
+  });
+  /* A button whose only content is "✕" is read out as "multiplication x":
+     it gets a name, its title or "Remove". */
+  Array.prototype.forEach.call((root || document).querySelectorAll('button:not([aria-label])'), function (b) {
+    if (b.textContent.trim() === '\u2715') b.setAttribute('aria-label', b.getAttribute('title') || 'Remove');
+  });
+}
+var tlFixPending = false;
+function tlWatchClickables() {
+  tlFixClickables(document);
+  if (window.MutationObserver) {
+    new MutationObserver(function () {
+      if (tlFixPending) return;
+      tlFixPending = true;
+      Promise.resolve().then(function () { tlFixPending = false; tlFixClickables(document); });
+    }).observe(document.body, { childList: true, subtree: true });
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    var el = e.target;
+    if (!el || !el.matches || !el.matches(TL_CLICKABLE) || el.getAttribute('role') !== 'button') return;
+    e.preventDefault();
+    el.click();
+  });
+}
+
 /* ---- start ------------------------------------------------------------- */
 
 function tlShellInit() {
@@ -428,6 +466,7 @@ function tlShellInit() {
   /* Saving measurements from Body's "Measure" goes back to Body (body.js). */
   if (typeof tlWrapSaveBody === 'function') tlWrapSaveBody();
   tlDecorateLegacy();
+  tlWatchClickables();
 
   document.addEventListener('click', function (e) {
     var el = e.target && e.target.closest ? e.target : null;

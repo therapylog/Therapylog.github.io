@@ -86,3 +86,11 @@ body.tl-shell .page .seg-btn.active{
 
 /* Empty states. */
 body.tl-shell .page .empty{color:var(--color-muted);font-size:14.5px;line-height:1.5}
+
+/* Emoji as icons stay out of the redesign. Where the old markup puts one in
+   an element of its own (an empty state's picture, a mood button's face, a
+   goal's badge), the element goes; the words beside it stay. */
+body.tl-shell .page .empty-icon,
+body.tl-shell .page .mood-btn>span:first-child,
+body.tl-shell .page .gi{display:none!important}
+body.tl-shell .page .mood-btn{min-height:44px}

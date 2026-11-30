@@ -28,3 +28,5 @@
 .tl-set-sheet-p{margin:0 0 12px;font-size:14.5px;line-height:1.5;color:var(--color-muted)}
 .tl-set-key{font-family:var(--font-mono,ui-monospace,Menlo,monospace);color:var(--color-text)}
 .tl-set-rounds .tl-cust-rounds{margin-top:12px}
+/* The supply sheet (tlSetSupply). */
+.tl-supply-err{min-height:20px;margin:8px 0 4px;font-size:13.5px;color:var(--color-danger)}

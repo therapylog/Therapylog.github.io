@@ -13,8 +13,8 @@ Sizes: **S** is part of one working session, **M** is about one session, **L** i
 | Schedule accuracy (section 1) | `main`, [#61](https://github.com/therapylog/Therapylog.github.io/pull/61), merged into the UI branch | **Live** since 22 November |
 | Phase 2: design foundation (tokens, fonts, icons, components) | UI branch, [#60](https://github.com/therapylog/Therapylog.github.io/pull/60) | Done, not live |
 | Phase 3: shell and navigation (five tabs, router, Ask bar, segments) | UI branch | Done, not live |
-| Phase 4: screens | UI branch | **8 of 18 screens done:** Onboarding 3d + 4b, Today 2a, Customize Home 2b, Round alert 2c, Log sheet 5a, Injection site 4a, Protocol 6a |
-| Phase 5: hardening | | Not started |
+| Phase 4: screens | UI branch | **Done:** every screen in the handoff (3a, 3b, 3c, 3d + 4b, 2a, 2b, 2c, 4a, 4c, 5a, 5b, 5c, 5d, 6a, 6b, 6c, 6d); the remaining old screens wear the design's tokens (`src/ui/legacy.css`) |
+| Phase 5: hardening | UI branch | **Release items done** (dialogs, clickable elements, emoji, checked by `scripts/ui-check-hardening.js`); removing the old code is after release |
 | Phase 6: website templates W1 to W6 | | Not started |
 | Phase 7: release checklist | | Not started |
 
@@ -81,9 +81,9 @@ Measured in `app.html` today:
 
 | Item | Now | What it takes |
 |---|---|---|
-| Browser dialogs | `confirm()` 0, `alert()` 0, `prompt()` **1**: `tlSetSupply`, "How many vials…" | Replace it with the compound sheet's Supply section, built for Protocol. S |
-| Clickable `div`/`span` (screen readers cannot use them) | **15** | Make them buttons, or remove them with the old UI. S |
-| Emoji used as icons | **244** characters | They go with the old UI. The new screens use the icon font. |
+| Browser dialogs | **Done**: `prompt()` 0 (`tlSetSupply` is an in-app sheet), `confirm()` 0, `alert()` 0, checked in the source | |
+| Clickable `div`/`span` (screen readers cannot use them) | **Done**: under the shell every one is `role="button"` with a tab stop, Enter and Space click it, and an icon-only "✕" button has a name | |
+| Emoji used as icons | **Done** where anyone can see them: none on any of the 39 screens, with a plan or without (the old code still holds some in pages no route shows) | |
 | Text under 12 px | **342** declarations in the old CSS | Goes with the old UI |
 | Screen-reader pass (VoiceOver, TalkBack), pinch zoom, large text | | One pass over every new screen. M |
 | Offline | Service worker cache v7 | Check every screen with the network off, after the old code is removed. S |
