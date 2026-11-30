@@ -45,11 +45,10 @@ const DB = extractObject(app, 'const DB = {');
 const compounds = [...new Set(DB.classes.flatMap((c) => c.drugs.map((d) => d.id)))];
 const classCount = DB.classes.length;
 
-/* The declaration, not the first mention: the redesign's logic block, which
-   comes earlier in app.html, names MARKER_REGISTRY in code that reads it. */
-const registry = app.search(/(?:const|let|var)\s+MARKER_REGISTRY\s*=/);
-const regBlock = registry >= 0 ? app.slice(registry, app.indexOf('\n};', registry)) : '';
-const markers = new Set([...regBlock.matchAll(/^\s*"?([a-zA-Z0-9_]+)"?\s*:\s*\{/gm)].map((m) => m[1])).size;
+/* The registry's own top-level entries. A line-by-line count of "key: {"
+   also counted the nested "units" and "assay" objects inside entries, which
+   let the home page say 102 markers against a registry of 100. */
+const markers = Object.keys(extractObject(app, 'const MARKER_REGISTRY = {')).length;
 
 const pkModeled = [...new Set([...app.matchAll(/"([a-z0-9_]+)":\{"hl":/g)].map((m) => m[1]))].length;
 
