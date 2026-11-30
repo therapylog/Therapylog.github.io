@@ -20,9 +20,6 @@
 <link rel="icon" href="/icons/icon.svg?v=2026-08-30" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=2026-08-30">
 <meta name="theme-color" content="#0a0c0f">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#0a0c0f;--s1:#111418;--s2:#181c22;--s3:#1e242d;
@@ -106,10 +103,10 @@ figcaption{text-align:center;color:var(--text3);font-size:13px;margin-top:12px;m
 .steps li::before{content:counter(s);position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#0a0c0f;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
 
 /* ── footer ── */
-footer{border-top:1px solid var(--border);margin-top:56px;padding-top:26px;text-align:center}
-footer .links{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:center;margin-bottom:16px}
-footer a{font-size:14px}
-footer .fine{color:var(--text3);font-size:12.5px;max-width:520px;margin:0 auto;line-height:1.6}
+.guide-end{border-top:1px solid var(--border);margin-top:56px;padding-top:26px;text-align:center}
+.guide-end .links{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:center;margin-bottom:16px}
+.guide-end a{font-size:14px}
+.guide-end .fine{color:var(--text3);font-size:12.5px;max-width:520px;margin:0 auto;line-height:1.6}
 .cta{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#0a0c0f;font-weight:700;font-size:15px;padding:13px 26px;border-radius:12px;border:none;margin-top:6px}
 .cta:hover{filter:brightness(1.08);border-bottom-color:transparent}
 
@@ -189,11 +186,27 @@ footer .fine{color:var(--text3);font-size:12.5px;max-width:520px;margin:0 auto;l
   ]
 }
 </script>
+<!--tl:site-css-->
+<link rel="preload" href="/vendor/fonts/inter-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=11bdffb85f">
+<!--/tl:site-css-->
 </head>
 <body>
+<!--tl:site-head-->
+  <header class="site-head"><div class="site-head-in">
+    <a class="site-logo" href="/"><img src="/icons/logo-dark.svg" alt="TherapyLog" width="133" height="26"></a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/compounds/">Compounds</a>
+      <a href="/markers/">Markers</a>
+      <a href="/tools/">Tools</a>
+      <a href="/guide" class="on" aria-current="true">Guide</a>
+      <a href="/pro">Pro</a>
+    </nav>
+    <a class="site-cta" href="/app">Open the app</a>
+  </div></header>
+<!--/tl:site-head-->
 <div class="wrap">
 
-  <div class="brand"><img src="/icons/logo-dark.svg" alt="TherapyLog — hormone therapy and peptide tracking"></div>
   <h1>The User Guide</h1>
   <p class="sub">Everything the app does, in the order you'll want it. Ten minutes end to end — or skip to the part you came for.</p>
   <p class="meta">Updated 19 Aug 2026 · therapylog.app/guide</p>
@@ -459,22 +472,29 @@ footer .fine{color:var(--text3);font-size:12.5px;max-width:520px;margin:0 auto;l
     </ul>
   </section>
 
-  <footer>
-    <div class="links">
-      <a href="/app">Open the app</a>
-      <a href="/tools/">Tools</a>
-      <a href="/download">Plans &amp; pricing</a>
-      <a href="/support">Support</a>
-      <a href="/privacy">Privacy</a>
-      <a href="/health-data-privacy">Consumer Health Data</a>
-      <a href="/terms">Terms</a>
-    </div>
+  <div class="guide-end">
     <p><a class="cta" href="https://therapylog.app/app">Open TherapyLog →</a></p>
     <p class="fine" style="margin-top:22px">Written by Joel Gonzales, founder of TherapyLog. Not a clinician. Last reviewed 3 September 2026. How this site's reference pages are written and corrected: <a href="/about/">editorial policy</a>.</p>
     <p class="fine" style="margin-top:14px">Stuck on something this guide doesn't cover? Email <a href="mailto:hello@therapylog.app">hello@therapylog.app</a> — it's a real person and usually the same day.</p>
     <p class="fine" style="margin-top:14px">TherapyLog is a personal tracking tool for informed adults. It does not diagnose, treat, or prescribe.</p>
-  </footer>
+  </div>
 
 </div>
+<!--tl:site-foot-->
+  <footer class="site-foot"><div class="site-foot-in">
+    <div class="site-foot-brand"><img src="/icons/logo-dark.svg" alt="TherapyLog" width="133" height="26">
+      <p>Records and presents. Not a medical device, and nothing here is medical advice. Your physician decides.</p></div>
+    <div><h2>Reference</h2><ul>
+      <li><a href="/compounds/">Compounds</a></li><li><a href="/markers/">Lab markers</a></li>
+      <li><a href="/tools/">Tools</a></li><li><a href="/sources/">Sources</a></li></ul></div>
+    <div><h2>Product</h2><ul>
+      <li><a href="/app">Open the app</a></li><li><a href="/pro">Pro</a></li><li><a href="/guide">Guide</a></li>
+      <li><a href="/download">Download</a></li><li><a href="/support">Support</a></li><li><a href="/about/">About</a></li></ul></div>
+    <div><h2>Legal</h2><ul>
+      <li><a href="/privacy">Privacy Policy</a></li><li><a href="/health-data-privacy">Consumer Health Data</a></li>
+      <li><a href="/terms">Terms of Use</a></li></ul></div>
+    <p class="site-foot-legal">&copy; 2026 TherapyLog LLC &middot; Floresville, Texas &middot; <a href="mailto:hello@therapylog.app">hello@therapylog.app</a></p>
+  </div></footer>
+<!--/tl:site-foot-->
 </body>
 </html>

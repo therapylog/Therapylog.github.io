@@ -1,0 +1,67 @@
+/* The hand-written pages (privacy, terms, support, about, the guide and the
+   rest) in the redesign. scripts/build-site-chrome.js writes the tokens,
+   site.css and this to /assets/site.css, which only those pages load, last in
+   their <head>, so it wins over each page's own older styles without anyone
+   having to rewrite them. The generated pages never see this file. */
+
+/* One face, as in the app. Code keeps a monospace. */
+body,body *:not(code):not(pre):not(kbd):not(samp){font-family:var(--font-ui)!important}
+code,pre,kbd,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+html,body{background:var(--color-bg)!important;background-color:var(--color-bg)!important}
+h1 em,.hero h1 em{font-style:normal;color:var(--color-accent)}
+
+/* Each page's own column becomes the site's: 1280 wide at the gutter, the
+   text in a 720 column. */
+.wrap,.container,.page-wrap{position:relative;z-index:1;max-width:1280px!important;margin:0 auto!important;padding:36px var(--gutter) 56px!important}
+.wrap>*,.container>*,.page-wrap>*{max-width:720px}
+.wrap>.tiers,.wrap>.who-grid,.wrap>.steps,.wrap>.earnings,.wrap>.shots,.wrap>.cards{max-width:960px}
+
+/* Labels in sentence case, as in the app. */
+.page-eyebrow,.sec-eyebrow,.hero-eyebrow,.toc-title,.medical-banner-label,.fact .k,.email-badge,.tier-badge,.note .label,.prompt .tag,.contact-card-title,.earnings-title,.tier-spots,.section-num,.toc h2{
+  letter-spacing:0!important;text-transform:none!important;font-weight:500!important;font-size:13px!important;color:var(--color-accent-300)}
+.sub,.hero-sub,.sec-sub,.meta,.page-meta{color:var(--text2)}
+.hero h1,.sec-title,.cta-bottom h2,.contact-card h2,.email-title{font-weight:500!important;letter-spacing:-0.02em;color:var(--color-text)}
+.hero h1{font-size:clamp(32px,4.6vw,46px)!important;line-height:1.1}
+.sec-title{font-size:23px!important}
+
+/* Surfaces. */
+.toc,.contact-card,.note,.note-box,.medical-banner,.prompt,.fact,.faq,.faq-item,.tier-card,.who-card,.step,.earnings,.email-section,.email-inner,.cta-bottom{
+  background:var(--color-surface)!important;border-color:var(--color-divider)!important;border-radius:var(--radius-lg)}
+.faq-item{border-radius:0}
+.medical-banner,.note.warn{border-left:3px solid var(--color-warn)!important}
+.note.key,.callout{border-left:3px solid var(--color-accent)!important}
+.toc a,.toc li{color:var(--color-text)}
+.toc a:hover{color:var(--color-accent)}
+.faq-q{color:var(--color-text);font-weight:500}
+.tier-rate,.step-num,.earnings-row .val{font-weight:500!important;letter-spacing:-0.01em}
+.divider{background:var(--color-divider)!important}
+figure img{border-color:var(--color-divider)!important}
+
+/* The one primary action on a page is an outline, never a fill. */
+.btn,.cta,.cta-btn,.hero-apply,.mc-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;
+  background:transparent!important;color:var(--color-accent)!important;border:1px solid var(--color-accent)!important;
+  border-radius:var(--radius-md)!important;font-size:15px;font-weight:500!important;text-decoration:none!important;box-shadow:none!important}
+.btn:hover,.cta:hover,.cta-btn:hover,.hero-apply:hover,.mc-btn:hover{background:color-mix(in srgb,var(--color-accent) 12%,transparent)!important}
+.mc-btn-icon{color:inherit!important}
+.mc-input{min-height:48px;background:var(--color-bg)!important;border:1px solid var(--color-divider)!important;border-radius:var(--radius-md)!important;color:var(--color-text)!important;font-size:16px!important}
+.mc-input:focus{border-color:var(--color-accent)!important;outline:none}
+
+/* What is left of a page's own closing lines (the guide's and the terms'),
+   as quiet text above the site footer. */
+.guide-end{border-top:1px solid var(--color-divider);margin-top:48px;padding-top:24px}
+.guide-end .fine,.terms-end{font-size:14px;line-height:1.6;color:var(--color-muted)}
+.guide-end .cta{margin:4px 0 8px}
+.disclaimer{font-size:14px;line-height:1.6;color:var(--color-muted)}
+
+/* Openings that were centred on a centred column read from the left now, as
+   every other page does. */
+.wrap>h1,.wrap>.sub,.wrap>.meta,.hero,.cta-bottom{text-align:left!important}
+.hero-apply,.cta-btn{margin-left:0!important}
+.faq-a,.faq-a p{color:var(--text2)!important}
+.sub,.hero-sub,.sec-sub,.meta{margin-left:0!important;margin-right:0!important}
+.toc h2{margin:0 0 10px!important}
+.site-head a,.site-foot a{border-bottom:0!important;box-shadow:none!important}
+/* A long app path in bold ("Health → Protocol → …") breaks rather than
+   pushing the page sideways on a phone. */
+.wrap,.container,.page-wrap{overflow-wrap:break-word}

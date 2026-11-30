@@ -11,6 +11,10 @@ on:
       - 'llms.txt'
       - 'app.html'
       - 'pro.html'
+      - '*.html'
+      - 'assets/site.css'
+      - 'src/site/**'
+      - 'src/ui/tokens.css'
       - 'scripts/**'
       - '.github/workflows/validate-public-pages.yml'
   pull_request:
@@ -26,6 +30,11 @@ jobs:
       # This fails if the two differ, including the sitemap and llms.txt.
       - name: The committed pages match the generator
         run: node scripts/build-pages.js --check
+      # The hand-written pages carry the same header, footer and stylesheet
+      # as the generated ones, from scripts/build-site-chrome.js. This fails
+      # if a page or /assets/site.css disagrees with it.
+      - name: The hand-written pages' header, footer and styles are current
+        run: node scripts/build-site-chrome.js --check
       # The load-bearing check: every calculator function a page inlines is
       # compared byte for byte against app.html, and the calculators are then
       # run against a DOM stub to prove the markup surgery did not break them.

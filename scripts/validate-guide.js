@@ -28,7 +28,11 @@ const guide = read('guide.html');
 const app = read('app.html');
 
 /* ── assets ─────────────────────────────────────────────────────────────── */
-const imgs = Array.from(guide.matchAll(/<img\s+([^>]*?)>/g)).map(m => m[1]);
+/* The guide's own images, not the site header's and footer's logo, which
+   scripts/build-site-chrome.js writes and which is a brand mark, not a
+   screenshot that needs describing. */
+const guideOwn = guide.replace(/<!--tl:site-(head|foot)-->[\s\S]*?<!--\/tl:site-\1-->/g, '');
+const imgs = Array.from(guideOwn.matchAll(/<img\s+([^>]*?)>/g)).map(m => m[1]);
 need(imgs.length >= 8, `guide should show the screenshot set, found ${imgs.length} images`);
 for (const attrs of imgs) {
   const src = (attrs.match(/src="([^"]+)"/) || [])[1];

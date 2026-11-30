@@ -9,7 +9,6 @@
 <link rel="canonical" href="https://therapylog.app/about/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="TherapyLog"><meta property="og:title" content="About and editorial policy | TherapyLog"><meta property="og:description" content="Who writes TherapyLog's reference pages, how claims are sourced and labelled, and what the site does and does not do."><meta property="og:url" content="https://therapylog.app/about/"><meta property="og:image" content="https://therapylog.app/icons/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="TherapyLog — hormone therapy and peptide protocol tracking"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="About and editorial policy | TherapyLog"><meta name="twitter:description" content="Who writes TherapyLog's reference pages, how claims are sourced and labelled, and what the site does and does not do."><meta name="twitter:image" content="https://therapylog.app/icons/og-image.png">
 <link rel="icon" href="/icons/icon.svg?v=2026-08-30" type="image/svg+xml"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=2026-08-30"><meta name="theme-color" content="#0a0c0f">
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#0a0c0f;--surface:#111418;--surface2:#181c22;
@@ -55,17 +54,27 @@ a:hover{text-decoration:underline}
 .foot{margin-top:34px;padding-top:20px;border-top:1px solid var(--border);font-size:13px;color:var(--text3)}
 .foot a{color:var(--text2)}
 </style>
-<script defer src="/_vercel/insights/script.js"></script><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script></head>
+<script defer src="/_vercel/insights/script.js"></script><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<!--tl:site-css-->
+<link rel="preload" href="/vendor/fonts/inter-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=11bdffb85f">
+<!--/tl:site-css-->
+</head>
 <body>
-  <div class="wrap">
-    <div class="brand"><a href="/"><img src="/icons/logo-dark.svg" alt="TherapyLog"></a></div>
-    <nav class="topnav">
-      <a href="/">Home</a>
+<!--tl:site-head-->
+  <header class="site-head"><div class="site-head-in">
+    <a class="site-logo" href="/"><img src="/icons/logo-dark.svg" alt="TherapyLog" width="133" height="26"></a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/compounds/">Compounds</a>
+      <a href="/markers/">Markers</a>
       <a href="/tools/">Tools</a>
-      <a href="/markers/">Lab markers</a>
       <a href="/guide">Guide</a>
-      <a class="cta" href="/app">Open the app</a>
+      <a href="/pro">Pro</a>
     </nav>
+    <a class="site-cta" href="/app">Open the app</a>
+  </div></header>
+<!--/tl:site-head-->
+  <div class="wrap">
 
     <h1>About TherapyLog, and how its reference pages are written</h1>
     <p class="lede">TherapyLog is a TRT and peptide tracker. This page says who writes the
@@ -204,13 +213,6 @@ a:hover{text-decoration:underline}
       before starting, changing, or stopping any medical protocol.
     </div>
 
-    <div class="foot">
-      TherapyLog LLC · Floresville, Texas ·
-      <a href="/privacy">Privacy Policy</a> ·
-      <a href="/health-data-privacy">Consumer Health Data</a> ·
-      <a href="/terms">Terms of Use</a> ·
-      <a href="mailto:hello@therapylog.app">hello@therapylog.app</a>
-    </div>
   </div>
 
 <script type="application/ld+json">
@@ -264,5 +266,21 @@ a:hover{text-decoration:underline}
   ]
 }
 </script>
+<!--tl:site-foot-->
+  <footer class="site-foot"><div class="site-foot-in">
+    <div class="site-foot-brand"><img src="/icons/logo-dark.svg" alt="TherapyLog" width="133" height="26">
+      <p>Records and presents. Not a medical device, and nothing here is medical advice. Your physician decides.</p></div>
+    <div><h2>Reference</h2><ul>
+      <li><a href="/compounds/">Compounds</a></li><li><a href="/markers/">Lab markers</a></li>
+      <li><a href="/tools/">Tools</a></li><li><a href="/sources/">Sources</a></li></ul></div>
+    <div><h2>Product</h2><ul>
+      <li><a href="/app">Open the app</a></li><li><a href="/pro">Pro</a></li><li><a href="/guide">Guide</a></li>
+      <li><a href="/download">Download</a></li><li><a href="/support">Support</a></li><li><a href="/about/">About</a></li></ul></div>
+    <div><h2>Legal</h2><ul>
+      <li><a href="/privacy">Privacy Policy</a></li><li><a href="/health-data-privacy">Consumer Health Data</a></li>
+      <li><a href="/terms">Terms of Use</a></li></ul></div>
+    <p class="site-foot-legal">&copy; 2026 TherapyLog LLC &middot; Floresville, Texas &middot; <a href="mailto:hello@therapylog.app">hello@therapylog.app</a></p>
+  </div></footer>
+<!--/tl:site-foot-->
 </body>
 </html>

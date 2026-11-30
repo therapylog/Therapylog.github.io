@@ -120,11 +120,25 @@
   ]
 }
 </script>
+<!--tl:site-css-->
+<link rel="preload" href="/vendor/fonts/inter-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=11bdffb85f">
+<!--/tl:site-css-->
 </head>
 <body style="background:#0a0c0f;background-color:#0a0c0f;color:#e8edf5;">
-  <div class="header">
-    <div class="logo"><img src="/icons/logo-dark.svg" alt="TherapyLog"></div>
-  </div>
+<!--tl:site-head-->
+  <header class="site-head"><div class="site-head-in">
+    <a class="site-logo" href="/"><img src="/icons/logo-dark.svg" alt="TherapyLog" width="133" height="26"></a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/compounds/">Compounds</a>
+      <a href="/markers/">Markers</a>
+      <a href="/tools/">Tools</a>
+      <a href="/guide">Guide</a>
+      <a href="/pro">Pro</a>
+    </nav>
+    <a class="site-cta" href="/app">Open the app</a>
+  </div></header>
+<!--/tl:site-head-->
   <div class="container">
     <h1>Support</h1>
     <p class="sub">Answers to common questions about TherapyLog. For a walkthrough of the whole app — installing it, scanning labs, asking the AI well, backing up — read the <a href="/guide">User Guide</a>.</p>
@@ -229,9 +243,6 @@
         <div class="mc-success" id="key-success" style="display:none"></div>
         <div class="mc-error" id="key-error" style="display:none"></div>
       </div>
-  <div class="footer">
-    &copy; 2026 TherapyLog &nbsp;·&nbsp; <a href="/">Home</a> &nbsp;·&nbsp; <a href="/guide">User Guide</a> &nbsp;·&nbsp; <a href="/tools/">Tools</a> &nbsp;·&nbsp; <a href="/markers/">Lab Markers</a> &nbsp;·&nbsp; <a href="/compounds/">Compounds</a> &nbsp;·&nbsp; <a href="/privacy">Privacy Policy</a>
-  </div>
 <script>
     /* One list, one endpoint. This page used to post straight to Mailchimp,
        which split the audience in two and wasn't named in the privacy policy —
@@ -308,5 +319,21 @@
       btn.querySelector('.mc-btn-text').textContent = 'Email me my key';
     }
 </script>
+<!--tl:site-foot-->
+  <footer class="site-foot"><div class="site-foot-in">
+    <div class="site-foot-brand"><img src="/icons/logo-dark.svg" alt="TherapyLog" width="133" height="26">
+      <p>Records and presents. Not a medical device, and nothing here is medical advice. Your physician decides.</p></div>
+    <div><h2>Reference</h2><ul>
+      <li><a href="/compounds/">Compounds</a></li><li><a href="/markers/">Lab markers</a></li>
+      <li><a href="/tools/">Tools</a></li><li><a href="/sources/">Sources</a></li></ul></div>
+    <div><h2>Product</h2><ul>
+      <li><a href="/app">Open the app</a></li><li><a href="/pro">Pro</a></li><li><a href="/guide">Guide</a></li>
+      <li><a href="/download">Download</a></li><li><a href="/support">Support</a></li><li><a href="/about/">About</a></li></ul></div>
+    <div><h2>Legal</h2><ul>
+      <li><a href="/privacy">Privacy Policy</a></li><li><a href="/health-data-privacy">Consumer Health Data</a></li>
+      <li><a href="/terms">Terms of Use</a></li></ul></div>
+    <p class="site-foot-legal">&copy; 2026 TherapyLog LLC &middot; Floresville, Texas &middot; <a href="mailto:hello@therapylog.app">hello@therapylog.app</a></p>
+  </div></footer>
+<!--/tl:site-foot-->
 </body>
 </html>
