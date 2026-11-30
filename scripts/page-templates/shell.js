@@ -327,6 +327,45 @@ const OG_SCRIPT = `
 })();
 `.trim();
 
+/* What a page says, as opposed to the chrome around it, is marked so the
+   generator can date a page by its content alone (build-pages.js): a change
+   to the header, the footer or the stylesheet is not a review of the page,
+   and must not move its "Last reviewed" date or its sitemap lastmod. */
+const C_OPEN = '<!--tl:c-->', C_CLOSE = '<!--/tl:c-->';
+/* Inside a <script>, an HTML comment opener starts a JavaScript line comment
+   and would swallow the code after it on that line: the script's markers are
+   JavaScript comments instead. */
+const S_OPEN = '/*tl:c*/', S_CLOSE = '/*/tl:c*/';
+/* Nothing to mark stays exactly as it was (an absent script still joins as an
+   empty line), so a page's HTML without the markers is byte for byte the old. */
+const mark = (s) => (s ? C_OPEN + s + C_CLOSE : s);
+const markScript = (s) => (s ? S_OPEN + s + S_CLOSE : s);
+
+/* The marked parts of a page, with its title and description: the input to
+   its date's content hash. */
+function contentOf(html) {
+  const parts = [];
+  const title = /<title>([\s\S]*?)<\/title>/.exec(html), desc = /<meta name="description" content="([^"]*)"/.exec(html);
+  parts.push(title ? title[1] : '', desc ? desc[1] : '');
+  [[C_OPEN, C_CLOSE], [S_OPEN, S_CLOSE]].forEach(function (m) {
+    let at = 0;
+    for (;;) {
+      const i = html.indexOf(m[0], at);
+      if (i < 0) break;
+      const j = html.indexOf(m[1], i);
+      parts.push(html.slice(i + m[0].length, j));
+      at = j + m[1].length;
+    }
+  });
+  return parts.join('\n\u0000\n');
+}
+
+/* The page as it was before the markers, for dates stored under a
+   whole-page hash (build-pages.js reads it once, while migrating). */
+function withoutMarks(html) {
+  return [C_OPEN, C_CLOSE, S_OPEN, S_CLOSE].reduce(function (h, m) { return h.split(m).join(''); }, html);
+}
+
 /* Assemble. `body` is the page's own markup; everything else is chrome. */
 function page(o) {
   return [
@@ -336,16 +375,16 @@ function page(o) {
     '    <div class="brand"><a href="/"><img src="/icons/logo-dark.svg" alt="TherapyLog"></a></div>',
     nav(),
     crumbs(o.trail && o.trail.length > 1 ? o.trail : null).replace(/\n$/, ''),
-    o.body.replace(/\s+$/, ''),
+    mark(o.body.replace(/\s+$/, '')),
     byline(o.dateModified === undefined ? '' : o.reviewed),
     disclaimer(o.calcDisclaimer !== false),
     legalFooter(),
     '  </div>',
     '  <script>',
-    o.script,
+    markScript(o.script),
     OG_SCRIPT,
     '  </script>',
-    jsonLd(o),
+    mark(jsonLd(o)),
     '</body>',
     '</html>',
     ''
@@ -355,5 +394,6 @@ function page(o) {
 module.exports = {
   AUTHOR, AUTHOR_ID, ORG_ID, SITE_ID, SITE, esc, PAGE_CSS,
   CALC_DISCLAIMER, SITE_DISCLAIMER,
-  nav, crumbs, byline, disclaimer, legalFooter, ctaBox, head, jsonLd, page, OG_SCRIPT
+  nav, crumbs, byline, disclaimer, legalFooter, ctaBox, head, jsonLd, page, OG_SCRIPT,
+  contentOf, withoutMarks
 };

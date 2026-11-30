@@ -134,9 +134,13 @@ function main() {
   const dates = {};
   const stale = [];
   for (const p of pages) {
-    const hash = A.sha(p.html);
+    /* A page is dated by what it says (shell.contentOf), not by its chrome,
+       so restyling the site does not re-date every page. A date stored under
+       the old whole-page hash still counts when the page is otherwise
+       unchanged, which carries the dates across the switch. */
+    const hash = A.sha(shell.contentOf(p.html));
     const prev = stored[p.url];
-    if (prev && prev.hash === hash) {
+    if (prev && (prev.hash === hash || prev.hash === A.sha(shell.withoutMarks(p.html)))) {
       dates[p.url] = { hash, lastmod: prev.lastmod };
     } else if (check) {
       stale.push(p.url);
