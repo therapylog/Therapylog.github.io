@@ -449,6 +449,24 @@ main.wrap>.ref-grid{max-width:none;display:grid;grid-template-columns:minmax(0,7
 .ref-related a:hover{color:var(--color-accent)}
 h2[data-toc]{scroll-margin-top:16px}
 @media (max-width:960px){main.wrap>.ref-grid{display:block}.ref-side{display:none}}
+
+/* W2: a hub's cards read as the design's two-column list: a hexagon, the
+   name with its one status tag, then the one-line summary, rule under each. */
+main.wrap>.cards,main.wrap>.cx-group{max-width:980px}
+.cx-group>*:not(.cards){max-width:720px}
+.cards{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr))!important;gap:0 40px!important;margin:14px 0 8px}
+.tcard{position:relative;display:flex;flex-wrap:wrap;align-items:center;align-content:flex-start;gap:4px 10px;min-height:0;margin:0;
+  background:transparent!important;border:0!important;border-bottom:1px solid var(--color-divider)!important;border-radius:0!important;padding:16px 0 16px 50px!important}
+.tcard::before{content:"";position:absolute;left:0;top:15px;width:32px;height:35px;background:var(--color-accent);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 44'%3E%3Cpolygon points='20,2 38,12 38,32 20,42 2,32 2,12' fill='none' stroke='black' stroke-width='2.5'/%3E%3C/svg%3E") no-repeat center/contain;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 44'%3E%3Cpolygon points='20,2 38,12 38,32 20,42 2,32 2,12' fill='none' stroke='black' stroke-width='2.5'/%3E%3C/svg%3E") no-repeat center/contain}
+.tcard h3{order:1;margin:0;font-size:17px;font-weight:500;line-height:1.35}
+.tcard h3 a{color:var(--color-text);text-decoration:none}
+.tcard h3 a::after{content:"";position:absolute;inset:0}
+.tcard:hover h3 a{color:var(--color-accent)}
+.tcard .tier,.tcard .soon{order:2;position:relative;margin:0!important;padding:2px 8px!important;border-radius:6px!important;font-size:12px!important;line-height:1.4}
+.tcard p{order:3;flex-basis:100%;margin:0!important;font-size:14.5px!important;line-height:1.5;color:var(--text2)}
+.tcard>*:not(h3):not(.tier):not(.soon):not(p){order:4}
 </style>
 <script defer src="/_vercel/insights/script.js"></script><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script></head>
 <body>
