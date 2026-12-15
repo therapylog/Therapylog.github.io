@@ -1,0 +1,33 @@
+# What Vercel must not publish.
+#
+# GitHub Pages hides these through the `exclude:` list in _config.yml. Vercel
+# does not read that file, and with no build step it serves the repository as
+# it is, so without this list therapylog.app/docs/COMPLIANCE-AUDIT.md, the
+# ledger, the entity-structure notes, the test fixtures and the root PDF/zip/PNG
+# files would all be public the moment the domain points at Vercel.
+#
+# Keep this in step with _config.yml: scripts/validate-vercel-config.js fails
+# CI if an entry there is missing here.
+#
+# If the site ever gets a Vercel build step that needs scripts/ or src/, move to
+# an output directory instead: this file also removes them from the build.
+
+# Mirrors _config.yml `exclude:`
+node_modules
+docs
+scripts
+tests
+src
+*.md
+*.pdf
+*.zip
+IMG_*.PNG
+assets-1786901*.png
+arctos-labs
+README.md
+.github
+
+# Jekyll skips these by default (leading underscore or dot); Vercel does not.
+_config.yml
+.gitignore
+.vercelignore

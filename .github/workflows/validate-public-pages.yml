@@ -16,6 +16,10 @@ on:
       - 'src/site/**'
       - 'src/ui/tokens.css'
       - 'scripts/**'
+      - 'vercel.json'
+      - '.vercelignore'
+      - '_config.yml'
+      - 'manifest.webmanifest'
       - '.github/workflows/validate-public-pages.yml'
   pull_request:
 jobs:
@@ -42,3 +46,9 @@ jobs:
       # the inlined data, the sitemap, word minimums and sibling similarity.
       - name: Structure, drift guard, tier policy and content gates
         run: node scripts/validate-public-pages.js
+      # Pages and Vercel publish this repo under different rules. This fails
+      # if something _config.yml hides would be public on Vercel, if a sitemap
+      # URL like /support has no Vercel rewrite, or if anything would redirect
+      # /app.html, the address installed apps are registered under.
+      - name: Vercel serves the same site Pages does
+        run: node scripts/validate-vercel-config.js
