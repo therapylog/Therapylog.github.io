@@ -12,7 +12,7 @@
  * 1. Every entry in _config.yml's `exclude:` (what Pages hides) is also in
  *    .vercelignore (what Vercel hides). This is the check that keeps
  *    docs/LEDGER.md and docs/COMPLIANCE-AUDIT.md off the public web.
- * 2. Every extensionless root URL in sitemap.xml (/support, /privacy, ...)
+ * 2. Every extensionless URL in sitemap.xml (/support, /providers/apply, ...)
  *    has a rewrite in vercel.json to a page that exists. Pages serves
  *    /support from support.html on its own; Vercel does not.
  * 3. vercel.json does not turn on cleanUrls and nothing redirects /app.html.
@@ -55,7 +55,8 @@ for (const e of excludes) {
 const vercel = JSON.parse(read('vercel.json'));
 const rewrites = new Map((vercel.rewrites || []).map((r) => [r.source, r.destination]));
 const sitemap = read('sitemap.xml');
-const bare = [...sitemap.matchAll(/<loc>https:\/\/therapylog\.app(\/[a-z0-9-]+)<\/loc>/g)].map((m) => m[1]);
+// Any URL with neither a trailing slash nor a file extension, at any depth.
+const bare = [...sitemap.matchAll(/<loc>https:\/\/therapylog\.app(\/(?:[a-z0-9-]+\/)*[a-z0-9-]+)<\/loc>/g)].map((m) => m[1]);
 for (const p of bare) {
   const dest = rewrites.get(p);
   if (!dest) {
