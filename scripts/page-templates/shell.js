@@ -17,6 +17,10 @@ const SITE = 'https://therapylog.app';
 /* One review date for the whole generation. Passed in rather than computed, so
    the generator stays deterministic and --check can compare byte for byte. */
 
+/* The redesign's design tokens and Inter, from the app's own stylesheet, so
+   the site and the app cannot drift apart. */
+const TOKENS = require('fs').readFileSync(require('path').join(__dirname, '..', '..', 'src', 'ui', 'tokens.css'), 'utf8');
+
 const esc = (s) => String(s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
   .replace(/"/g, '&quot;');
@@ -180,16 +184,29 @@ const SITE_DISCLAIMER =
   'medical advice, diagnosis, or treatment. Always consult a qualified healthcare provider ' +
   'before starting, changing, or stopping any medical protocol.';
 
-function nav() {
-  return `    <nav class="topnav">
-      <a href="/">Home</a>
-      <a href="/tools/">Tools</a>
-      <a href="/markers/">Lab markers</a>
-      <a href="/compounds/">Compounds</a>
-      <a href="/guide">Guide</a>
-      <a class="cta" href="/app">Open the app</a>
-    </nav>`;
+/* The site's header: the five sections, the current one lit, chosen from the
+   page's canonical address. nav() stays for anything that still calls it. */
+const SECTIONS = [
+  { href: '/compounds/', label: 'Compounds' }, { href: '/markers/', label: 'Markers' },
+  { href: '/tools/', label: 'Tools' }, { href: '/guide', label: 'Guide' }, { href: '/pro', label: 'Pro' }
+];
+function siteHeader(canonical) {
+  const path = String(canonical || '').replace(SITE, '');
+  /* A section is lit on its own pages only: /pro, not /providers. */
+  const inSection = (href) => {
+    const base = href.replace(/\/$/, '');
+    return path === base || path === base + '/' || path.indexOf(base + '/') === 0 || path === base + '.html';
+  };
+  const links = SECTIONS.map((x) => `<a href="${x.href}"${inSection(x.href) ? ' class="on" aria-current="true"' : ''}>${x.label}</a>`);
+  return `  <header class="site-head"><div class="site-head-in">
+    <a class="site-logo" href="/"><img src="/icons/logo-dark.svg" alt="TherapyLog" width="133" height="26"></a>
+    <nav class="site-nav" aria-label="Site">
+      ${links.join('\n      ')}
+    </nav>
+    <a class="site-cta" href="/app">Open the app</a>
+  </div></header>`;
 }
+function nav() { return siteHeader(''); }
 
 function crumbs(trail) {
   if (!trail || !trail.length) return '';
@@ -216,16 +233,25 @@ function disclaimer(includeCalc) {
     </div>`;
 }
 
-function legalFooter() {
-  return `    <div class="foot">
-      TherapyLog LLC &middot; Floresville, Texas &middot;
-      <a href="/privacy">Privacy Policy</a> &middot;
-      <a href="/health-data-privacy">Consumer Health Data</a> &middot;
-      <a href="/terms">Terms of Use</a> &middot;
-      <a href="/about/">About</a> &middot;
-      <a href="mailto:hello@therapylog.app">hello@therapylog.app</a>
-    </div>`;
+/* The site's footer. The legal links keep their words, which
+   validate-compliance checks on every public page. */
+function siteFooter() {
+  return `  <footer class="site-foot"><div class="site-foot-in">
+    <div class="site-foot-brand"><img src="/icons/logo-dark.svg" alt="TherapyLog" width="133" height="26">
+      <p>Records and presents. Not a medical device, and nothing here is medical advice. Your physician decides.</p></div>
+    <div><h2>Reference</h2><ul>
+      <li><a href="/compounds/">Compounds</a></li><li><a href="/markers/">Lab markers</a></li>
+      <li><a href="/tools/">Tools</a></li><li><a href="/sources/">Sources</a></li></ul></div>
+    <div><h2>Product</h2><ul>
+      <li><a href="/app">Open the app</a></li><li><a href="/pro">Pro</a></li><li><a href="/guide">Guide</a></li>
+      <li><a href="/download">Download</a></li><li><a href="/support">Support</a></li><li><a href="/about/">About</a></li></ul></div>
+    <div><h2>Legal</h2><ul>
+      <li><a href="/privacy">Privacy Policy</a></li><li><a href="/health-data-privacy">Consumer Health Data</a></li>
+      <li><a href="/terms">Terms of Use</a></li></ul></div>
+    <p class="site-foot-legal">&copy; 2026 TherapyLog LLC &middot; Floresville, Texas &middot; <a href="mailto:hello@therapylog.app">hello@therapylog.app</a></p>
+  </div></footer>`;
 }
+function legalFooter() { return siteFooter(); }
 
 /* "Save this dose to your log". The ?ref= forward exists because an affiliate
    can link to a tool page; a synthetic ref is never injected. */
@@ -252,13 +278,16 @@ function head(o) {
 <link rel="canonical" href="${o.canonical}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="TherapyLog"><meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta property="og:url" content="${o.canonical}"><meta property="og:image" content="${og}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="TherapyLog — hormone therapy and peptide protocol tracking"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${title}"><meta name="twitter:description" content="${desc}"><meta name="twitter:image" content="${og}">
 <link rel="icon" href="/icons/icon.svg?v=2026-08-30" type="image/svg+xml"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=2026-08-30"><meta name="theme-color" content="#0a0c0f">
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="/vendor/fonts/inter-latin-400.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* Lifted from app.html at build time by scripts/lib/app-source.js — do not edit
    here. Restyle the app and regenerate. */
 ${o.appCss}
 /* Page layout (scripts/page-templates/shell.js). */
 ${PAGE_CSS}
+/* The redesign: its tokens and Inter (src/ui/tokens.css), then the site's own layer. */
+${TOKENS}
+${SITE_CSS}
 </style>
 ${o.extraHead ? o.extraHead + '\n' : ''}<script defer src="/_vercel/insights/script.js"></script><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script></head>`;
 }
@@ -327,33 +356,127 @@ const OG_SCRIPT = `
 })();
 `.trim();
 
+/* What a page says, as opposed to the chrome around it, is marked so the
+   generator can date a page by its content alone (build-pages.js): a change
+   to the header, the footer or the stylesheet is not a review of the page,
+   and must not move its "Last reviewed" date or its sitemap lastmod. */
+const C_OPEN = '<!--tl:c-->', C_CLOSE = '<!--/tl:c-->';
+/* Inside a <script>, an HTML comment opener starts a JavaScript line comment
+   and would swallow the code after it on that line: the script's markers are
+   JavaScript comments instead. */
+const S_OPEN = '/*tl:c*/', S_CLOSE = '/*/tl:c*/';
+/* Nothing to mark stays exactly as it was (an absent script still joins as an
+   empty line), so a page's HTML without the markers is byte for byte the old. */
+const mark = (s) => (s ? C_OPEN + s + C_CLOSE : s);
+const markScript = (s) => (s ? S_OPEN + s + S_CLOSE : s);
+
+/* The marked parts of a page, with its title and description: the input to
+   its date's content hash. */
+function contentOf(html) {
+  const parts = [];
+  const title = /<title>([\s\S]*?)<\/title>/.exec(html), desc = /<meta name="description" content="([^"]*)"/.exec(html);
+  parts.push(title ? title[1] : '', desc ? desc[1] : '');
+  [[C_OPEN, C_CLOSE], [S_OPEN, S_CLOSE]].forEach(function (m) {
+    let at = 0;
+    for (;;) {
+      const i = html.indexOf(m[0], at);
+      if (i < 0) break;
+      const j = html.indexOf(m[1], i);
+      parts.push(html.slice(i + m[0].length, j));
+      at = j + m[1].length;
+    }
+  });
+  /* The template's own heading anchors (W3's "On this page") are not
+     content: adding them must not re-date a page. */
+  return parts.join('\n\u0000\n').replace(/ id="[^"]*" data-toc/g, '');
+}
+
+/* The page as it was before the markers, for dates stored under a
+   whole-page hash (build-pages.js reads it once, while migrating). */
+function withoutMarks(html) {
+  return [C_OPEN, C_CLOSE, S_OPEN, S_CLOSE].reduce(function (h, m) { return h.split(m).join(''); }, html);
+}
+
 /* Assemble. `body` is the page's own markup; everything else is chrome. */
+/* ---- W3: the reference sidebar ----------------------------------------- */
+/* An article page (compound, marker, tool: three levels deep) gets the
+   design's sidebar: "On this page" from its own headings, "Track it in
+   TherapyLog", and up to three related tools taken from the tool links the
+   page already makes. The headings get anchors to link to, marked data-toc
+   so contentOf ignores them. The sidebar is marked "shared": it is the same
+   on every page of a type, so it is not authored prose
+   (validate-public-pages strips it before counting words). */
+const TRACK = {
+  compounds: 'Log doses and sites, see the estimated level, and check it against your stack.',
+  markers: 'Log your panels and see this marker on its reference band, panel after panel.',
+  tools: 'The same maths sits in the app, next to your log and your protocol.'
+};
+const plain = (h) => h.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+const slugOf = (t) => t.toLowerCase().replace(/&[a-z]+;|&#\d+;/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
+function withAnchors(body) {
+  const seen = {};
+  const heads = [];
+  const out = body.replace(/<h2>([\s\S]*?)<\/h2>/g, (m, inner) => {
+    let id = slugOf(plain(inner)) || 'section';
+    if (seen[id]) id += '-' + (++seen[id]); else seen[id] = 1;
+    heads.push({ id, text: plain(inner) });
+    return `<h2 id="${id}" data-toc>${inner}</h2>`;
+  });
+  return { body: out, heads };
+}
+function sidebar(o, heads, body) {
+  const section = (String(o.canonical || '').replace(SITE, '').split('/')[1]) || '';
+  const self = String(o.canonical || '').replace(SITE, '');
+  const tools = [];
+  for (const m of body.matchAll(/<a href="(\/tools\/[a-z0-9-]+\/(?:[a-z0-9-]+\/)?)"[^>]*>([\s\S]*?)<\/a>/g)) {
+    const href = m[1], text = plain(m[2]);
+    if (href === self || !text || text.length > 70 || tools.some((x) => x.href === href)) continue;
+    tools.push({ href, text: text.charAt(0).toUpperCase() + text.slice(1) });
+    if (tools.length === 3) break;
+  }
+  return [
+    '<aside class="ref-side" aria-label="On this page and related"><div class="shared">',
+    heads.length > 2 ? `<nav class="ref-box ref-toc" aria-label="On this page"><p class="ref-label">On this page</p><ul>${heads.map((h) => `<li><a href="#${h.id}">${h.text}</a></li>`).join('')}</ul></nav>` : '',
+    `<div class="ref-box ref-track"><p class="ref-track-h">Track it in TherapyLog</p><p>${TRACK[section] || TRACK.tools}</p><a class="ref-btn" href="/app">Open the app</a></div>`,
+    tools.length ? `<div class="ref-related"><p class="ref-label">Related tools</p><ul>${tools.map((x) => `<li><a href="${x.href}">${esc(x.text)}</a></li>`).join('')}</ul></div>` : '',
+    '</div></aside>'
+  ].filter(Boolean).join('');
+}
+
 function page(o) {
+  const article = o.trail && o.trail.length >= 3;
+  const a = article ? withAnchors(o.body.replace(/\s+$/, '')) : null;
+  const bodyHtml = article
+    ? '<div class="ref-grid"><div class="ref-main">\n' + mark(a.body) + '\n</div>' + sidebar(o, a.heads, a.body) + '</div>'
+    : mark(o.body.replace(/\s+$/, ''));
   return [
     head(o),
     '<body>',
-    '  <div class="wrap">',
-    '    <div class="brand"><a href="/"><img src="/icons/logo-dark.svg" alt="TherapyLog"></a></div>',
-    nav(),
+    siteHeader(o.canonical),
+    '  <main class="wrap">',
     crumbs(o.trail && o.trail.length > 1 ? o.trail : null).replace(/\n$/, ''),
-    o.body.replace(/\s+$/, ''),
+    bodyHtml,
     byline(o.dateModified === undefined ? '' : o.reviewed),
     disclaimer(o.calcDisclaimer !== false),
-    legalFooter(),
-    '  </div>',
+    '  </main>',
+    siteFooter(),
     '  <script>',
-    o.script,
+    markScript(o.script),
     OG_SCRIPT,
     '  </script>',
-    jsonLd(o),
+    mark(jsonLd(o)),
     '</body>',
     '</html>',
     ''
   ].filter((x) => x !== '').join('\n');
 }
 
+/* The site's own layer (src/site/site.css). */
+const SITE_CSS = require('fs').readFileSync(require('path').join(__dirname, '..', '..', 'src', 'site', 'site.css'), 'utf8').trim();
+
 module.exports = {
   AUTHOR, AUTHOR_ID, ORG_ID, SITE_ID, SITE, esc, PAGE_CSS,
   CALC_DISCLAIMER, SITE_DISCLAIMER,
-  nav, crumbs, byline, disclaimer, legalFooter, ctaBox, head, jsonLd, page, OG_SCRIPT
+  nav, crumbs, byline, disclaimer, legalFooter, ctaBox, head, jsonLd, page, OG_SCRIPT, SITE_CSS, TOKENS, siteHeader, siteFooter,
+  contentOf, withoutMarks
 };

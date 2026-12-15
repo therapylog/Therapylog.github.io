@@ -14230,7 +14230,7 @@ if (!skipBrain) {
 if (aiPersonalized() && !aiCtxConsented()) { if (showAICtxConsent(sendChat)) return; }
 const mode = (function(){ try { return localStorage.getItem("tl_ai_mode")||"managed"; } catch(e){ return "managed"; } })();
 const byokKey = mode==="byok" ? (function(){ try { return localStorage.getItem("tl_ai_key")||""; } catch(e){ return ""; } })() : "";
-if (mode==="byok" && !byokKey) { addMsg("ai","Add your API key in AI Settings above to use your own key — or switch to managed mode."); return; }
+if (mode==="byok" && !byokKey) { addMsg("ai","Add your API key in Assistant settings (below the message box) to use your own key — or switch to managed mode."); return; }
 if (mode!=="byok") {
 const now=Date.now();
 if (window._lastAISend && now-window._lastAISend < AI_COOLDOWN_MS) { toast("One moment between questions…"); return; }
@@ -14348,7 +14348,7 @@ chat: {
   key: "tl_ai_ctx_ok",
   title: "Send your protocol with this question?",
   body: '<p style="font-size:13px;color:var(--text2);line-height:1.65;margin-bottom:14px">In <strong style="color:var(--text)">Personalized</strong> mode your current protocol, recent lab values and logged symptoms are sent with each question through our own API to <strong style="color:var(--text)">Anthropic</strong>, which processes it to generate the reply. Nothing else you have logged is sent. Neither we nor Anthropic keep it &mdash; our relay stores only a count of how many questions you have asked, for your plan limit.</p>' +
-        '<p style="font-size:13px;color:var(--text2);line-height:1.65;margin-bottom:18px">In <strong style="color:var(--text)">General</strong> mode only your typed question is sent. You can switch at any time in AI Settings. <a href="https://therapylog.app/privacy" target="_blank" rel="noopener" style="color:var(--accent)">Privacy policy</a></p>',
+        '<p style="font-size:13px;color:var(--text2);line-height:1.65;margin-bottom:18px">In <strong style="color:var(--text)">General</strong> mode only your typed question is sent. You can switch at any time in Assistant settings. <a href="https://therapylog.app/privacy" target="_blank" rel="noopener" style="color:var(--accent)">Privacy policy</a></p>',
   yes: "Allow — use Personalized",
   no: "Use General instead",
   onNo: function() {
@@ -21255,7 +21255,7 @@ if (FREE.indexOf(feat) >= 0) return true;
 /* BYOK holders get the AI features — the server just makes them supply the key. */
 if (PRO.indexOf(feat) >= 0 && this.get() === 'byok') {
 if (!this.hasOwnKey()) {
-if (typeof toast === 'function') toast('Add your own API key in AI Settings — your plan is bring-your-own-key');
+if (typeof toast === 'function') toast('Add your own API key in Assistant settings — your plan is bring-your-own-key');
 return false;
 }
 return true;
@@ -21426,7 +21426,7 @@ div.id = 'tl-activate-overlay';
 div.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:9999;display:flex;align-items:center;justify-content:center;padding:24px';
 div.innerHTML =
 '<div style="background:#111418;border:1px solid rgba(74,222,154,0.25);border-radius:20px;padding:28px;max-width:360px;width:100%">' +
-  '<div style="font-family:Georgia,serif;font-size:20px;font-weight:700;color:#fff;margin-bottom:6px;text-align:center">Activate your plan</div>' +
+  '<div style="font-family:var(--font-ui,system-ui),sans-serif;font-size:20px;font-weight:500;letter-spacing:-0.01em;color:var(--color-text,#fff);margin-bottom:6px;text-align:center">Activate your plan</div>' +
   '<div style="font-size:12px;color:#8a95a3;margin-bottom:18px;text-align:center;line-height:1.6">Enter the license key from your purchase email. It looks like <span style="font-family:ui-monospace,Menlo,monospace;color:#b8c2cf">TL-4RT9-K2MX-8QN3</span>.</div>' +
   '<input id="tl-key-input" type="text" inputmode="text" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="TL-XXXX-XXXX-XXXX" ' +
     'style="width:100%;background:#181c22;border:1px solid rgba(255,255,255,0.12);border-radius:12px;color:#e8edf5;padding:14px;font-size:16px;font-family:ui-monospace,Menlo,monospace;letter-spacing:0.06em;text-align:center;margin-bottom:10px;outline:none">' +

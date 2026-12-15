@@ -20,9 +20,6 @@
 <link rel="icon" href="/icons/icon.svg?v=2026-08-30" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=2026-08-30">
 <meta name="theme-color" content="#0a0c0f">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#0a0c0f;--s1:#111418;--s2:#181c22;--s3:#1e242d;
@@ -106,10 +103,10 @@ figcaption{text-align:center;color:var(--text3);font-size:13px;margin-top:12px;m
 .steps li::before{content:counter(s);position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#0a0c0f;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
 
 /* ── footer ── */
-footer{border-top:1px solid var(--border);margin-top:56px;padding-top:26px;text-align:center}
-footer .links{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:center;margin-bottom:16px}
-footer a{font-size:14px}
-footer .fine{color:var(--text3);font-size:12.5px;max-width:520px;margin:0 auto;line-height:1.6}
+.guide-end{border-top:1px solid var(--border);margin-top:56px;padding-top:26px;text-align:center}
+.guide-end .links{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:center;margin-bottom:16px}
+.guide-end a{font-size:14px}
+.guide-end .fine{color:var(--text3);font-size:12.5px;max-width:520px;margin:0 auto;line-height:1.6}
 .cta{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#0a0c0f;font-weight:700;font-size:15px;padding:13px 26px;border-radius:12px;border:none;margin-top:6px}
 .cta:hover{filter:brightness(1.08);border-bottom-color:transparent}
 
@@ -177,7 +174,7 @@ footer .fine{color:var(--text3);font-size:12.5px;max-width:520px;margin:0 auto;l
       "isPartOf": {
         "@id": "https://therapylog.app/#website"
       },
-      "dateModified": "2026-09-03",
+      "dateModified": "2026-11-30",
       "about": {
         "@id": "https://therapylog.app/#webapp"
       },
@@ -189,21 +186,37 @@ footer .fine{color:var(--text3);font-size:12.5px;max-width:520px;margin:0 auto;l
   ]
 }
 </script>
+<!--tl:site-css-->
+<link rel="preload" href="/vendor/fonts/inter-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=11c9796f8c">
+<!--/tl:site-css-->
 </head>
 <body>
+<!--tl:site-head-->
+  <header class="site-head"><div class="site-head-in">
+    <a class="site-logo" href="/"><img src="/icons/logo-dark.svg" alt="TherapyLog" width="133" height="26"></a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/compounds/">Compounds</a>
+      <a href="/markers/">Markers</a>
+      <a href="/tools/">Tools</a>
+      <a href="/guide" class="on" aria-current="true">Guide</a>
+      <a href="/pro">Pro</a>
+    </nav>
+    <a class="site-cta" href="/app">Open the app</a>
+  </div></header>
+<!--/tl:site-head-->
 <div class="wrap">
 
-  <div class="brand"><img src="/icons/logo-dark.svg" alt="TherapyLog — hormone therapy and peptide tracking"></div>
   <h1>The User Guide</h1>
   <p class="sub">Everything the app does, in the order you'll want it. Ten minutes end to end — or skip to the part you came for.</p>
-  <p class="meta">Updated 19 Aug 2026 · therapylog.app/guide</p>
+  <p class="meta">Updated 30 Nov 2026 · therapylog.app/guide</p>
 
   <nav class="toc">
     <h2>Contents</h2>
     <ol>
       <li><a href="#install">Put it on your home screen</a></li>
       <li><a href="#key">Your license key</a></li>
-      <li><a href="#tour">The five tabs</a></li>
+      <li><a href="#tour">Finding your way around</a></li>
       <li><a href="#log">Logging a dose</a></li>
       <li><a href="#labs">Getting your labs in</a></li>
       <li><a href="#trends">Reading your trends</a></li>
@@ -218,7 +231,7 @@ footer .fine{color:var(--text3);font-size:12.5px;max-width:520px;margin:0 auto;l
   <section id="install">
     <h2><span class="num">01</span>Put it on your home screen</h2>
     <p>TherapyLog runs in your browser, and it installs to your home screen from there — real app icon, full screen, no address bar, dose reminders. There is no App Store or Play Store listing to hunt for, and nothing to download. That's deliberate: a store listing would mean cutting the compound information this app exists to provide.</p>
-    <p><strong>One honest limitation of dose reminders:</strong> because TherapyLog is a web app, its reminders can only fire while the app is open on your screen. For reminders that always fire — phone locked, app closed — use <strong>Health&nbsp;→&nbsp;Protocol&nbsp;→&nbsp;Reminders&nbsp;→&nbsp;Export&nbsp;to&nbsp;Calendar</strong> once: it hands your dose schedule to your phone's own calendar, and iPhone or Android takes care of the alerts from there. Update it whenever your protocol changes.</p>
+    <p><strong>One honest limitation of dose reminders:</strong> because TherapyLog is a web app, its round alerts can only fire while the app is open, in a tab or on your screen. For reminders that always fire, phone locked and app closed, use <strong>Protocol&nbsp;→&nbsp;Add to calendar</strong> once: it hands your rounds to your phone\'s own calendar as repeating events, and iPhone or Android takes care of the alerts from there. Do it again whenever your protocol changes.</p>
 
     <h3>iPhone &amp; iPad</h3>
     <ol class="steps">
@@ -243,11 +256,11 @@ footer .fine{color:var(--text3);font-size:12.5px;max-width:520px;margin:0 auto;l
   <!-- ─────────────────────────────────────────────── -->
   <section id="key">
     <h2><span class="num">02</span>Your license key</h2>
-    <p>If you subscribed to Pro or BYOK, your purchase email contains a key that looks like <code>TL-4RT9-K2MX-8QN3</code>. Paste it into the app once and it unlocks on that device. Buying on the web usually activates itself the moment you land back in the app — the key matters later, when you move to a new phone.</p>
+    <p>If you subscribed to Pro or Own key, your purchase email contains a key that looks like <code>TL-4RT9-K2MX-8QN3</code>. Paste it into the app once and it unlocks on that device. Buying on the web usually activates itself the moment you land back in the app — the key matters later, when you move to a new phone.</p>
 
     <figure>
-      <img src="/assets/guide/08-activate.png" alt="The Activate your plan dialog, with a field for a license key formatted TL-XXXX-XXXX-XXXX, an Activate button, and links reading Use my purchase email instead and Email me my key.">
-      <figcaption><strong>AI → Settings → Activate a license</strong>. If the key isn't to hand, <strong>Use my purchase email instead</strong> looks you up by the address you paid with, and <strong>Email me my key</strong> sends it again.</figcaption>
+      <img src="/assets/guide/08-activate.png" alt="The Activate your plan dialog over Settings, with a field for a license key formatted TL-XXXX-XXXX-XXXX, an Activate button, and links reading Use my purchase email instead and Email me my key.">
+      <figcaption>Tap your initial at the top right of Today to open <strong>Settings</strong>, then <strong>Restore purchases</strong>. If the key isn't to hand, <strong>Use my purchase email instead</strong> looks you up by the address you paid with, and <strong>Email me my key</strong> sends it again.</figcaption>
     </figure>
 
     <div class="note key">
@@ -257,60 +270,67 @@ footer .fine{color:var(--text3);font-size:12.5px;max-width:520px;margin:0 auto;l
 
     <div class="facts">
       <div class="fact"><div class="k">One device at a time</div><div class="v">Your log lives on the device<small>Activating on a new phone is fine. The data doesn't follow the key, though — that's what backups are for.</small></div></div>
-      <div class="fact"><div class="k">Subscriptions</div><div class="v">Checked automatically<small>The app re-verifies with Stripe periodically and shows your renewal date under Settings → Plan &amp; Backup. Cancel any time from the link in your receipt.</small></div></div>
+      <div class="fact"><div class="k">Subscriptions</div><div class="v">Checked automatically<small>The app re-verifies with Stripe periodically and shows your plan and renewal date at the top of Settings. Cancel any time from the link in your receipt, or from Manage.</small></div></div>
     </div>
   </section>
 
   <!-- ─────────────────────────────────────────────── -->
   <section id="tour">
-    <h2><span class="num">03</span>The five tabs</h2>
-    <p>Everything lives behind the five buttons along the bottom.</p>
+    <h2><span class="num">03</span>Finding your way around</h2>
+    <p>Five buttons along the bottom, an Ask bar at the top of Today, and your initial at the top right for Settings.</p>
 
     <div class="shots">
       <figure>
-        <img src="/assets/guide/01-dashboard.png" alt="The TherapyLog home screen showing a greeting, four quick-action tiles for logging weight, injections, labs and asking the AI, a backup reminder, refill alerts counting down days remaining on three peptides, and a logging streak.">
-        <figcaption><strong>Home</strong> — quick actions, refill countdowns, what's due today, and your streak.</figcaption>
+        <img src="/assets/guide/01-today.png" alt="The Today screen: an Ask bar at the top, an estimated level curve for testosterone cypionate at 81% of peak, then today's doses grouped into a morning round with two doses logged.">
+        <figcaption><strong>Today</strong>: your estimated levels, then what is due today, round by round.</figcaption>
       </figure>
       <figure>
-        <img src="/assets/guide/05-bloodwork.png" alt="The Health tab showing latest labs as a grid of cards. Total T, Free T, Estradiol, SHBG, hematocrit and others read In Range in green; LH and FSH read Out of Range in red.">
-        <figcaption><strong>Health</strong> — labs, protocol calendar, progress photos, and trends over time.</figcaption>
+        <img src="/assets/guide/05-bloodwork.png" alt="Health, on Bloodwork: 27 of 29 markers in range with LH and FSH below reference, an Order labs card, then each marker on its reference band, total testosterone 748 ng/dL in range.">
+        <figcaption><strong>Health</strong>: bloodwork, blood pressure, body and photos.</figcaption>
       </figure>
     </div>
 
     <div class="facts">
-      <div class="fact"><div class="k">Home</div><div class="v">Today at a glance<small>Doses due, refills running low, quick log buttons.</small></div></div>
-      <div class="fact"><div class="k">Log</div><div class="v">Everything you record<small>Six sections along the top: Weight, Meds, Body, Symptoms, BP, Labs.</small></div></div>
-      <div class="fact"><div class="k">Reference</div><div class="v">131-compound encyclopedia<small>Mechanism, dosing ranges, half-life, side effects, interactions, monitoring. Plus Stack Builder, and Tools &amp; Calc for dose and reconstitution maths.</small></div></div>
-      <div class="fact"><div class="k">Health</div><div class="v">Labs and trends<small>100 bloodwork markers charted, with ranges personalised to your age and sex. Also the protocol calendar and progress photos.</small></div></div>
-      <div class="fact"><div class="k">AI</div><div class="v">The research assistant<small>Its hub also holds Profile (where the clinical report is generated), History, and Settings.</small></div></div>
+      <div class="fact"><div class="k">Today</div><div class="v">What is due, round by round<small>Tick a dose, or log a whole round at once. Your estimated levels sit above it, and the Ask bar searches all 131 compounds or asks the assistant.</small></div></div>
+      <div class="fact"><div class="k">Protocol</div><div class="v">Your stack and your week<small>Each compound with its dose, days and rounds. Templates, the interaction checker, round alerts and Add to calendar live here too.</small></div></div>
+      <div class="fact"><div class="k">Log</div><div class="v">The centre button<small>Log the round that's due, or pick what to record: Dose, Weight, BP, Labs, Symptom, Photo, Measure or Scan.</small></div></div>
+      <div class="fact"><div class="k">Health</div><div class="v">Labs and the rest<small>Bloodwork, BP, Body and Photos along the top. 100 markers, with ranges set for your age and sex.</small></div></div>
+      <div class="fact"><div class="k">Library</div><div class="v">The 131-compound reference<small>Compounds: mechanism, the protocols reported in the literature, half-life, risks, monitoring. Tools: the reconstitution calculator, combined syringe, steady state and the rest.</small></div></div>
+      <div class="fact"><div class="k">Settings</div><div class="v">Your initial, top right<small>Your profile, your plan, backup, rounds and alerts, appearance, clinic mode and History.</small></div></div>
     </div>
   </section>
 
   <!-- ─────────────────────────────────────────────── -->
   <section id="log">
     <h2><span class="num">04</span>Logging a dose</h2>
-    <p><strong>Log → Meds.</strong> Pick the compound, the dose, and the site. The app remembers what you logged last time, so the second entry onward is two taps.</p>
+    <p>The quickest way is Today: tick a dose as you take it, or tap <strong>Log all</strong> on a round to log every dose in it at once. For one dose on its own, tap the centre <strong>Log</strong> button, then <strong>Dose</strong>.</p>
 
-    <figure>
-      <img src="/assets/guide/02-log-dose.png" alt="The Log tab's Meds section, with fields for compound, dose and injection site.">
-      <figcaption>Site rotation is tracked for you — the app nudges you off a site you've used recently.</figcaption>
-    </figure>
+    <div class="shots">
+      <figure>
+        <img src="/assets/guide/02-log-dose.png" alt="The Log a dose sheet: compound chips, a dose field showing the amount from your protocol, the time, the injection site with a Map link, a notes field and a Save dose button.">
+        <figcaption>The dose starts at your own protocol amount, labelled as yours. Change it if today was different; the app never suggests one.</figcaption>
+      </figure>
+      <figure>
+        <img src="/assets/guide/03-site-map.png" alt="The injection site map: a front-view figure with each intramuscular site marked rested, recovering, used under 48 hours ago or not used, and the longest-rested site picked.">
+        <figcaption><strong>Map</strong> opens the body map. It picks the longest-rested site for the compound's route; tap another to use that instead.</figcaption>
+      </figure>
+    </div>
 
     <ul>
-      <li><strong>Reconstituting a peptide?</strong> <strong>Reference → Tools &amp; Calc</strong> does the bacteriostatic-water maths and draws the syringe, so you can check the mark before you draw. Common vial presets (5mg/2ml, 10mg/1ml and the rest) are one tap. The same calculators are on the web with no account, with the formula written out: <a href="/tools/peptide-reconstitution-calculator/">reconstitution</a>, <a href="/tools/insulin-syringe-units-calculator/">insulin syringe units</a>, <a href="/tools/syringe-builder/">the combined draw planner</a>, <a href="/tools/half-life-calculator/">half-life and steady state</a>, <a href="/tools/trt-dose-calculator/">testosterone dose</a> and <a href="/tools/free-testosterone-calculator/">free testosterone</a>. Full list at <a href="/tools/">therapylog.app/tools</a>.</li>
-      <li><strong>Refill alerts</strong> come from your logged doses and vial size. Log consistently for a week and the countdowns on Home become accurate.</li>
-      <li><strong>Missed a day?</strong> Back-date it. Tap the date field at the top of the entry.</li>
+      <li><strong>Reconstituting a peptide?</strong> <strong>Library → Tools → Reconstitution</strong> does the bacteriostatic-water maths and shows the draw on the syringe, so you can check the mark before you draw. The same calculators are on the web with no account, with the formula written out: <a href="/tools/peptide-reconstitution-calculator/">reconstitution</a>, <a href="/tools/insulin-syringe-units-calculator/">insulin syringe units</a>, the <a href="/tools/syringe-builder/">combined draw planner</a>, <a href="/tools/half-life-calculator/">half-life and steady state</a>, <a href="/tools/trt-dose-calculator/">testosterone dose</a> and <a href="/tools/free-testosterone-calculator/">free testosterone</a>. Full list at <a href="/tools/">therapylog.app/tools</a>.</li>
+      <li><strong>Supply and refill alerts</strong> (on a paid plan) come from your logged doses and vial size. Log consistently for a week and the days-left countdowns become accurate.</li>
+      <li><strong>Rounds</strong> are set from each compound's schedule. Change their times, or turn an alert off, under <strong>Settings → Rounds and alerts</strong>.</li>
     </ul>
   </section>
 
   <!-- ─────────────────────────────────────────────── -->
   <section id="labs">
     <h2><span class="num">05</span>Getting your labs in</h2>
-    <p>This is the part people underuse. <strong>Log → Labs.</strong> You do not have to type a hundred numbers.</p>
+    <p>This is the part people underuse. <strong>Health → Bloodwork → Log labs</strong>, or <strong>Labs</strong> from the centre Log button. You do not have to type a hundred numbers.</p>
 
     <figure>
-      <img src="/assets/guide/04-labs-scan-card.png" class="wide" alt="The Scan Lab Report card, explaining that you can photograph, screenshot or upload a lab report as PDF or image, that multi-page reports are fine, and that files are sent to Claude AI for processing only and are not stored. Two buttons: Camera and Upload.">
-      <figcaption>Photo, screenshot, or PDF — all three work. <strong>Upload</strong> pulls from your files, not just the camera, so a PDF emailed by the lab goes straight in.</figcaption>
+      <img src="/assets/guide/04-log-labs.png" alt="Log labs: the Scan Lab Report card with Camera and Upload buttons, explaining that multi-page reports are fine and that files are sent to Claude for processing and not stored, and below it the lab values form with a marker filter.">
+      <figcaption>Photo, screenshot, or PDF: all three work. <strong>Upload</strong> pulls from your files, not just the camera, so a PDF emailed by the lab goes straight in. The scanner is part of Pro; the form below it is free.</figcaption>
     </figure>
 
     <h3>The scanner</h3>
@@ -322,10 +342,7 @@ footer .fine{color:var(--text3);font-size:12.5px;max-width:520px;margin:0 auto;l
     </ul>
 
     <h3>Typing it in</h3>
-    <figure>
-      <img src="/assets/guide/03-labs-form.png" alt="The Labs entry form, a long list of labelled numeric fields for bloodwork markers with unit selectors.">
-      <figcaption>The full form covers 100 markers. Search it, fill only what you have, and leave the rest blank — blanks aren't treated as zeroes.</figcaption>
-    </figure>
+    <p>The same screen, below the scanner: the form covers 100 markers. Filter it, fill only what you have, and leave the rest blank — blanks aren't treated as zeroes.</p>
     <ul>
       <li><strong>Anything the scanner missed, type in.</strong> Same form, same trends, no difference downstream.</li>
       <li><strong>Units are switchable per marker</strong> — ng/dL or nmol/L for testosterone, pg/mL or pmol/L for estradiol. Pick what your lab printed; the app converts for the charts.</li>
@@ -337,23 +354,24 @@ footer .fine{color:var(--text3);font-size:12.5px;max-width:520px;margin:0 auto;l
   <!-- ─────────────────────────────────────────────── -->
   <section id="trends">
     <h2><span class="num">06</span>Reading your trends</h2>
-    <p><strong>Health → Labs.</strong> Green is inside range, red is outside. The range is personalised to the age and sex in your profile, so fill that in — it changes what counts as flagged.</p>
+    <p><strong>Health → Bloodwork.</strong> The top card counts how many markers in the panel are in range and names the ones that aren't. Below it, each marker sits on its reference band. The ranges are set for the age and sex in your profile, so fill that in — it changes what counts as flagged.</p>
     <ul>
-      <li><strong>Overview</strong> is the latest panel. <strong>Trends</strong> charts any marker over time. <strong>Log Labs</strong> is the entry form again, and <strong>History</strong> is every panel you've entered.</li>
-      <li><strong>Optimal bands</strong> are shown separately from your lab's reference range, and they are not diagnostic — they're where a lot of practitioners aim, which is a different question from whether a value is abnormal.</li>
+      <li><strong>Pick the panel</strong> from the date at the top. <strong>All panels</strong>, at the bottom, lists every one you've entered, to edit or delete.</li>
+      <li><strong>Tap a marker</strong> for its trend over time, with your lab's reference interval beside it (on a paid plan).</li>
       <li><strong>Two panels is a trend, one is a data point.</strong> The charts get useful at the second draw.</li>
-      <li><strong>Clinical report</strong> — <strong>AI → Profile → Generate Clinical Report</strong> — turns your log into something you can hand to a doctor: protocol, dose history, lab trends, body composition, adherence. Generate it the night before an appointment.</li>
+      <li><strong>Reference intervals are not a diagnosis.</strong> In range or out of range is what the panel says; what it means for you is a conversation with your physician.</li>
+      <li><strong>Report for your physician</strong>, at the bottom of Bloodwork, puts your labs, doses and trends on one page you can hand to a doctor. Make it the night before an appointment.</li>
     </ul>
   </section>
 
   <!-- ─────────────────────────────────────────────── -->
   <section id="ai">
     <h2><span class="num">07</span>Asking the AI well</h2>
-    <p>The assistant already knows your logged protocol and your labs. You don't need to paste your numbers in — ask about them directly.</p>
+    <p>Tap the Ask bar at the top of Today. In Personalized mode the assistant already has your logged protocol and your labs, so you don't need to paste your numbers in — ask about them directly.</p>
 
     <figure>
-      <img src="/assets/guide/06-ai-answer.png" alt="The AI tab showing a research answer with three numbered recommendations about rechecking a CBC, hydration before a blood draw, and taking a 52 percent haematocrit to a prescriber, closing with a note that the answer is educational and not a diagnosis.">
-      <figcaption>Answers lead with the point and stop. <strong>Copy</strong> and <strong>Export</strong> put an answer somewhere you can keep it.</figcaption>
+      <img src="/assets/guide/06-ask.png" alt="The Ask screen showing an answer that ends with three steps (recheck a CBC, hydrate before the draw, take a 52 percent haematocrit to the prescriber) and a note that it is educational, not a diagnosis, with Copy and Share with my physician below it and the question count under the message box.">
+      <figcaption>Answers lead with the point and stop. <strong>Copy</strong> and <strong>Share with my physician</strong> put an answer somewhere you can keep it; the questions left this month sit under the message box.</figcaption>
     </figure>
 
     <p>Two things are worth knowing about how it's built, because they change how you should ask:</p>
@@ -370,7 +388,7 @@ footer .fine{color:var(--text3);font-size:12.5px;max-width:520px;margin:0 auto;l
     </div>
     <div class="prompt">
       <div class="tag">Deep</div>
-      <blockquote>Search the literature and give me the full picture on tesamorelin: mechanism, documented dosing ranges, half-life, the realistic side-effect and risk profile, key interactions, and the bloodwork I should be monitoring. Label every claim as established clinical use, off-label or community practice, or animal-only. Cite what you find.</blockquote>
+      <blockquote>Search the literature and give me the full picture on tesamorelin: mechanism, the protocols reported in the literature, half-life, the realistic side-effect and risk profile, key interactions, and the bloodwork I should be monitoring. Label every claim as established clinical use, off-label or community practice, or animal-only. Cite what you find.</blockquote>
       <p class="why">Names the sections you want, asks for the evidence tiering, and triggers the searches. This is the single highest-value habit in the whole app.</p>
     </div>
 
@@ -394,7 +412,7 @@ footer .fine{color:var(--text3);font-size:12.5px;max-width:520px;margin:0 auto;l
     </div>
 
     <h3>Follow up narrowly</h3>
-    <p>It remembers the conversation, so follow-ups can be short. Good ones: <em>"Which of those claims are animal-only?"</em> · <em>"What's the monitoring schedule for that?"</em> · <em>"Give me the study details on the second point."</em> Use <strong>Clear history</strong> when you change topic — a stale thread pulls answers back toward the old subject.</p>
+    <p>It remembers the conversation, so follow-ups can be short. Good ones: <em>"Which of those claims are animal-only?"</em> · <em>"What's the monitoring schedule for that?"</em> · <em>"Give me the study details on the second point."</em> Use <strong>Clear</strong>, at the top right, when you change topic — a stale thread pulls answers back toward the old subject.</p>
 
     <div class="note warn">
       <div class="label">What it won't do</div>
@@ -410,7 +428,7 @@ footer .fine{color:var(--text3);font-size:12.5px;max-width:520px;margin:0 auto;l
     <div class="facts">
       <div class="fact"><div class="k">One send</div><div class="v">= one question<small>A 300-word question with five parts costs exactly the same as "hi".</small></div></div>
       <div class="fact"><div class="k">Follow-ups</div><div class="v">Also cost one<small>Which is why asking for the depth in the first message is the whole trick.</small></div></div>
-      <div class="fact"><div class="k">BYOK</div><div class="v">Unlimited<small>Bring your own Anthropic key and there's no counter at all — you pay Anthropic directly for what you use.</small></div></div>
+      <div class="fact"><div class="k">Own key</div><div class="v">Unlimited<small>Bring your own Anthropic key and there's no counter at all — you pay Anthropic directly for what you use.</small></div></div>
     </div>
 
     <h3>The habits that stretch it</h3>
@@ -419,13 +437,13 @@ footer .fine{color:var(--text3);font-size:12.5px;max-width:520px;margin:0 auto;l
       <li><strong>Say how deep, and in what shape.</strong> "Full mechanism, dosing by evidence tier, monitoring schedule, cite sources" gets you in one question what three rounds of "tell me more" would cost.</li>
       <li><strong>One or two compounds per question.</strong> An answer has a length ceiling and only three searches to spend. Eight compounds at once gets you eight thin paragraphs; two gets you two good ones.</li>
       <li><strong>Let it read your log.</strong> Asking it to look at your panels is free and better than pasting numbers you might mistype.</li>
-      <li><strong>Save the good ones.</strong> <strong>Copy</strong> or <strong>Export</strong> an answer worth keeping and you'll never pay for it twice.</li>
-      <li><strong>Check the encyclopedia first.</strong> Dose ranges, half-lives, interactions and monitoring for all 131 compounds are already in Reference, free and offline. Ask the AI the questions the encyclopedia can't answer — the ones about <em>you</em>.</li>
+      <li><strong>Save the good ones.</strong> <strong>Copy</strong> or <strong>Share with my physician</strong> an answer worth keeping and you'll never pay for it twice.</li>
+      <li><strong>Check the Library first.</strong> The protocols reported in the literature, half-lives, interactions and monitoring for all 131 compounds are already in the Library, free and offline. Type a name in the Ask bar and it finds the compound without spending a question. Ask the AI the questions the Library can't answer — the ones about <em>you</em>.</li>
     </ol>
 
     <div class="note">
       <div class="label">If you run out</div>
-      <p>You'll be told which limit you hit and when it resets. Adding your own Anthropic API key in <strong>AI Settings</strong> switches you to unlimited immediately, on any plan.</p>
+      <p>You'll be told which limit you hit and when it resets. Adding your own Anthropic API key in <strong>Assistant settings</strong>, below the Ask message box, switches you to unlimited immediately, on any plan.</p>
     </div>
   </section>
 
@@ -435,15 +453,16 @@ footer .fine{color:var(--text3);font-size:12.5px;max-width:520px;margin:0 auto;l
     <p>We never see your data. That's the point of the app, and it's also the one thing that asks something of you: <strong>your log lives on this device only.</strong> A lost, reset, or wiped phone loses it.</p>
 
     <figure>
-      <img src="/assets/guide/07-plan-backup.png" class="wide" alt="The Plan and Backup card in Settings, showing the Pro managed AI plan with a renewal date and license key, a warning that the last backup was 9 days ago, a Back up now to Google Drive button, and a Set up automatic weekly backup option.">
-      <figcaption><strong>AI → Settings</strong>, under Plan &amp; Backup. The app counts the days since your last backup and starts nagging when it's been too long.</figcaption>
+      <img src="/assets/guide/07-settings.png" alt="Settings: the profile row, the plan card showing TherapyLog Pro active with its renewal date and Restore purchases, then Backup with a warning that the last backup was 9 days ago, Back up now, Automatic weekly backup, Restore from a backup file and Export my data.">
+      <figcaption><strong>Settings</strong> (your initial, top right of Today), under <strong>Backup</strong>. The app counts the days since your last backup and says so when it's been too long.</figcaption>
     </figure>
 
     <ul>
       <li><strong>Back up weekly.</strong> That's the recommendation and what the reminder is set to. Tap <strong>Back up now</strong> and pick your cloud — iCloud Drive and Files on iPhone, Google Drive on Android, anywhere you like on a desktop.</li>
       <li><strong>Always back up before switching devices</strong>, and before a phone reset or an OS upgrade.</li>
-      <li><strong>On a desktop</strong>, <strong>Set up automatic weekly backup</strong> links a file once and then rewrites it in place — no prompt after the first time.</li>
-      <li><strong>Restoring</strong> is the same card, in reverse: pick the backup file and it loads. A restore on a second device gives you a copy of the log, not a live second screen.</li>
+      <li><strong>On a computer</strong> with Chrome or Edge, <strong>Automatic weekly backup</strong> links a file once and then rewrites it in place — no prompt after the first time.</li>
+      <li><strong>Restoring</strong> is <strong>Restore from a backup file</strong>, in the same list: pick the file and it loads. A restore on a second device gives you a copy of the log, not a live second screen.</li>
+      <li><strong>Export my data</strong> saves the log as CSV and JSON, to keep or to share with your physician.</li>
     </ul>
   </section>
 
@@ -459,22 +478,29 @@ footer .fine{color:var(--text3);font-size:12.5px;max-width:520px;margin:0 auto;l
     </ul>
   </section>
 
-  <footer>
-    <div class="links">
-      <a href="/app">Open the app</a>
-      <a href="/tools/">Tools</a>
-      <a href="/download">Plans &amp; pricing</a>
-      <a href="/support">Support</a>
-      <a href="/privacy">Privacy</a>
-      <a href="/health-data-privacy">Consumer Health Data</a>
-      <a href="/terms">Terms</a>
-    </div>
+  <div class="guide-end">
     <p><a class="cta" href="https://therapylog.app/app">Open TherapyLog →</a></p>
-    <p class="fine" style="margin-top:22px">Written by Joel Gonzales, founder of TherapyLog. Not a clinician. Last reviewed 3 September 2026. How this site's reference pages are written and corrected: <a href="/about/">editorial policy</a>.</p>
+    <p class="fine" style="margin-top:22px">Written by Joel Gonzales, founder of TherapyLog. Not a clinician. Last reviewed 30 November 2026. How this site's reference pages are written and corrected: <a href="/about/">editorial policy</a>.</p>
     <p class="fine" style="margin-top:14px">Stuck on something this guide doesn't cover? Email <a href="mailto:hello@therapylog.app">hello@therapylog.app</a> — it's a real person and usually the same day.</p>
     <p class="fine" style="margin-top:14px">TherapyLog is a personal tracking tool for informed adults. It does not diagnose, treat, or prescribe.</p>
-  </footer>
+  </div>
 
 </div>
+<!--tl:site-foot-->
+  <footer class="site-foot"><div class="site-foot-in">
+    <div class="site-foot-brand"><img src="/icons/logo-dark.svg" alt="TherapyLog" width="133" height="26">
+      <p>Records and presents. Not a medical device, and nothing here is medical advice. Your physician decides.</p></div>
+    <div><h2>Reference</h2><ul>
+      <li><a href="/compounds/">Compounds</a></li><li><a href="/markers/">Lab markers</a></li>
+      <li><a href="/tools/">Tools</a></li><li><a href="/sources/">Sources</a></li></ul></div>
+    <div><h2>Product</h2><ul>
+      <li><a href="/app">Open the app</a></li><li><a href="/pro">Pro</a></li><li><a href="/guide">Guide</a></li>
+      <li><a href="/download">Download</a></li><li><a href="/support">Support</a></li><li><a href="/about/">About</a></li></ul></div>
+    <div><h2>Legal</h2><ul>
+      <li><a href="/privacy">Privacy Policy</a></li><li><a href="/health-data-privacy">Consumer Health Data</a></li>
+      <li><a href="/terms">Terms of Use</a></li></ul></div>
+    <p class="site-foot-legal">&copy; 2026 TherapyLog LLC &middot; Floresville, Texas &middot; <a href="mailto:hello@therapylog.app">hello@therapylog.app</a></p>
+  </div></footer>
+<!--/tl:site-foot-->
 </body>
 </html>

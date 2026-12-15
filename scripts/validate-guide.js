@@ -28,7 +28,11 @@ const guide = read('guide.html');
 const app = read('app.html');
 
 /* ── assets ─────────────────────────────────────────────────────────────── */
-const imgs = Array.from(guide.matchAll(/<img\s+([^>]*?)>/g)).map(m => m[1]);
+/* The guide's own images, not the site header's and footer's logo, which
+   scripts/build-site-chrome.js writes and which is a brand mark, not a
+   screenshot that needs describing. */
+const guideOwn = guide.replace(/<!--tl:site-(head|foot)-->[\s\S]*?<!--\/tl:site-\1-->/g, '');
+const imgs = Array.from(guideOwn.matchAll(/<img\s+([^>]*?)>/g)).map(m => m[1]);
 need(imgs.length >= 8, `guide should show the screenshot set, found ${imgs.length} images`);
 for (const attrs of imgs) {
   const src = (attrs.match(/src="([^"]+)"/) || [])[1];
@@ -86,41 +90,42 @@ if (quota) need(new RegExp('(^|[^0-9])' + quota + ' questions a month').test(gui
                 `guide must quote the advertised quota (${quota}/month)`);
 
 /* ── every path and control the guide names must exist in the app ───────── */
-/* hub sections: switchHubSection('<tab>','<section>') */
-const hubs = new Set(Array.from(app.matchAll(/switchHubSection\('(\w+)','(\w+)'/g)).map(m => m[1] + '/' + m[2]));
-const claimedPaths = [
-  ['Reference → Tools &amp; Calc', 'reference/tools'],
-  ['AI → Profile',                 'me/profile'],
-  ['Health → Labs',                'health/bloodwork'],
+/* The guide describes the redesigned app: the shell's routes (TL_ROUTES), the
+   segment labels along the top of Health and Library (TL_SEGS), and the words
+   on the buttons it tells the reader to tap. Each is checked against app.html,
+   so renaming a button or dropping a screen fails here before the manual
+   sends anyone looking for something that is not there. */
+const routeBlock = app.slice(app.indexOf('var TL_ROUTES = {'), app.indexOf('var TL_SEGS = {'));
+need(routeBlock.length > 100, 'app.html has no TL_ROUTES table to check the guide against');
+const routes2 = new Set(Array.from(routeBlock.matchAll(/^\s*'?([a-z][a-z/]*)'?\s*:\s*\{\s*title/gm)).map((m) => m[1]));
+const guideRoutes = [
+  ['Today', 'today'], ['Protocol', 'protocol'], ['Health → Bloodwork', 'health/bloodwork'],
+  ['Log labs', 'log/labs'], ['All panels', 'health/panels'], ['a marker\'s trend', 'health/trend'],
+  ['Report for your physician', 'health/report'], ['Library → Tools', 'library/tools'],
+  ['Settings', 'settings'], ['Settings → Rounds and alerts', 'settings/rounds'],
+  ['the Ask bar', 'ask'], ['Assistant settings', 'ask/settings'], ['History', 'history'],
 ];
-for (const [label, hub] of claimedPaths) {
-  need(guide.includes(label.split(' → ')[1]) === false || hubs.has(hub),
-       `guide names "${label}" but the app has no ${hub} hub section`);
+for (const [label, r] of guideRoutes) {
+  need(routes2.has(r), `guide sends the reader to ${label}, but app.html has no "${r}" route`);
 }
-need(hubs.has('reference/tools'), 'app.html lost the Reference → Tools & Calc section the guide points at');
-need(hubs.has('me/profile'), 'app.html lost the AI → Profile section the guide points at');
-need(hubs.has('health/bloodwork'), 'app.html lost the Health → Labs section the guide points at');
 
-/* segment tabs the guide names */
-const segs = new Set(Array.from(app.matchAll(/class="seg-btn[^"]*"[^>]*>([^<]{1,24})</g)).map(m => m[1].trim()));
-for (const seg of ['Meds', 'Labs', 'Overview', 'Trends', 'History']) {
-  need(segs.has(seg), `guide names the "${seg}" section but app.html has no such seg-btn`);
+const segBlock = app.slice(app.indexOf('var TL_SEGS = {'), app.indexOf('};', app.indexOf('var TL_SEGS = {')));
+const segs = new Set(Array.from(segBlock.matchAll(/label: '([^']+)'/g)).map((m) => m[1]));
+for (const seg of ['Bloodwork', 'BP', 'Body', 'Photos', 'Compounds', 'Tools']) {
+  need(segs.has(seg), `guide names the "${seg}" section but app.html's TL_SEGS has no such segment`);
 }
 
 /* controls the guide tells the reader to tap, quoted verbatim */
 const controls = [
-  'Back up now',
-  'Set up automatic weekly backup',
-  'Email me my key',
-  'Use my purchase email instead',
-  'Generate Clinical Report',
-  'Clear history',
-  'BAC Water',
+  'Log all', 'Save dose', 'Log labs', 'Scan Lab Report', 'All panels', 'Report for your physician',
+  'Share with my physician', 'Assistant settings', 'Add to calendar', 'Rounds and alerts',
+  'Restore purchases', 'Activate your plan', 'Email me my key', 'Use my purchase email instead',
+  'Back up now', 'Automatic weekly backup', 'Restore from a backup file', 'Export my data',
 ];
 for (const c of controls) {
+  need(guideOwn.includes(c), `the control list names "${c}" but the guide no longer mentions it; drop it here`);
   need(app.includes(c), `guide references the "${c}" control, which is not in app.html`);
 }
-need(/Activate a license|Activate your plan/.test(app), 'guide describes activation, which app.html no longer offers');
 
 /* ── claims that must not appear ────────────────────────────────────────── */
 need(!/App Store|Google Play|Play Store/.test(guide.replace(/There is no App Store or Play Store listing[^.]*\./, '')

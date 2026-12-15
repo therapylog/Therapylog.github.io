@@ -29,6 +29,9 @@
 
 const fs = require('fs');
 const path = require('path');
+/* The site's header, footer and stylesheet, shared with every other page. */
+const shell = require('./page-templates/shell.js');
+const chrome = require('./build-site-chrome.js');
 
 const ROOT = path.join(__dirname, '..');
 const MANUAL = path.join(ROOT, 'assets', 'sources', 'manual.json');
@@ -182,7 +185,6 @@ ${byTopic[t].map((s) => `      <li id="${esc(s.id)}">
 <link rel="canonical" href="https://therapylog.app/sources/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="TherapyLog"><meta property="og:title" content="Sources | TherapyLog"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="https://therapylog.app/sources/"><meta property="og:image" content="https://therapylog.app/icons/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0a0c0f;--surface:#111418;--surface2:#181c22;--border:rgba(255,255,255,0.06);--border2:rgba(255,255,255,0.10);--accent:#4ade9a;--accent2:#3bc4ff;--accent3:#f59e0b;--text:#e8edf5;--text2:#8a95a3;--text3:#78859b;--r:16px;color-scheme:dark}
 *{box-sizing:border-box}
@@ -205,11 +207,13 @@ ol.sources li:target{background:rgba(74,222,154,0.07);outline:1px solid rgba(74,
 .tier-off-label{color:var(--accent2);border-color:rgba(59,196,255,.35)}
 .tier-community{color:var(--accent3);border-color:rgba(245,158,11,.35)}
 .tier-preclinical{color:var(--text3)}
-footer{margin-top:50px;padding-top:22px;border-top:1px solid var(--border);color:var(--text3);font-size:13px}
+.src-end{margin-top:50px;padding-top:22px;border-top:1px solid var(--border);color:var(--text3);font-size:13px}
 </style>
+${chrome.HEAD}
 </head>
 <body>
-<div class="wrap">
+${shell.siteHeader('https://therapylog.app/sources/')}
+<main class="wrap">
 <h1>Sources</h1>
 <p class="lede">${esc(desc)} ${sources.length} works, linked to the original.</p>
 <p class="note">Where a claim in the app or on this site rests on something other than a
@@ -217,12 +221,10 @@ definition, it points here. Evidence tier is labelled where it is not establishe
 use &mdash; a lot of what is done with anabolic compounds and research peptides has no
 controlled human trial behind it, and this page says so rather than implying otherwise.</p>
 ${body}
-<footer>
-<p><a href="/">TherapyLog</a> &middot; <a href="/markers/">Lab markers</a> &middot; <a href="/compounds/">Compounds</a></p>
-<p>Reference material for adults managing their own protocols. Not medical advice, and not a
+<p class="src-end">Reference material for adults managing their own protocols. Not medical advice, and not a
 substitute for a clinician who can examine you and order tests.</p>
-</footer>
-</div>
+</main>
+${shell.siteFooter()}
 </body>
 </html>
 `;

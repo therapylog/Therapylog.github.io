@@ -610,7 +610,8 @@ for (const rel of pages) {
     /* Scope the "is it published" test to the ratio table itself. Searching the
        whole page would let a wrong cell pass because the right number happened
        to appear in the prose somewhere. */
-    const tableM = html.match(/<h2>The ratio problem, in numbers<\/h2>[\s\S]*?<\/table>/);
+    /* The heading may carry the template's "On this page" anchor. */
+    const tableM = html.match(/<h2(?: [^>]*)?>The ratio problem, in numbers<\/h2>[\s\S]*?<\/table>/);
     if (!tableM) { bad.push(b.slug + ': the ratio table is missing'); continue; }
 
     /* Parse the table into cells. A substring search over the whole table is not
