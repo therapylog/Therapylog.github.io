@@ -1,0 +1,16 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {"source": "/app", "destination": "/app.html"},
+    {"source": "/download", "destination": "/download.html"},
+    {"source": "/guide", "destination": "/guide.html"},
+    {"source": "/health-data-privacy", "destination": "/health-data-privacy.html"},
+    {"source": "/marketing", "destination": "/marketing.html"},
+    {"source": "/partnership", "destination": "/partnership.html"},
+    {"source": "/privacy", "destination": "/privacy.html"},
+    {"source": "/pro", "destination": "/pro.html"},
+    {"source": "/providers/apply", "destination": "/providers/apply.html"},
+    {"source": "/support", "destination": "/support.html"},
+    {"source": "/terms", "destination": "/terms.html"}
+  ]
+}
