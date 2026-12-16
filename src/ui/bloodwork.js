@@ -79,6 +79,9 @@ function tlBwSummary(panel) {
 /* Ordering labs is planned, not built: the switch only remembers the wish,
    on this phone. */
 function tlBwOrder(d) {
+  /* A "coming soon" teaser is placeholder content to App Review (guideline
+     2.1), and lab ordering is not in the store edition's plan. */
+  if (typeof tlIsStore === 'function' && tlIsStore()) return '';
   var on = !!tlSetting(d, 'labsNotify', null);
   return '<section class="ds-card tl-bw-order" aria-label="Order labs">' +
     tlHex('flask', { size: 'lg' }) +
