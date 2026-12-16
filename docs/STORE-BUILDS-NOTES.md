@@ -119,31 +119,45 @@ Air (5th generation), iPadOS 26.5. Three separate issues:
   recovery code.
 - Home and Lock Screen widgets, Siri (App Intents), an Apple Watch app.
 
-## Open decisions (Joel)
+## Decisions, 15 December 2026 (late)
 
-Recommendation in brackets.
+Joel answered the open questions the same night:
 
-1. AI assistant in the first iOS submission. [Out; back in an update once
-   approved. Apple has rejected AI chat apps under 1.4.1.]
-2. The iPhone log picker. [Prescription compounds listed, plus "add your own"
-   so anything can be logged by name.]
-3. Research peptides in the store edition. [Keep them: encyclopedia reference
-   and logging, no dosing. They are the product. This is the largest review
-   risk left; the review notes and tracker positioning carry it.]
-4. iPad in the first release. [Yes. Apple reviews on one either way.]
-5. Bring-your-own-key price on the web. [$7.99 a month, $79.99 a year.
-   Stripe prices cannot be edited: new prices, then swap the env vars.
-   Decide whether current BYOK subscribers stay at $8.99.]
-6. Device limit per key. [3 active devices.]
-7. Lifetime APK buyers ($34.99). [Honour them as lifetime Pro on web and
-   iPhone. `STRIPE_LIFETIME_PRICE` is not set in Vercel, so decide whether
-   lifetime is still sold at all.]
-8. Google Play alongside iOS, or after. [After, once iOS is approved, as
-   long as the Play organisation account is ready.]
-9. App Store listing. [Health & Fitness, not Medical; age rating 18+ to match
-   the terms.]
-10. The domain move to Vercel (PR #63). [Not needed for the first
-    submission; needed for "Add to my log".]
+1. **AI assistant: web only for the first iOS submission.** It stays in the web
+   app as a Pro feature. iPhone subscribers reach it through their web key.
+   It may come to iOS in an update once the app is approved.
+2. **iPhone log picker:** prescription compounds listed, plus "add your own" so
+   anything can be logged by name.
+3. **Research peptides stay in the store edition** as encyclopedia reference
+   and logging, with no dosing, each carrying a plain regulatory-status line
+   (not FDA-approved). Wording to settle with the attorney: "research use only"
+   next to a dose log reads as a contradiction to a reviewer (a label that
+   says "not for human use" beside a record of human use), so the status line
+   should state the fact without that phrase. If Apple flags it, the reply is
+   that the entries are reference material and the app records what people
+   already do; it gives no dosing.
+4. **iPad in the first release:** yes.
+5. **Bring-your-own-key: $7.99 a month, $79.99 a year.** Checked in Stripe on
+   15 December: there are no paying subscribers yet (two customer records,
+   both Joel's own tests), so nobody is grandfathered. New Stripe prices, then
+   swap `STRIPE_BYOK_MONTHLY_PRICE` and `STRIPE_BYOK_ANNUAL_PRICE`.
+6. **Device limit per key:** 3 active devices.
+7. **Lifetime is retired.** `create-pro-subscription.js` already stopped
+   selling it on 24 August 2026, and Stripe shows no lifetime buyers to honour.
+   The app's remaining "Lifetime license" display text can go with the next
+   cleanup.
+8. **Google Play: submit the same store edition**, in parallel with iOS. Its
+   own follow-up session in this project.
+9. **App Store listing:** Health & Fitness, age rating 18+.
+10. **Domain to Vercel: go.** PR #63 merged on 15 December; `therapylog.app`
+    and `www` (308 to the apex) added to the Vercel project; DNS at
+    Squarespace switches the apex A records and the `www` CNAME only, leaving
+    every email and verification record alone. Once Vercel serves the domain,
+    the repository goes private.
+
+**Vercel plan.** The team is on Hobby, which Vercel limits to personal,
+non-commercial use. TherapyLog takes payments through its Vercel API, so the
+team should move to Pro.
 
 ## Owner tasks (only Joel can do these)
 
