@@ -119,7 +119,7 @@ The website does not depend on the app screens. It shares only the Phase 2 token
 
 ## 8. Parked
 
-- **iOS and Android store builds.** See `docs/STORE-BUILDS-NOTES.md`. Note: `therapylog-app/vendor/app.html` was last synced on **5 September**. It has none of #59's fixes, so the native apps run the September app until the store-build work syncs it.
+- **iOS and Android store builds.** Un-parked 15 December 2026: the plan, Apple's June review, the release order and the open decisions are in `docs/STORE-BUILDS-NOTES.md`. Note: `therapylog-app/vendor/app.html` was last synced on **5 September**. It has none of #59's fixes, so the native apps run the September app until the store-build work syncs it.
 
 ### Templates from a checkable source (done)
 
