@@ -149,3 +149,13 @@ main.wrap>.cards,main.wrap>.cx-group{max-width:980px}
 .tcard .tier,.tcard .soon{order:2;position:relative;margin:0!important;padding:2px 8px!important;border-radius:6px!important;font-size:12px!important;line-height:1.4}
 .tcard p{order:3;flex-basis:100%;margin:0!important;font-size:14.5px!important;line-height:1.5;color:var(--text2)}
 .tcard>*:not(h3):not(.tier):not(.soon):not(p){order:4}
+
+/* A visitor who came from the iPhone or Android app (?from=ios; the head
+   script in scripts/page-templates/shell.js sets html.from-ios): no way to buy
+   on this visit, App Store guideline 3.1.1. Pro, checkout and the web app's
+   own upgrade are all out of reach; the reference stays. */
+html.from-ios a[href="/pro"], html.from-ios a[href^="/pro?"], html.from-ios a[href^="/pro#"], html.from-ios a[href="/pro.html"],
+html.from-ios a[href="/app"], html.from-ios a[href^="/app?"], html.from-ios a[href^="/app#"], html.from-ios a[href="/app.html"],
+html.from-ios .site-cta, html.from-ios .cta-box, html.from-ios .pro-seg, html.from-ios .pro-plans, html.from-ios .pro-compare,
+html.from-ios [data-purchase] { display: none !important; }
+

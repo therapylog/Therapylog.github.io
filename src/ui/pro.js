@@ -26,6 +26,15 @@ var TL_PRO_FEATURES = [
   { icon: 'wave-sine', title: 'Planning tools', sub: 'Steady state, stacking and the protocol templates' },
   { icon: 'sparkle', title: 'Assistant and lab scanner', sub: 'Questions about your own log; scan a printed report' }
 ];
+/* The store edition's Pro: the same plan, without the parts it leaves out
+   (src/logic/edition.js). A web subscription unlocks the same features here. */
+var TL_PRO_FEATURES_STORE = [
+  { icon: 'chart-line-up', title: 'Trends across panels', sub: 'Changes between panels, and a report PDF for your physician' },
+  { icon: 'drop-half', title: 'Supply that counts itself', sub: 'Doses left per vial, refill alerts and monthly cost' },
+  { icon: 'pulse', title: 'Patterns', sub: 'Symptom and blood pressure logs against dose changes' },
+  { icon: 'scan', title: 'Lab scanner and photo comparison', sub: 'Photograph a printed report to enter its values; compare progress photos' }
+];
+function tlProFeatures() { return typeof tlIsStore === 'function' && tlIsStore() ? TL_PRO_FEATURES_STORE : TL_PRO_FEATURES; }
 
 function tlProPlatform() {
   return (window.Capacitor && window.Capacitor.getPlatform) ? window.Capacitor.getPlatform() : 'web';
@@ -41,14 +50,31 @@ function tlProRef() {
   } catch (e) { return ''; }
 }
 
+/* The prices to show. On iOS they are the App Store's, in the person's own
+   currency, once StoreKit has loaded the products; the US prices until then. */
+function tlProPrices(st) {
+  var p = TL_PRO_PRICES[st.plan];
+  if (tlProPlatform() !== 'ios') return p;
+  var store = function (id, fallback) {
+    try {
+      var prod = window.CdvPurchase && window.TLIAP && CdvPurchase.store.get(id, CdvPurchase.Platform.APPLE_APPSTORE);
+      if (prod && prod.pricing && prod.pricing.price) return prod.pricing.price;
+    } catch (e) {}
+    return fallback;
+  };
+  var annual = window.TLIAP ? store(TLIAP.ANNUAL, p.annual) : p.annual;
+  var monthly = window.TLIAP ? store(TLIAP.MONTHLY, p.monthly) : p.monthly;
+  return { annual: annual, monthly: monthly, perMonth: annual === p.annual ? p.perMonth : '' };
+}
+
 /* "Continue · $99.99 a year". */
 function tlProCta(st) {
-  var p = TL_PRO_PRICES[st.plan];
+  var p = tlProPrices(st);
   return 'Continue · ' + (st.billing === 'annual' ? p.annual + ' a year' : p.monthly + ' a month');
 }
 
 function tlProCards(st) {
-  var p = TL_PRO_PRICES[st.plan];
+  var p = tlProPrices(st);
   var card = function (billing, label, price, sub, tag) {
     var on = st.billing === billing;
     return '<button type="button" class="tl-pro-card" role="radio" aria-checked="' + on + '" data-pro-billing="' + billing + '">' +
@@ -56,14 +82,14 @@ function tlProCards(st) {
       '<span class="tl-pro-card-p">' + price + '</span><span class="tl-pro-card-s">' + sub + '</span></button>';
   };
   return '<div class="tl-pro-cards" role="radiogroup" aria-label="Billing">' +
-    card('annual', 'Yearly', p.annual, 'a year · ' + p.perMonth + ' a month', 'Save 17%') +
+    card('annual', 'Yearly', p.annual, 'a year' + (p.perMonth ? ' · ' + p.perMonth + ' a month' : ''), 'Save 17%') +
     card('monthly', 'Monthly', p.monthly, 'a month', '') + '</div>';
 }
 
 function tlProBody(st) {
   var plat = tlProPlatform();
   var lock = st.feature ? '<p class="tl-pro-lock">' + tlIcon('lock-simple') + '<span>' + tlEsc(st.feature) + ' is part of Pro</span></p>' : '';
-  var features = '<ul class="tl-pro-feats">' + TL_PRO_FEATURES.map(function (f) {
+  var features = '<ul class="tl-pro-feats">' + tlProFeatures().map(function (f) {
     return '<li>' + tlIcon(f.icon) + '<span><span class="tl-pro-feat-t">' + f.title + '</span><span class="tl-pro-feat-s">' + f.sub + '</span></span></li>';
   }).join('') + '</ul>';
   var buy;
@@ -82,7 +108,10 @@ function tlProBody(st) {
       '<button type="button" class="ds-btn ds-btn-primary ds-btn-block tl-pro-cta" data-pro="buy"' + (st.busy ? ' disabled' : '') + '>' +
         (st.busy ? 'Opening checkout…' : tlProCta(st)) + '</button>' +
       '<p class="tl-pro-err" role="alert">' + tlEsc(st.error || '') + '</p>' +
-      '<p class="tl-pro-fine">' + fine + '</p>';
+      '<p class="tl-pro-fine">' + fine + '</p>' +
+      /* A plan bought elsewhere unlocks the app too (App Store guideline
+         3.1.3(b)); the app does not say where or for how much. */
+      (plat === 'ios' ? '<button type="button" class="ds-btn ds-btn-ghost ds-btn-block tl-pro-havekey" data-pro="key">Already have Pro? Enter your key</button>' : '');
   }
   return '<div class="tl-pro-top"><button type="button" class="ds-btn ds-btn-ghost tl-pro-x" data-pro="close" aria-label="Close">' + tlIcon('x') + '</button>' +
       '<button type="button" class="ds-btn ds-btn-ghost tl-pro-restore" data-pro="restore">Restore</button></div>' +

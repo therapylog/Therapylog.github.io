@@ -127,6 +127,11 @@ var TL_ROUTES = {
 var TL_SCREENS = {};
 
 function tlScreenFor(name) {
+  /* A route the store edition leaves out shows where the material is instead
+     (src/ui/edition.js). */
+  if (typeof tlRouteAllowed === 'function' && !tlRouteAllowed(name) && typeof tlElsewhereScreen === 'function') {
+    return { render: tlElsewhereScreen, elsewhere: true };
+  }
   if (TL_SCREENS[name]) return TL_SCREENS[name];
   var r = TL_ROUTES[name], fn = r && r.screen && typeof window !== 'undefined' ? window[r.screen] : null;
   return typeof fn === 'function' ? { render: fn } : null;
@@ -198,8 +203,10 @@ function tlAvatar(d) {
 function tlTopBar(name, d) {
   var r = TL_ROUTES[name];
   if (name === 'today') {
-    return '<div class="ds-header tl-top-row"><button type="button" class="ds-askbar" data-tl-go="ask">' +
-      tlIcon('sparkle', true) + '<span>Ask, or search 131 compounds</span></button>' +
+    /* The store edition has no assistant: the bar searches the Library. */
+    var store = typeof tlIsStore === 'function' && tlIsStore();
+    return '<div class="ds-header tl-top-row"><button type="button" class="ds-askbar" data-tl-go="' + (store ? 'library/compounds' : 'ask') + '">' +
+      (store ? tlIcon('magnifying-glass') + '<span>Search 131 compounds</span>' : tlIcon('sparkle', true) + '<span>Ask, or search 131 compounds</span>') + '</button>' +
       tlAvatar(d) + '</div>';
   }
   if (r.back) {
@@ -259,7 +266,8 @@ function tlReturnBorrowed() {
 function tlShow(name) {
   var r = TL_ROUTES[name];
   if (!r) return false;
-  if (r.gate && window.TLTier && !TLTier.check(r.gate)) return false;
+  var away = typeof tlRouteAllowed === 'function' && !tlRouteAllowed(name);
+  if (!away && r.gate && window.TLTier && !TLTier.check(r.gate)) return false;
   if (name !== tlRoute) tlBackTo = r.backs && r.backs.indexOf(tlRoute) >= 0 ? tlRoute : null;
   tlRoute = name;
   if (r.tab) tlLastTab = name;
@@ -459,6 +467,9 @@ function tlShellInit() {
   document.body.appendChild(tabs);
 
   ['showHub', 'showPage', 'switchHubSection'].forEach(tlWrapLegacy);
+  /* The store edition fences off the old pages it leaves out (edition.js),
+     around the wrappers just made. */
+  if (typeof tlEditionInstall === 'function') tlEditionInstall();
   /* A template's "Load" builds the protocol model (protocol.js). */
   if (typeof tlLoadTemplate === 'function') window.loadTemplate = tlLoadTemplate;
   /* Saving labs shows the panel saved (bloodwork.js). */

@@ -71,6 +71,9 @@ function tlLibStatus(dr) {
   if (dr.rx === true) cls = 'rx';
   if (cls === 'fda' || cls === 'rx') return { tag: 'Rx', long: 'Prescription', tone: 'neutral' };
   if (cls === 'otc') return { tag: 'Supplement', long: 'Supplement', tone: 'neutral' };
+  /* The store edition states the fact plainly: "research use only" beside a
+     log of human use reads as a contradiction (STORE-BUILDS-NOTES decision 3). */
+  if (typeof tlIsStore === 'function' && tlIsStore()) return { tag: 'Research', long: 'Not FDA-approved', tone: 'outline' };
   return { tag: 'Research', long: 'Research only', tone: 'outline' };
 }
 
@@ -168,6 +171,17 @@ function tlLibList(items) {
   return '<ul class="tl-lib-bullets">' + items.map(function (x) { return '<li>' + tlEsc(x) + '</li>'; }).join('') + '</ul>';
 }
 
+/* What the literature reports, as rows. Web only. */
+function tlLibDosesHtml(dr) {
+  if (!dr.doses || !dr.doses.length) return '';
+  return '<div class="ds-label tl-lib-h">Protocols reported in the literature</div>' +
+    '<div class="ds-list tl-lib-doses">' + dr.doses.map(function (x) {
+      return '<div class="ds-row ds-row-tall"><span class="ds-row-main"><span class="ds-row-title">' + tlEsc(x.l || '') + '</span>' +
+        '<span class="ds-row-sub">' + tlEsc([x.d, x.f, x.c].filter(Boolean).join(' · ')) + '</span></span></div>';
+    }).join('') + '</div>' +
+    tlFootnote('What studies and clinics report, not a dose for you. Your physician decides what you take and how much.');
+}
+
 function tlCompoundScreen(el) {
   var entry = tlLibFind(tlRouteArg);
   var back = '<div class="ds-header tl-top-row"><button type="button" class="ds-btn ds-btn-ghost tl-back" data-tl-go="library/compounds">' +
@@ -177,6 +191,8 @@ function tlCompoundScreen(el) {
     return;
   }
   var dr = entry.drug, g = tlLibGroup(entry), st = tlLibStatus(dr), hl = tlLibHalfLife(dr), route = tlLibRoute(dr);
+  /* The store edition shows what a compound is, not doses (edition.js). */
+  var store = typeof tlIsStore === 'function' && tlIsStore();
   var reg = tlLibRegText(dr), mon = dr.mon || dr.monitoring || '';
   var cons = (dr.cons || []).concat(Array.isArray(dr.sideEffects) ? dr.sideEffects : []);
   var stat = function (label, value) {
@@ -193,15 +209,13 @@ function tlCompoundScreen(el) {
       '<p>' + tlEsc(reg) + '</p></div></div>' : '') +
     (dr.pros && dr.pros.length ? '<div class="ds-label tl-lib-h">What the research reports</div>' + tlLibList(dr.pros) : '') +
     (cons.length ? '<div class="ds-label tl-lib-h">Risks and side effects</div>' + tlLibList(cons) : '') +
-    (dr.doses && dr.doses.length ? '<div class="ds-label tl-lib-h">Protocols reported in the literature</div>' +
-      '<div class="ds-list tl-lib-doses">' + dr.doses.map(function (x) {
-        return '<div class="ds-row ds-row-tall"><span class="ds-row-main"><span class="ds-row-title">' + tlEsc(x.l || '') + '</span>' +
-          '<span class="ds-row-sub">' + tlEsc([x.d, x.f, x.c].filter(Boolean).join(' · ')) + '</span></span></div>';
-      }).join('') + '</div>' +
-      tlFootnote('What studies and clinics report, not a dose for you. Your physician decides what you take and how much.') : '') +
+    (store ? '' : tlLibDosesHtml(dr)) +
     (mon ? '<div class="ds-label tl-lib-h">Monitoring</div><p class="tl-lib-body">' + tlEsc(mon) + '</p>' : '') +
     '<div class="ds-list tl-lib-links">' +
-    tlRow({ as: 'button', icon: 'shield-check', title: 'Check against my stack', sub: 'The interaction checker', caret: true, attrs: 'data-tl-go="library/interactions"' }) +
+    (store
+      ? tlRow({ as: 'a', icon: 'books', title: 'Reported protocols', sub: 'With sources, on therapylog.app', caret: true,
+          attrs: 'href="' + tlEsc(tlPublicCompoundHref(dr.id)) + '" target="_blank" rel="noopener"' })
+      : tlRow({ as: 'button', icon: 'shield-check', title: 'Check against my stack', sub: 'The interaction checker', caret: true, attrs: 'data-tl-go="library/interactions"' })) +
     '<div class="ds-hr"></div>' +
     tlRow({ as: 'a', icon: 'books', title: 'Sources and methodology', sub: 'Where this comes from', caret: true, attrs: 'href="/sources/" target="_blank" rel="noopener"' }) +
     '</div>' +

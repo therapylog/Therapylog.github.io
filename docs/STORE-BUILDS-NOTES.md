@@ -3,8 +3,32 @@
 **Un-parked 15 December 2026.** The plan below was agreed with Joel that day:
 ship an App Store edition built from the same code as the web app, submit it
 as soon as the review fixes and on-device storage are done, and add Apple's
-platform features in updates after that. Nothing in this file is built yet.
+platform features in updates after that. What is built so far is under
+*Progress* below.
 The technical checklist from the redesign follows the plan, unchanged.
+
+## Progress (16 December 2026)
+
+- **Store edition switch: built** (`src/logic/edition.js`, `src/ui/edition.js`,
+  `tests/edition.test.js`). The edition is the platform: a native build is the
+  store edition; a browser previews it with `?edition=store`. Every route is
+  classified in `TL_ROUTE_EDITION`, and the test fails on an unclassified one.
+  A web-only route in the store edition shows where its material lives on
+  therapylog.app instead of the feature. Covered: Tools (no calculator, links
+  out), Today (no level curves, the bar searches the Library), compound pages
+  (no reported doses, a link to the public page, "Not FDA-approved" in place of
+  "Research only"), Protocol (no interactions, templates or levels chart), the
+  picker (prescription, supplements and peptides; anything else typed),
+  optimal bands, Pro (store features, App Store prices, "Already have Pro?
+  Enter your key"), Settings, and the old pages and tabs behind them.
+- **Site: `?from=ios` built.** Every public page sets `html.from-ios` for the
+  visit, and `site.css` hides Pro, checkout and links into the web app.
+- **Native foundation: built** in therapylog-app PR #12 (Capacitor 9, overrides
+  retired, redesign synced, alerts by round, the record mirrored to files).
+- Still to do for the first submission: App Store Server API verification and
+  notifications, keys limited to 3 devices, "Use Pro on the web", the welcome
+  email and in-app welcome, downloads and printing in the native shell, then
+  TestFlight and the submission.
 
 ## Why Apple said no
 

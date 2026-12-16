@@ -149,7 +149,7 @@ function tlObView(step) {
         '<p class="tl-ob-lede">Doses, levels, labs and supply in one log.</p>' +
         '<div class="ds-hr"></div>' + tlObPoint('device-mobile', 'Stays on this phone', 'No account. Your log never leaves the device.') +
         '<div class="ds-hr"></div>' + tlObPoint('stethoscope', 'Your physician decides', 'TherapyLog records and presents. It does not diagnose or advise.') +
-        '<div class="ds-hr"></div>' + tlObPoint('lock-open', 'Free to start', 'Dose log, labs, Library and calculators cost nothing.') +
+        '<div class="ds-hr"></div>' + tlObPoint('lock-open', 'Free to start', typeof tlIsStore === 'function' && tlIsStore() ? 'Dose log, labs and the Library cost nothing.' : 'Dose log, labs, Library and calculators cost nothing.') +
         '<div class="ds-hr"></div>',
       foot: tlObCta('Set up my log', 'next') +
         '<button type="button" class="ds-btn ds-btn-ghost ds-btn-block" data-ob="restore">' + tlIcon('file-arrow-up') + 'Restore from a backup</button>'
