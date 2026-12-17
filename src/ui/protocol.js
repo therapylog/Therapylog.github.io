@@ -108,20 +108,26 @@ function tlProtocolScreen(el) {
     }).join('<div class="ds-hr"></div>') + '</div>';
   }
 
-  html += '<div class="ds-list tl-pc-rows"><div class="ds-hr"></div>' +
+  /* The store edition keeps the record and leaves out the interaction
+     checker, the templates and the levels chart (src/logic/edition.js). */
+  var store = typeof tlIsStore === 'function' && tlIsStore();
+  var webRows = store ? '' :
     tlRow({ as: 'button', hex: { icon: 'intersect', tone: flags.some(function (f) { return f.severity === 'danger'; }) ? 'danger'
         : flags.some(function (f) { return f.severity === 'warn'; }) ? 'warn' : 'accent' }, title: 'Interactions',
       sub: flags.length ? flags.length + ' noted in our reference: ' + flags.map(function (f) { return f.title; }).join('; ')
         : (p.compounds.length > 1 ? 'Nothing flagged across your stack in our reference' : 'Add two or more compounds to check them'),
       caret: true, attrs: 'data-pc="ix"' }) + '<div class="ds-hr"></div>' +
     tlRow({ as: 'button', hex: { icon: 'clipboard-text' }, title: 'Start from a template', sub: 'Ready-made protocols to adapt with your physician',
-      trail: free ? '<span class="tl-pc-note">Peptides free</span>' : '', caret: true, attrs: 'data-pc="templates"' }) + '<div class="ds-hr"></div>' +
+      trail: free ? '<span class="tl-pc-note">Peptides free</span>' : '', caret: true, attrs: 'data-pc="templates"' }) + '<div class="ds-hr"></div>';
+  var levelsRow = store ? '' :
+    tlRow({ as: 'button', hex: { icon: 'chart-line-up' }, title: 'Full levels chart', sub: 'Every compound over time, and its half-life settings',
+      trail: free ? '<span class="ds-tag ds-tag-outline">Pro</span>' : '', caret: true, attrs: 'data-pc="levels"' }) + '<div class="ds-hr"></div>';
+  html += '<div class="ds-list tl-pc-rows"><div class="ds-hr"></div>' + webRows +
     tlRow({ as: 'button', hex: { icon: 'bell-ringing' }, title: 'Round alerts',
       sub: tlAlertsOn() ? 'On. Times and switches are in Customize Home' : 'Off. Turn on to get one alert per round',
       caret: true, attrs: 'data-pc="alerts"' }) + '<div class="ds-hr"></div>' +
     tlRow({ as: 'button', hex: { icon: 'calendar-plus' }, title: 'Add to calendar', sub: 'Your rounds as repeating events (.ics)', caret: true, attrs: 'data-pc="ics"' }) + '<div class="ds-hr"></div>' +
-    tlRow({ as: 'button', hex: { icon: 'chart-line-up' }, title: 'Full levels chart', sub: 'Every compound over time, and its half-life settings',
-      trail: free ? '<span class="ds-tag ds-tag-outline">Pro</span>' : '', caret: true, attrs: 'data-pc="levels"' }) + '<div class="ds-hr"></div>' +
+    levelsRow +
     tlRow({ as: 'button', hex: { icon: 'note-pencil' }, title: 'Name, start and length', sub: [p.name || 'No name yet', p.start ? 'started ' + tlStartText(p.start) : 'no start date', p.weeks ? p.weeks + ' weeks' : 'ongoing'].join(' · '),
       caret: true, attrs: 'data-pc="details"' }) + '<div class="ds-hr"></div></div>';
 

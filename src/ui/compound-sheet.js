@@ -17,14 +17,19 @@
 /* Monday first, as the rest of the app reads weekdays. */
 var TL_DAY_ORDER = [1, 2, 3, 4, 5, 6, 0];
 
-/* Encyclopedia names for the name field's suggestions. */
+/* Encyclopedia names for the name field's suggestions. The store edition
+   suggests prescription drugs, supplements and peptides only
+   (tlStoreListsCompound); any other name can still be typed in. */
 function tlCompoundNames() {
   if (tlCompoundNames.list) return tlCompoundNames.list;
   var seen = {}, out = [];
+  var store = typeof tlIsStore === 'function' && tlIsStore() && typeof tlLibStatus === 'function' && typeof tlLibGroup === 'function';
   try {
     (DB.classes || []).forEach(function (cl) {
       (cl.drugs || []).forEach(function (d) {
-        if (d && d.name && !seen[d.name]) { seen[d.name] = true; out.push(d.name); }
+        if (!d || !d.name || seen[d.name]) return;
+        if (store && !tlStoreListsCompound(tlLibStatus(d).tag, tlLibGroup({ drug: d, cls: cl.id }).value)) return;
+        seen[d.name] = true; out.push(d.name);
       });
     });
   } catch (e) { /* no encyclopedia: the field still takes any name */ }

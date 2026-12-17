@@ -39,7 +39,13 @@ function tlHomeList(defs, stored) {
 /* The layout for a record, filled in. */
 function tlHomeLayout(d) {
   var home = (typeof tlSetting === 'function' ? tlSetting(d, 'home', null) : null) || {};
-  return { hero: tlHomeList(TL_HOME_HERO, home.hero), sections: tlHomeList(TL_HOME_SECTIONS, home.sections) };
+  /* The store edition has no level curves (src/logic/edition.js). The stored
+     layout keeps them, so the web app still shows them from the same record. */
+  var heroDefs = TL_HOME_HERO;
+  if (typeof tlIsStore === 'function' && tlIsStore() && typeof TL_STORE_HERO_OUT !== 'undefined') {
+    heroDefs = TL_HOME_HERO.filter(function (h) { return TL_STORE_HERO_OUT.indexOf(h.key) < 0; });
+  }
+  return { hero: tlHomeList(heroDefs, home.hero), sections: tlHomeList(TL_HOME_SECTIONS, home.sections) };
 }
 
 /* Store a layout: keys and switches only, in order. */

@@ -263,6 +263,15 @@ function ctaBox(slug, lead, label) {
     </div>`;
 }
 
+/* A visitor who arrived from the iPhone or Android app carries ?from=ios
+   (therapylog-app's shell/native.js adds it to every link it opens). For the
+   rest of that visit the page shows no way to buy: no Pro links, no checkout,
+   no way into the web app's own checkout (App Store guideline 3.1.1). The
+   flag lives in sessionStorage, so it follows the visitor from page to page
+   and ends with the tab; site.css does the hiding under html.from-ios. */
+const FROM_IOS_SCRIPT = '<script>try{if(/[?&]from=ios(&|$)/.test(location.search))sessionStorage.setItem(\'tl-from-ios\',\'1\');' +
+  'if(sessionStorage.getItem(\'tl-from-ios\'))document.documentElement.classList.add(\'from-ios\')}catch(e){}</script>';
+
 function head(o) {
   const desc = esc(o.description);
   const title = esc(o.title);
@@ -289,6 +298,7 @@ ${PAGE_CSS}
 ${TOKENS}
 ${SITE_CSS}
 </style>
+${FROM_IOS_SCRIPT}
 ${o.extraHead ? o.extraHead + '\n' : ''}<script defer src="/_vercel/insights/script.js"></script><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script></head>`;
 }
 
@@ -478,5 +488,6 @@ module.exports = {
   AUTHOR, AUTHOR_ID, ORG_ID, SITE_ID, SITE, esc, PAGE_CSS,
   CALC_DISCLAIMER, SITE_DISCLAIMER,
   nav, crumbs, byline, disclaimer, legalFooter, ctaBox, head, jsonLd, page, OG_SCRIPT, SITE_CSS, TOKENS, siteHeader, siteFooter,
+  FROM_IOS_SCRIPT,
   contentOf, withoutMarks
 };

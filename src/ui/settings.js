@@ -47,14 +47,21 @@ function tlSetPlanCard() {
         '<span class="ds-row-main"><span class="ds-row-title">' + tlEsc(plan.name) + ' <span class="ds-tag ds-tag-accent">Active</span></span>' +
         '<span class="ds-row-sub">' + tlEsc(plan.line) + '</span></span>' +
         '<button type="button" class="ds-btn ds-btn-secondary tl-set-manage" data-set="manage">Manage</button></div>'
-    : tlRow({ as: 'button', hex: { icon: 'crown-simple' }, title: 'Upgrade to Pro', sub: 'Trends, supply, reports and the assistant', caret: true, attrs: 'data-set="upgrade"' });
+    : tlRow({ as: 'button', hex: { icon: 'crown-simple' }, title: 'Upgrade to Pro',
+        sub: typeof tlIsStore === 'function' && tlIsStore() ? 'Trends, supply, reports and the lab scanner' : 'Trends, supply, reports and the assistant',
+        caret: true, attrs: 'data-set="upgrade"' });
+  /* A plan bought elsewhere turns on here with its key (App Store guideline
+     3.1.3(b)). The web shows the same entry as "Restore purchases". */
+  var key = plat === 'ios' && !plan.name
+    ? '<div class="ds-hr"></div>' + tlRow({ as: 'button', hex: { icon: 'lock-open', tone: 'neutral' }, title: 'Already have Pro?', sub: 'Enter your key', caret: true, attrs: 'data-set="key"' })
+    : '';
   var idle = plat === 'ios' ? 'Reinstalled, or bought Pro on another device?' : 'Have a license key? Enter it here.';
   var sub = tlSetState.restoring ? '<span class="tl-set-spin" aria-hidden="true"></span>Checking with the App Store…' : tlEsc(idle);
   return '<section class="ds-card tl-set-plan" aria-label="Plan">' + first + '<div class="ds-hr"></div>' +
     '<button type="button" class="ds-row" data-set="restore"' + (tlSetState.restoring ? ' aria-busy="true"' : '') + '>' +
       tlHex('arrow-counter-clockwise', { tone: 'neutral' }) +
       '<span class="ds-row-main"><span class="ds-row-title">Restore purchases</span><span class="ds-row-sub" aria-live="polite">' + sub + '</span></span></button>' +
-    '</section>';
+    key + '</section>';
 }
 
 function tlSetBackupWarn() {
@@ -81,10 +88,23 @@ function tlSetRoundsLine(d) {
 }
 
 function tlSetNotifLine() {
+  /* In the app the phone decides; tlSetNotifNative fills this in. */
+  if (window.TLNative && TLNative.active && TLNative.active()) return 'Checking…';
   if (typeof Notification === 'undefined') return 'Not available in this browser';
   if (Notification.permission === 'granted') return 'On';
   if (Notification.permission === 'denied') return 'Blocked; allow them in your browser’s settings';
   return 'Off. Tap to allow alerts on this phone';
+}
+
+/* The app's notification permission, read from the phone after the screen
+   draws: TLNative answers asynchronously. */
+function tlSetNotifNative(root) {
+  if (!(window.TLNative && TLNative.active && TLNative.active())) return;
+  TLNative.permission().then(function (perm) {
+    var row = root.querySelector('[data-set="notif"] .ds-row-sub');
+    if (!row) return;
+    row.textContent = perm === 'granted' ? 'On' : perm === 'denied' ? 'Off. Turn them on in your phone’s Settings, under TherapyLog' : 'Off. Tap to allow alerts on this phone';
+  });
 }
 
 function tlSettingsScreen(el) {
@@ -104,8 +124,10 @@ function tlSettingsScreen(el) {
     '<div class="ds-list tl-set-list">' +
       tlRow({ as: 'button', icon: 'cloud-arrow-up', title: 'Back up now', sub: saved ? 'Saved just now' : 'iCloud Drive, Google Drive or Files', caret: true, attrs: 'data-set="backup"' }) +
       '<div class="ds-hr"></div>' +
-      tlSetToggleRow('calendar-check', 'Automatic weekly backup', canLink ? 'A file on this computer that updates itself' : 'Needs a computer with Chrome or Edge', 'tl-set-auto', false, !canLink) +
-      '<div class="ds-hr"></div>' +
+      /* A computer-only feature; the app copies the log to its own files. */
+      (typeof tlIsStore === 'function' && tlIsStore() ? '' :
+        tlSetToggleRow('calendar-check', 'Automatic weekly backup', canLink ? 'A file on this computer that updates itself' : 'Needs a computer with Chrome or Edge', 'tl-set-auto', false, !canLink) +
+        '<div class="ds-hr"></div>') +
       tlRow({ as: 'button', icon: 'file-arrow-up', title: 'Restore from a backup file', caret: true, attrs: 'data-set="restore-file"' }) +
       '<div class="ds-hr"></div>' +
       tlRow({ as: 'button', icon: 'export', title: 'Export my data', sub: 'CSV and JSON, to keep or share with your physician', caret: true, attrs: 'data-set="export"' }) +
@@ -141,6 +163,7 @@ function tlSettingsScreen(el) {
     '</div>';
   var root = el.firstChild;
   var redraw = function () { tlSettingsScreen(el); };
+  tlSetNotifNative(root);
   /* The weekly file's switch shows whether one is linked; that takes a read
      of IndexedDB, so it fills in a moment later. */
   if (canLink && typeof tlGetHandle === 'function') {
@@ -169,6 +192,7 @@ function tlSettingsScreen(el) {
     if (!b) return;
     var act = b.getAttribute('data-set');
     if (act === 'upgrade') openUpgrade(null, 'pro');
+    else if (act === 'key') { if (window.TLTier && TLTier.showActivation) TLTier.showActivation(); }
     else if (act === 'manage') tlSetManage();
     else if (act === 'restore') {
       if (tlSetPlatform() === 'ios') {

@@ -61,6 +61,10 @@ const DATA = [
   { name: 'TL_SITE_MAP', file: 'assets/figures/injection-sites.json',
     /* Only what the app reads; the file's comments and placement notes stay there. */
     pick: (j) => ({ figure: j.figure, sites: j.sites }) },
+  /* Which compounds have a public page, by encyclopedia id: the store edition
+     links a compound to its page on therapylog.app (src/ui/edition.js). */
+  { name: 'TL_PUBLIC_COMPOUNDS', module: 'scripts/page-templates/compounds-content.js',
+    pick: (m) => Object.fromEntries(Object.entries(m).map(([id, d]) => [id, d.slug]).sort()) },
 ];
 
 function fail(message) {
@@ -107,16 +111,18 @@ function modules() {
 }
 
 function data() {
-  return DATA.filter((d) => fs.existsSync(path.join(ROOT, d.file))).map((d) => {
-    const json = JSON.parse(fs.readFileSync(path.join(ROOT, d.file), 'utf8'));
+  return DATA.filter((d) => fs.existsSync(path.join(ROOT, d.file || d.module))).map((d) => {
+    /* A JSON file, or a Node module that exports the data. */
+    const json = d.module ? require(path.join(ROOT, d.module)) : JSON.parse(fs.readFileSync(path.join(ROOT, d.file), 'utf8'));
     /* In JSON a "<" can only be inside a string, where \u003c is the same
        character to the script and nothing at all to the HTML parser. So a site
        named "Right deltoid </script>" reaches the app as written and cannot
        end the block. */
     const text = 'var ' + d.name + ' = ' + JSON.stringify(d.pick ? d.pick(json) : json).replace(/</g, '\\u003c') + ';';
-    htmlSafe(d.file, text);
-    if (text.includes(END) || text.includes(START)) fail(`${d.file} contains a TL-LOGIC marker`);
-    return { rel: d.file, text };
+    const rel = d.file || d.module;
+    htmlSafe(rel, text);
+    if (text.includes(END) || text.includes(START)) fail(`${rel} contains a TL-LOGIC marker`);
+    return { rel, text };
   });
 }
 

@@ -496,6 +496,16 @@ None of these is in a backup or restored by import. "Reset" is whether
 | `tl_fab_pos` | position of the floating assistant button | `savePos` | `loadPos` | yes |
 | `tl-sched-read` | `"2"` once the note on what the fixed schedule reader reads differently has been seen, or was never needed (no protocol yet, or one saved after the fix) | `renderScheduleCheck`, `tlDismissScheduleNote`, `saveProtocol` | `renderScheduleCheck` | yes |
 
+One key lives in **sessionStorage**, for the tab only:
+
+| Key | Value | Written by | Read by | Reset |
+|---|---|---|---|---|
+| `tl-edition` | `"store"` to preview the App Store edition in a browser, set by `?edition=store` and cleared by `?edition=web` (src/logic/edition.js) | `tlEditionInstall` | `tlEdition` | ends with the tab |
+
+The public pages keep `tl-from-ios` in sessionStorage the same way (set by a
+visit that arrived with `?from=ios`; it hides purchase options), but app.html
+never reads or writes it.
+
 **`tl_ent`**, the entitlement:
 
 ```js

@@ -402,9 +402,11 @@ function tlCustomizeScreen(el) {
     '<p class="tl-custom-lede ds-muted">Pick what sits front and centre.</p>' +
     '<h2 class="ds-label tl-custom-label">Hero views, in swipe order</h2>' +
     '<div class="tl-cust-list" data-list="hero">' + tlCustomRows(layout.hero, 'hero') + '</div>' +
+    /* A "Soon" row is placeholder content to App Review (guideline 2.1). */
+    (typeof tlIsStore === 'function' && tlIsStore() ? '' :
     '<div class="tl-cust-row tl-cust-soon" aria-disabled="true"><span class="tl-handle">' + tlIcon('watch') + '</span>' +
       '<span class="ds-row-main"><span class="ds-row-title">Watch data</span><span class="ds-row-sub">Steps, resting heart rate</span></span>' +
-      '<span class="ds-tag ds-tag-neutral">Soon</span></div>' +
+      '<span class="ds-tag ds-tag-neutral">Soon</span></div>') +
     '<h2 class="ds-label tl-custom-label">Sections below the hero</h2>' +
     '<div class="tl-cust-list" data-list="sections">' + tlCustomRows(layout.sections, 'sections') + '</div>' +
     '<h2 class="ds-label tl-custom-label">Round alerts</h2>' +

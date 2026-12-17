@@ -52,7 +52,9 @@ const version = crypto.createHash('sha256').update(css).digest('hex').slice(0, 1
 
 const block = (name, inner) => `<!--tl:${name}-->\n${inner}\n<!--/tl:${name}-->`;
 const HEAD = '<link rel="preload" href="/vendor/fonts/inter-latin-400.woff2" as="font" type="font/woff2" crossorigin>\n' +
-  `<link rel="stylesheet" href="/assets/site.css?v=${version}">`;
+  `<link rel="stylesheet" href="/assets/site.css?v=${version}">\n` +
+  /* No purchase options for a visitor who came from the app (shell.js). */
+  shell.FROM_IOS_SCRIPT;
 
 /* The old faces are not used any more; their request would only slow the page. */
 const OLD_FONTS = /[ \t]*<link[^>]*fonts\.googleapis\.com\/css2\?family=DM[^>]*>\n?/g;

@@ -141,7 +141,9 @@ function tlToolsList() {
 
 function tlToolsRows() {
   var paid = !!(window.TLTier && TLTier.isStd && TLTier.isStd());
-  var rows = tlToolsList().map(function (t) {
+  /* The store edition lists only the tools it keeps (src/logic/edition.js). */
+  var list = tlToolsList().filter(function (t) { return typeof tlRouteAllowed !== 'function' || tlRouteAllowed(t.route); });
+  var rows = list.map(function (t) {
     var tag = '';
     if (!paid && t.gate) tag = '<span class="ds-tag ds-tag-accent">Pro</span>';
     else if (!paid && t.some) tag = '<span class="ds-tag ds-tag-outline">Some Pro</span>';
@@ -151,9 +153,26 @@ function tlToolsRows() {
   return '<div class="ds-list tl-tools-list">' + rows.join('<div class="ds-hr"></div>') + '</div>';
 }
 
+/* The store edition's Tools: the tools it keeps, then the public calculators
+   and references on therapylog.app, which open in the browser. No
+   calculator runs in the app. */
+function tlToolsStoreHtml() {
+  var web = TL_STORE_WEB_TOOLS.map(function (t) {
+    return tlRow({ as: 'a', hex: { icon: t.icon, tone: 'neutral' }, title: t.title, sub: t.sub, caret: true,
+      attrs: 'href="' + tlEsc(t.href) + '" target="_blank" rel="noopener"' });
+  });
+  return '<div class="ds-screen tl-tools ds-under-tabbar">' +
+    '<h2 class="ds-label tl-tools-h">Tools</h2>' + tlToolsRows() +
+    '<h2 class="ds-label tl-tools-h">On therapylog.app</h2>' +
+    '<div class="ds-list tl-tools-list">' + web.join('<div class="ds-hr"></div>') + '</div>' +
+    tlFootnote('Calculators and reported protocols are on therapylog.app and open in your browser. This app keeps your record.') +
+    '</div>';
+}
+
 /* ---- the screen ---------------------------------------------------------- */
 
 function tlToolsScreen(el) {
+  if (typeof tlIsStore === 'function' && tlIsStore()) { el.innerHTML = tlToolsStoreHtml(); return; }
   var st = tlReconState;
   el.innerHTML = '<div class="ds-screen tl-tools ds-under-tabbar">' +
     '<section class="ds-hero tl-recon" aria-labelledby="tl-recon-h">' +
